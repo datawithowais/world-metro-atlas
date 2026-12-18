@@ -413,7 +413,7 @@ Each city page lists its data source and licence.</p>
               "url": SITE_BASE, "creator": {"@type": "Person", "name": AUTHOR, "jobTitle": "Transportation Data Scientist",
                                            "url": LINKEDIN, "sameAs": [LINKEDIN, GITHUB]},
               "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": True}
-    return page(title, desc, SITE_BASE, body, "", jsonld=jsonld)
+    return page(title, desc, SITE_BASE, body, "", og_image=f"{SITE_BASE}img/atlas-overview.png", jsonld=jsonld)
 
 
 def method_page():
