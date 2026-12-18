@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicago metro (L): service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="Chicago L from its official GTFS timetable: 8 lines, 143 stations, about 170 km, up to 17 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta name="author" content="Muhammad Owais">
+<link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/chicago.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Chicago metro (L): service analysis from open timetable data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="Chicago L from its official GTFS timetable: 8 lines, 143 stations, about 170 km, up to 17 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/chicago.html">
+<meta property="og:site_name" content="World Metro Atlas">
+<meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/chicago-trains-in-service.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Chicago L: service analysis from open timetable data", "description": "Chicago L from its official GTFS timetable: 8 lines, 143 stations, about 170 km, up to 17 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/chicago.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-data-scientist/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-data-scientist/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Chicago, United States"}}</script>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site div{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header.site a{color:var(--ink);text-decoration:none;font-weight:600}
+header.site nav a{font-weight:400;color:var(--muted);margin-left:16px}
+main{max-width:980px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+p.lead{font-size:1.08rem;color:#334155}
+.byline{color:var(--muted);font-size:.93rem;margin-bottom:1.4em}
+.byline a,main a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:#fff}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f5f7;font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table.sortable th{cursor:pointer;user-select:none}
+table.sortable th:after{content:" \2195";color:#b0b8c2;font-size:.8em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:1em 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-size:1.35rem}
+.kpi span{color:var(--muted);font-size:.85rem}
+figure{margin:1.2em 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+figure img{max-width:100%;height:auto;display:block}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+ul.obs li{margin-bottom:.55em}
+.note{background:#fff8e6;border:1px solid #f1e0b0;border-radius:6px;padding:10px 14px;font-size:.93rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer div{max-width:980px;margin:0 auto;padding:18px 20px}
+.small{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div><a href="../index.html">World Metro Atlas</a>
+<nav><a href="../index.html#cities">Cities</a><a href="../method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
+<main>
+
+<p class="small"><a href="../index.html">World Metro Atlas</a> / North America / Chicago</p>
+<h1>Chicago L: how the timetable runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
+<p class="lead">A reading of the official Chicago L timetable (metro routes only), using the
+same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
+what actually ran.</p>
+<div class="kpis"><div class="kpi"><b>8</b><span>lines</span></div><div class="kpi"><b>143</b><span>stations</span></div><div class="kpi"><b>170 km</b><span>route length (estimate)</span></div><div class="kpi"><b>1,901</b><span>weekday train trips</span></div><div class="kpi"><b>17 / h</b><span>highest peak frequency (line Blue Line)</span></div><div class="kpi"><b>3.5 min</b><span>shortest peak headway</span></div><div class="kpi"><b>24 hours</b><span>service on the sample weekday</span></div><div class="kpi"><b>31.5 km/h</b><span>average scheduled speed</span></div></div>
+<h2>What the timetable shows</h2>
+<ul class="obs"><li>The timetable for the L lists 8 lines and 143 stations, with about 170 km of route. On the sample weekday (Tue 19 Jan 2027) it schedules 1,901 train trips.</li><li>The most frequent line is Blue Line, with 17 trains in its busiest hour (08:00) at Belmont (Blue) towards Logan Square, about one train every 3.5 minutes. The median line runs 11 trains per hour at its peak; the median across all cities in this atlas is 14.5.</li><li>The weekday peak is moderate: 138 trains are running around 08:15 and about 90 at midday (65% of the peak).</li><li>Saturday has 87% of the weekday trips and Sunday 80% (atlas medians: 80% and 66%).</li><li>Trains are scheduled in every hour of the weekday, including overnight, so there is no first or last train to report. Average scheduled speed, end to end including station stops, is 31.5 km/h, close to the atlas median of 31.6 km/h; the average trip covers 31.1 km in 59 minutes.</li></ul>
+<h2>Charts</h2>
+<figure><img src="../img/chicago-trains-in-service.png" alt="Line chart of scheduled trains in service in Chicago through a weekday, Saturday and Sunday" width="836" height="374" loading="lazy">
+<figcaption>Trains running at each moment of the day (5-minute steps). Trips that run past midnight are shown at the start of the chart.</figcaption></figure>
+<figure><img src="../img/chicago-peak-frequency.png" alt="Bar chart of peak trains per hour by line in Chicago" loading="lazy">
+<figcaption>Departures in the busiest clock hour at each line's count point, one direction, on the sample weekday.</figcaption></figure>
+<figure><img src="../img/chicago-hourly-frequency.png" alt="Weekday trains per hour by line in Chicago" loading="lazy">
+<figcaption>Departures in each clock hour of the weekday at each line's count point.</figcaption></figure>
+<h2>Lines</h2>
+<div class="scroll"><table class="sortable">
+<thead><tr><th>Line</th><th class="n">Stations</th><th class="n">Length km</th><th class="n">Weekday trips</th><th class="n">Saturday</th><th class="n">Sunday</th><th class="n">Peak trains/h</th><th class="n">Peak headway min</th><th>First to last</th><th class="n">Speed km/h</th><th>Count point</th></tr></thead>
+<tbody><tr><td>Blue Line</td><td class='n'>33</td><td class='n'>44.8</td><td class='n'>404</td><td class='n'>380</td><td class='n'>328</td><td class='n'>17</td><td class='n'>3.5</td><td>03:00 to 02:40 (next day)</td><td class='n'>32.9</td><td>Belmont (Blue)<br><span class='small'>towards Logan Square</span></td></tr><tr><td>Brown Line</td><td class='n'>26</td><td class='n'>18.5</td><td class='n'>180</td><td class='n'>130</td><td class='n'>112</td><td class='n'>15</td><td class='n'>4</td><td>04:00 to 01:30 (next day)</td><td class='n'>24.3</td><td>Quincy<br><span class='small'>towards LaSalle/Van Buren</span></td></tr><tr><td>Red Line</td><td class='n'>33</td><td class='n'>35.2</td><td class='n'>424</td><td class='n'>349</td><td class='n'>317</td><td class='n'>14</td><td class='n'>4.3</td><td>03:00 to 02:50 (next day)</td><td class='n'>32.8</td><td>Sheridan<br><span class='small'>towards Wilson</span></td></tr><tr><td>Orange Line</td><td class='n'>15</td><td class='n'>20.9</td><td class='n'>144</td><td class='n'>120</td><td class='n'>114</td><td class='n'>12</td><td class='n'>5</td><td>03:30 to 01:05 (next day)</td><td class='n'>37.5</td><td>35th/Archer<br><span class='small'>towards Western (Orange)</span></td></tr><tr><td>Purple Line</td><td class='n'>25</td><td class='n'>26</td><td class='n'>190</td><td class='n'>202</td><td class='n'>183</td><td class='n'>10</td><td class='n'>6</td><td>04:35 to 01:35 (next day)</td><td class='n'>31.4</td><td>Davis<br><span class='small'>towards Foster</span></td></tr><tr><td>Green Line</td><td class='n'>30</td><td class='n'>32.9</td><td class='n'>256</td><td class='n'>228</td><td class='n'>224</td><td class='n'>7</td><td class='n'>8.6</td><td>03:45 to 01:11 (next day)</td><td class='n'>29.1</td><td>Harlem/Lake<br><span class='small'>towards Oak Park (Green)</span></td></tr><tr><td>Pink Line</td><td class='n'>21</td><td class='n'>17.3</td><td class='n'>123</td><td class='n'>108</td><td class='n'>102</td><td class='n'>7</td><td class='n'>8.6</td><td>04:00 to 01:00 (next day)</td><td class='n'>29.1</td><td>Quincy<br><span class='small'>towards Washington/Wells</span></td></tr><tr><td>Yellow Line</td><td class='n'>3</td><td class='n'>7.9</td><td class='n'>180</td><td class='n'>136</td><td class='n'>136</td><td class='n'>5</td><td class='n'>12</td><td>04:35 to 23:15</td><td class='n'>52.8</td><td>Dempster-Skokie<br><span class='small'>towards Oakton-Skokie</span></td></tr></tbody></table></div>
+<p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/chicago">CSV files for Chicago</a> (lines, trains in service, hourly departures).</p>
+<h2>How to read this</h2>
+<ul>
+<li><b>Sample days.</b> Weekday Tue 19 Jan 2027, Saturday Sat 16 Jan 2027, Sunday Sun 10 Jan 2027. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
+<li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
+<li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
+<li><b>Times after midnight</b> belong to the previous service day and are shown as "next day".</li>
+</ul>
+<h2>Data quality notes</h2>
+<ul><li>No specific issues were found with the checks used in this atlas.</li></ul>
+<h2>Source and licence</h2>
+<ul>
+<li>Publisher: Chicago Transit Authority (CTA)</li>
+<li>Feed: <a href="https://mobilitydatabase.org/feeds/gtfs/mdb-389">Mobility Database mdb-389</a>, downloaded 2026-12-18 (SHA-256 0e233511248e8624...)</li>
+<li>Calendar covered by the feed: 2026-12-11 to 2027-02-28</li>
+<li>Licence: not stated in the Mobility Database catalog; see the publisher's terms</li>
+<li>Route types in the feed: 3: 124, 1: 8; included here: metro.</li>
+</ul>
+<p class="small">This page is an independent analysis and is not produced or endorsed by the operator or the transport authority.
+Corrections are welcome through the <a href="https://github.com/datawithowais/world-metro-atlas/issues">project issues</a>.</p>
+
+<script>
+document.querySelectorAll('table.sortable').forEach(function(t){
+ t.querySelectorAll('th').forEach(function(th,i){th.addEventListener('click',function(){
+  var b=t.tBodies[0],r=Array.from(b.rows),asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
+  r.sort(function(x,y){var a=x.cells[i].dataset.v||x.cells[i].textContent,c=y.cells[i].dataset.v||y.cells[i].textContent;
+   var na=parseFloat(a),nc=parseFloat(c);if(!isNaN(na)&&!isNaN(nc)){return asc?na-nc:nc-na}
+   return asc?a.localeCompare(c):c.localeCompare(a)});r.forEach(function(x){b.appendChild(x)})})})});
+</script>
+
+</main>
+<footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
+Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+</body>
+</html>

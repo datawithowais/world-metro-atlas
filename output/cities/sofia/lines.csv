@@ -1,0 +1,5 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+M3,Генерал Владимир Вазов - Горна баня - Генерал Владимир Вазов,#39B54A,metro,15,14.5,439,260,260,15,08:00,4.0,10.0,ОВЧА КУПЕЛ,towards МИЗИЯ,04:59,23:53,31.4
+M2,Бизнес парк - Витоша - Бизнес парк,#1C75BC,metro,13,12.0,305,218,218,10,08:00,6.0,7.3,ЛОМСКО ШОСЕ,towards ОБЕЛЯ,04:59,24:42,31.2
+M1,БИЗНЕС ПАРК - СЛИВНИЦА - БИЗНЕС ПАРК,#EB2227,metro,16,17.3,260,178,178,10,08:00,6.0,6.7,ЛЮЛИН,towards СЛИВНИЦА,05:03,23:48,32.0
+M4,ЛЕТИЩЕ СОФИЯ - СЛИВНИЦА - ЛЕТИЩЕ СОФИЯ,#FFDE17,metro,19,21.5,258,174,174,10,07:00,6.0,6.7,Ф. ЖОЛИО-КЮРИ,towards Г. М. ДИМИТРОВ,04:55,23:33,31.9

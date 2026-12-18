@@ -1,0 +1,2 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+M1,Evka 3 – Narlıdere Kaymakamlık,#0038EF,metro,24,24.1,328,296,220,12,07:00,5.0,8.0,Basmane,towards Hilal,06:00,24:10,31.6

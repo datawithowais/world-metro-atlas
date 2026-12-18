@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brussels metro: service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="Brussels Metro from its official GTFS timetable: 4 lines, 61 stations, about 39 km, up to 12 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta name="author" content="Muhammad Owais">
+<link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/brussels.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Brussels metro: service analysis from open timetable data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="Brussels Metro from its official GTFS timetable: 4 lines, 61 stations, about 39 km, up to 12 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/brussels.html">
+<meta property="og:site_name" content="World Metro Atlas">
+<meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/brussels-trains-in-service.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Brussels Metro: service analysis from open timetable data", "description": "Brussels Metro from its official GTFS timetable: 4 lines, 61 stations, about 39 km, up to 12 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/brussels.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-data-scientist/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-data-scientist/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Brussels, Belgium"}}</script>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site div{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header.site a{color:var(--ink);text-decoration:none;font-weight:600}
+header.site nav a{font-weight:400;color:var(--muted);margin-left:16px}
+main{max-width:980px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+p.lead{font-size:1.08rem;color:#334155}
+.byline{color:var(--muted);font-size:.93rem;margin-bottom:1.4em}
+.byline a,main a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:#fff}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f5f7;font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table.sortable th{cursor:pointer;user-select:none}
+table.sortable th:after{content:" \2195";color:#b0b8c2;font-size:.8em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:1em 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-size:1.35rem}
+.kpi span{color:var(--muted);font-size:.85rem}
+figure{margin:1.2em 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+figure img{max-width:100%;height:auto;display:block}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+ul.obs li{margin-bottom:.55em}
+.note{background:#fff8e6;border:1px solid #f1e0b0;border-radius:6px;padding:10px 14px;font-size:.93rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer div{max-width:980px;margin:0 auto;padding:18px 20px}
+.small{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div><a href="../index.html">World Metro Atlas</a>
+<nav><a href="../index.html#cities">Cities</a><a href="../method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
+<main>
+
+<p class="small"><a href="../index.html">World Metro Atlas</a> / Europe / Brussels</p>
+<h1>Brussels Metro: how the timetable runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
+<p class="lead">A reading of the official Brussels Metro timetable (metro routes only), using the
+same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
+what actually ran.</p>
+<div class="kpis"><div class="kpi"><b>4</b><span>lines</span></div><div class="kpi"><b>61</b><span>stations</span></div><div class="kpi"><b>39 km</b><span>route length (estimate)</span></div><div class="kpi"><b>1,383</b><span>weekday train trips</span></div><div class="kpi"><b>12 / h</b><span>highest peak frequency (line 5)</span></div><div class="kpi"><b>5 min</b><span>shortest peak headway</span></div><div class="kpi"><b>04:58 to 00:30</b><span>first and last departure</span></div><div class="kpi"><b>27.8 km/h</b><span>average scheduled speed</span></div></div>
+<h2>What the timetable shows</h2>
+<ul class="obs"><li>The timetable for the Metro lists 4 lines and 61 stations, with about 39 km of route. On the sample weekday (Thu 10 Dec 2026) it schedules 1,383 train trips.</li><li>The most frequent line is 5, with 12 trains in its busiest hour (07:00) at DELTA towards BEAULIEU, about one train every 5 minutes. The median line runs 11.5 trains per hour at its peak; the median across all cities in this atlas is 14.5.</li><li>The weekday peak is moderate: 55 trains are running around 07:50 and about 37 at midday (67% of the peak).</li><li>Saturday has 76% of the weekday trips and Sunday 67% (atlas medians: 80% and 66%).</li><li>The first weekday departure is at 04:58 and the last at 00:30 (next day). Average scheduled speed, end to end including station stops, is 27.8 km/h, below the atlas median of 31.6 km/h; the average trip covers 13.9 km in 30 minutes.</li></ul>
+<h2>Charts</h2>
+<figure><img src="../img/brussels-trains-in-service.png" alt="Line chart of scheduled trains in service in Brussels through a weekday, Saturday and Sunday" width="836" height="374" loading="lazy">
+<figcaption>Trains running at each moment of the day (5-minute steps). Trips that run past midnight are shown at the start of the chart.</figcaption></figure>
+<figure><img src="../img/brussels-peak-frequency.png" alt="Bar chart of peak trains per hour by line in Brussels" loading="lazy">
+<figcaption>Departures in the busiest clock hour at each line's count point, one direction, on the sample weekday.</figcaption></figure>
+<figure><img src="../img/brussels-hourly-frequency.png" alt="Weekday trains per hour by line in Brussels" loading="lazy">
+<figcaption>Departures in each clock hour of the weekday at each line's count point.</figcaption></figure>
+<h2>Lines</h2>
+<div class="scroll"><table class="sortable">
+<thead><tr><th>Line</th><th class="n">Stations</th><th class="n">Length km</th><th class="n">Weekday trips</th><th class="n">Saturday</th><th class="n">Sunday</th><th class="n">Peak trains/h</th><th class="n">Peak headway min</th><th>First to last</th><th class="n">Speed km/h</th><th>Count point</th></tr></thead>
+<tbody><tr><td>5<br><span class="small">ERASME - HERRMANN-DEBROUX</span></td><td class='n'>28</td><td class='n'>17.5</td><td class='n'>364</td><td class='n'>267</td><td class='n'>226</td><td class='n'>12</td><td class='n'>5</td><td>05:06 to 00:23 (next day)</td><td class='n'>28.8</td><td>DELTA<br><span class='small'>towards BEAULIEU</span></td></tr><tr><td>1<br><span class="small">GARE DE L&#x27;OUEST - STOCKEL</span></td><td class='n'>30</td><td class='n'>18.7</td><td class='n'>361</td><td class='n'>260</td><td class='n'>221</td><td class='n'>12</td><td class='n'>5</td><td>04:58 to 00:30 (next day)</td><td class='n'>28.2</td><td>MERODE<br><span class='small'>towards MONTGOMERY</span></td></tr><tr><td>6<br><span class="small">ROI BAUDOUIN - ELISABETH</span></td><td class='n'>27</td><td class='n'>16.3</td><td class='n'>333</td><td class='n'>268</td><td class='n'>248</td><td class='n'>11</td><td class='n'>5.5</td><td>05:06 to 00:20 (next day)</td><td class='n'>27.3</td><td>BOCKSTAEL<br><span class='small'>towards STUYVENBERGH</span></td></tr><tr><td>2<br><span class="small">SIMONIS - ELISABETH</span></td><td class='n'>19</td><td class='n'>10.3</td><td class='n'>325</td><td class='n'>253</td><td class='n'>233</td><td class='n'>11</td><td class='n'>5.5</td><td>05:20 to 00:24 (next day)</td><td class='n'>26.4</td><td>GARE DE L&#x27;OUEST<br><span class='small'>towards BEEKKANT</span></td></tr></tbody></table></div>
+<p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/brussels">CSV files for Brussels</a> (lines, trains in service, hourly departures).</p>
+<h2>How to read this</h2>
+<ul>
+<li><b>Sample days.</b> Weekday Thu 10 Dec 2026, Saturday Sat 02 Jan 2027, Sunday Sun 20 Dec 2026. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
+<li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
+<li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
+<li><b>Times after midnight</b> belong to the previous service day and are shown as "next day".</li>
+</ul>
+<h2>Data quality notes</h2>
+<ul><li>No specific issues were found with the checks used in this atlas.</li></ul>
+<h2>Source and licence</h2>
+<ul>
+<li>Publisher: Société des Transports Intercommunaux de Bruxelles/Maatschappij voor het Intercommunaal Vervoer te Brussel (STIB / MIVB)</li>
+<li>Feed: <a href="https://mobilitydatabase.org/feeds/gtfs/mdb-3675">Mobility Database mdb-3675</a>, downloaded 2026-12-18 (SHA-256 a84ae98ae8b88cd4...)</li>
+<li>Calendar covered by the feed: 2026-12-07 to 2027-01-03</li>
+<li>Licence: <a href="https://data.belgianmobility.io/en/terms.html">https://data.belgianmobility.io/en/terms.html</a></li>
+<li>Route types in the feed: 3: 66, 0: 18, 1: 4; included here: metro.</li>
+</ul>
+<p class="small">This page is an independent analysis and is not produced or endorsed by the operator or the transport authority.
+Corrections are welcome through the <a href="https://github.com/datawithowais/world-metro-atlas/issues">project issues</a>.</p>
+
+<script>
+document.querySelectorAll('table.sortable').forEach(function(t){
+ t.querySelectorAll('th').forEach(function(th,i){th.addEventListener('click',function(){
+  var b=t.tBodies[0],r=Array.from(b.rows),asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
+  r.sort(function(x,y){var a=x.cells[i].dataset.v||x.cells[i].textContent,c=y.cells[i].dataset.v||y.cells[i].textContent;
+   var na=parseFloat(a),nc=parseFloat(c);if(!isNaN(na)&&!isNaN(nc)){return asc?na-nc:nc-na}
+   return asc?a.localeCompare(c):c.localeCompare(a)});r.forEach(function(x){b.appendChild(x)})})})});
+</script>
+
+</main>
+<footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
+Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+</body>
+</html>

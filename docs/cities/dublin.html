@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dublin metro (Luas): service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="Dublin Luas from its official GTFS timetable: 2 lines, 67 stations, about 45 km, up to 29 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta name="author" content="Muhammad Owais">
+<link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/dublin.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dublin metro (Luas): service analysis from open timetable data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="Dublin Luas from its official GTFS timetable: 2 lines, 67 stations, about 45 km, up to 29 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/dublin.html">
+<meta property="og:site_name" content="World Metro Atlas">
+<meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/dublin-trains-in-service.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Dublin Luas: service analysis from open timetable data", "description": "Dublin Luas from its official GTFS timetable: 2 lines, 67 stations, about 45 km, up to 29 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/dublin.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-data-scientist/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-data-scientist/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Dublin, Ireland"}}</script>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site div{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header.site a{color:var(--ink);text-decoration:none;font-weight:600}
+header.site nav a{font-weight:400;color:var(--muted);margin-left:16px}
+main{max-width:980px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+p.lead{font-size:1.08rem;color:#334155}
+.byline{color:var(--muted);font-size:.93rem;margin-bottom:1.4em}
+.byline a,main a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:#fff}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f5f7;font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table.sortable th{cursor:pointer;user-select:none}
+table.sortable th:after{content:" \2195";color:#b0b8c2;font-size:.8em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:1em 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-size:1.35rem}
+.kpi span{color:var(--muted);font-size:.85rem}
+figure{margin:1.2em 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+figure img{max-width:100%;height:auto;display:block}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+ul.obs li{margin-bottom:.55em}
+.note{background:#fff8e6;border:1px solid #f1e0b0;border-radius:6px;padding:10px 14px;font-size:.93rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer div{max-width:980px;margin:0 auto;padding:18px 20px}
+.small{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div><a href="../index.html">World Metro Atlas</a>
+<nav><a href="../index.html#cities">Cities</a><a href="../method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
+<main>
+
+<p class="small"><a href="../index.html">World Metro Atlas</a> / Europe / Dublin</p>
+<h1>Dublin Luas: how the timetable runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
+<p class="lead">A reading of the official Dublin Luas timetable (tram / light rail routes only), using the
+same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
+what actually ran.</p>
+<div class="kpis"><div class="kpi"><b>2</b><span>lines</span></div><div class="kpi"><b>67</b><span>stations</span></div><div class="kpi"><b>45 km</b><span>route length (estimate)</span></div><div class="kpi"><b>1,540</b><span>weekday train trips</span></div><div class="kpi"><b>29 / h</b><span>highest peak frequency (line Green)</span></div><div class="kpi"><b>2.1 min</b><span>shortest peak headway</span></div><div class="kpi"><b>05:28 to 00:30</b><span>first and last departure</span></div><div class="kpi"><b>20.4 km/h</b><span>average scheduled speed</span></div></div>
+<h2>What the timetable shows</h2>
+<ul class="obs"><li>The timetable for the Luas lists 2 lines and 67 stations, with about 45 km of route. On the sample weekday (Thu 21 Jan 2027) it schedules 1,540 train trips.</li><li>The most frequent line is Green, with 29 trains in its busiest hour (18:00) at Balally towards Kilmacud, about one train every 2.1 minutes. The median line runs 26.5 trains per hour at its peak; the median across all cities in this atlas is 14.5.</li><li>The weekday peak is moderate: 98 trains are running around 18:25 and about 77 at midday (79% of the peak).</li><li>Saturday has 41% of the weekday trips and Sunday 35% (atlas medians: 80% and 66%).</li><li>The first weekday departure is at 05:28 and the last at 00:30 (next day). Average scheduled speed, end to end including station stops, is 20.4 km/h, below the atlas median of 31.6 km/h; the average trip covers 15.9 km in 47 minutes.</li></ul>
+<h2>Charts</h2>
+<figure><img src="../img/dublin-trains-in-service.png" alt="Line chart of scheduled trains in service in Dublin through a weekday, Saturday and Sunday" width="836" height="374" loading="lazy">
+<figcaption>Trains running at each moment of the day (5-minute steps). Trips that run past midnight are shown at the start of the chart.</figcaption></figure>
+<figure><img src="../img/dublin-peak-frequency.png" alt="Bar chart of peak trains per hour by line in Dublin" loading="lazy">
+<figcaption>Departures in the busiest clock hour at each line's count point, one direction, on the sample weekday.</figcaption></figure>
+<figure><img src="../img/dublin-hourly-frequency.png" alt="Weekday trains per hour by line in Dublin" loading="lazy">
+<figcaption>Departures in each clock hour of the weekday at each line's count point.</figcaption></figure>
+<h2>Lines</h2>
+<div class="scroll"><table class="sortable">
+<thead><tr><th>Line</th><th class="n">Stations</th><th class="n">Length km</th><th class="n">Weekday trips</th><th class="n">Saturday</th><th class="n">Sunday</th><th class="n">Peak trains/h</th><th class="n">Peak headway min</th><th>First to last</th><th class="n">Speed km/h</th><th>Count point</th></tr></thead>
+<tbody><tr><td>Green<br><span class="small">Parnell - Brides Glen</span></td><td class='n'>35</td><td class='n'>23.3</td><td class='n'>736</td><td class='n'>270</td><td class='n'>155</td><td class='n'>29</td><td class='n'>2.1</td><td>05:30 to 00:17 (next day)</td><td class='n'>20.4</td><td>Balally<br><span class='small'>towards Kilmacud</span></td></tr><tr><td>Red<br><span class="small">The Point - Tallaght</span></td><td class='n'>32</td><td class='n'>22.2</td><td class='n'>804</td><td class='n'>366</td><td class='n'>377</td><td class='n'>24</td><td class='n'>2.5</td><td>05:28 to 00:30 (next day)</td><td class='n'>20.4</td><td>Kingswood<br><span class='small'>towards Belgard</span></td></tr></tbody></table></div>
+<p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/dublin">CSV files for Dublin</a> (lines, trains in service, hourly departures).</p>
+<h2>How to read this</h2>
+<ul>
+<li><b>Sample days.</b> Weekday Thu 21 Jan 2027, Saturday Sat 16 Jan 2027, Sunday Sun 17 Jan 2027. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
+<li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
+<li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
+<li><b>Times after midnight</b> belong to the previous service day and are shown as "next day".</li>
+</ul>
+<h2>Data quality notes</h2>
+<ul><li>The feed has no parent stations, so stations were counted by unique stop name.</li></ul>
+<h2>Source and licence</h2>
+<ul>
+<li>Publisher: LUAS</li>
+<li>Feed: <a href="https://mobilitydatabase.org/feeds/gtfs/mdb-2638">Mobility Database mdb-2638</a>, downloaded 2026-12-18 (SHA-256 ea67be9579ec24c2...)</li>
+<li>Calendar covered by the feed: 2026-12-16 to 2027-12-09</li>
+<li>Licence: <a href="https://www.transportforireland.ie/transitData/PT_Data.html">https://www.transportforireland.ie/transitData/PT_Data.html</a></li>
+<li>Route types in the feed: 0: 2; included here: tram / light rail.</li>
+</ul>
+<p class="small">This page is an independent analysis and is not produced or endorsed by the operator or the transport authority.
+Corrections are welcome through the <a href="https://github.com/datawithowais/world-metro-atlas/issues">project issues</a>.</p>
+
+<script>
+document.querySelectorAll('table.sortable').forEach(function(t){
+ t.querySelectorAll('th').forEach(function(th,i){th.addEventListener('click',function(){
+  var b=t.tBodies[0],r=Array.from(b.rows),asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
+  r.sort(function(x,y){var a=x.cells[i].dataset.v||x.cells[i].textContent,c=y.cells[i].dataset.v||y.cells[i].textContent;
+   var na=parseFloat(a),nc=parseFloat(c);if(!isNaN(na)&&!isNaN(nc)){return asc?na-nc:nc-na}
+   return asc?a.localeCompare(c):c.localeCompare(a)});r.forEach(function(x){b.appendChild(x)})})})});
+</script>
+
+</main>
+<footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
+Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+</body>
+</html>

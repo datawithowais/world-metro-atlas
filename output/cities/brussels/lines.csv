@@ -1,0 +1,5 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+5,ERASME - HERRMANN-DEBROUX,#F6A90B,metro,28,17.5,364,267,226,12,07:00,5.0,8.3,DELTA,towards BEAULIEU,05:06,24:23,28.8
+1,GARE DE L'OUEST - STOCKEL,#B5378C,metro,30,18.7,361,260,221,12,07:00,5.0,8.0,MERODE,towards MONTGOMERY,04:58,24:30,28.2
+6,ROI BAUDOUIN - ELISABETH,#0066A3,metro,27,16.3,333,268,248,11,07:00,5.5,8.0,BOCKSTAEL,towards STUYVENBERGH,05:06,24:20,27.3
+2,SIMONIS - ELISABETH,#ED6C23,metro,19,10.3,325,253,233,11,07:00,5.5,8.0,GARE DE L'OUEST,towards BEEKKANT,05:20,24:24,26.4

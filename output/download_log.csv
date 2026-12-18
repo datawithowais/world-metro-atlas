@@ -1,0 +1,43 @@
+feed_id,url,downloaded_utc,bytes,sha256,status
+mdb-648,https://files.mobilitydatabase.org/mdb-648/latest.zip,2026-12-18 08:39,36124737,dd4417cb0d3b09e8a8d2b2158e1890d7c95199107ccd4b3b5c2a2501cf5711bb,ok
+mdb-767,https://files.mobilitydatabase.org/mdb-767/latest.zip,2026-12-18 08:39,49728558,9cb6c49cf2bcc953b91d518578152f77fed202c3e38894bf58eaeb920bc98d31,ok
+mdb-990,https://files.mobilitydatabase.org/mdb-990/latest.zip,2026-12-18 08:40,72861492,2671c7cab62ac59476a7f462b5a6eee557cd33efc5122fb70a5019635db4b9cc,ok
+mdb-2092,https://files.mobilitydatabase.org/mdb-2092/latest.zip,2026-12-18 08:40,89949064,701837b31400aa1b7326feb88e4fb57610a2594c1d68e4b293c49706b69c1650,ok
+mdb-865,https://files.mobilitydatabase.org/mdb-865/latest.zip,2026-12-18 08:41,87702743,2e0937c3b33fb298ca7dfc5bd1b915a7a8089bfcdb9633276ad83400dbc459d8,ok
+mdb-2359,https://files.mobilitydatabase.org/mdb-2359/latest.zip,2026-12-18 08:42,9997914,85377a1378d2f453a529fdc5b236e69d1981b97141e6df3b9db4fae1d4c4633d,ok
+mdb-794,https://files.mobilitydatabase.org/mdb-794/latest.zip,2026-12-18 08:43,1503773,16e8e53ce16ab6d73efc2896be7aaeeb351a1f48f661ac7faa0a9e5b38204fb7,ok
+tld-716,https://files.mobilitydatabase.org/tld-716/latest.zip,2026-12-18 08:43,610153,3e1584456803ef610c73c26dc15969467f4c8116f424e08b50d047642b7c2b2e,ok
+mdb-3052,https://files.mobilitydatabase.org/mdb-3052/latest.zip,2026-12-18 08:43,2539128,8237ba0122128ed6b7ebdded9d5074173d93dc057f8be2f94c2c4ccefb1a8f70,ok
+mdb-2781,https://files.mobilitydatabase.org/mdb-2781/latest.zip,2026-12-18 08:43,17087,74535ba64fd6ab9fc4d7215f06428ba609bac8d4a0020e65ee92802e998d9a3e,ok
+mdb-2830,https://files.mobilitydatabase.org/mdb-2830/latest.zip,2026-12-18 08:43,1225387,b72fdd7b6d8303c051d32c502a4637f3f4c392fad04f3e9c2295ee3e828b83c2,ok
+mdb-2333,https://files.mobilitydatabase.org/mdb-2333/latest.zip,2026-12-18 08:43,11324845,8b4ccbfefbce8df19deab71b1504d82dbc137b5d2154e60a5cfe9421cb334e21,ok
+mdb-3233,https://files.mobilitydatabase.org/mdb-3233/latest.zip,2026-12-18 08:44,78552069,1b7a4af0b3b1b744af2b4fa50563a62d250c830e62f7f0e0790df8755f224932,ok
+mdb-3675,https://files.mobilitydatabase.org/mdb-3675/latest.zip,2026-12-18 08:45,17267979,a84ae98ae8b88cd44c5d1834eae8584aca2939d693ca0b07c87a7f1beccd9287,ok
+mdb-2666,https://files.mobilitydatabase.org/mdb-2666/latest.zip,2026-12-18 08:45,27483517,a6b935bed6b414e55dc635ae85321c5fe11aa69a4703c986753dbf9c025a40a6,ok
+mdb-1294,https://files.mobilitydatabase.org/mdb-1294/latest.zip,2026-12-18 08:45,68948541,726dedc47ed664ccd5c7c33bbcc101e588edd7c8ccb43c91696bd8f8b8031cad,ok
+mdb-3587,https://files.mobilitydatabase.org/mdb-3587/latest.zip,2026-12-18 08:46,14603587,3a3e537539095038209ef357d1ef67f2dc2114d02b48dbab072a2339fb62213d,ok
+tdg-80921,https://files.mobilitydatabase.org/tdg-80921/latest.zip,2026-12-18 08:46,179604473,00ca5ad2ac125e35d19f0e23cdbacce5f4dbb4a16419c7fda0b6e78873c3d2f0,ok
+tdg-81943,https://files.mobilitydatabase.org/tdg-81943/latest.zip,2026-12-18 08:47,42304957,e23ab457d7409ebb0cfa12842cffb9cba9bf251281ec76194ab115a7d2ab90de,ok
+tdg-81678,https://files.mobilitydatabase.org/tdg-81678/latest.zip,2026-12-18 08:49,16120885,936fe0cd30b06c26589e806cc1e36a15a2b90a31fd0d9760ce5fdddfa27fb540,ok
+tdg-81995,https://files.mobilitydatabase.org/tdg-81995/latest.zip,2026-12-18 08:49,13496877,142873f83ee0a5823e4c467d3e627beca20eb7e3200cbe4745099216dc00ef17,ok
+tdg-83281,https://files.mobilitydatabase.org/tdg-83281/latest.zip,2026-12-18 08:50,15584665,886be57ccf72ea15fdad8bfce52bce02f31f0fa893e04a810c4102aaab29d8ec,ok
+tdg-39589,https://files.mobilitydatabase.org/tdg-39589/latest.zip,2026-12-18 08:50,9313434,eb8be4d5ff19101a98e51c2a76bdae3243497779901ad0f781a52641800fe3b1,ok
+mdb-2848,https://files.mobilitydatabase.org/mdb-2848/latest.zip,2026-12-18 08:50,21524802,5ae321d6c1a6554372a798428e086d13127822353b5479a8009c01ec3e8510f2,ok
+mdb-2098,https://files.mobilitydatabase.org/mdb-2098/latest.zip,2026-12-18 08:52,8642965,,failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>
+mdb-3230,https://files.mobilitydatabase.org/mdb-3230/latest.zip,2026-12-18 08:52,1402340,fb29400df1650c1bc74e02d99af3c694bb283bb01e6571e7c123bab54d1f44b2,ok
+mdb-2638,https://files.mobilitydatabase.org/mdb-2638/latest.zip,2026-12-18 08:52,2427580,ea67be9579ec24c24abb30dfba604d8658ebdd7c4852436131c3d6758b4c80cc,ok
+mdb-1824,https://files.mobilitydatabase.org/mdb-1824/latest.zip,2026-12-18 08:52,116277,c1a86738dac8de3749aff96f0ce92f432be6a4e9ce67769c2854a530f92ce5fd,ok
+mdb-2519,https://files.mobilitydatabase.org/mdb-2519/latest.zip,2026-12-18 08:52,154736738,54645ff39195caf6cba98ea0dd1d3d1b958ca725afee4e9569e870eb4d01aebf,ok
+mdb-3629,https://files.mobilitydatabase.org/mdb-3629/latest.zip,2026-12-18 08:57,1397932,ffa56b89733a2e8eaebe84681281cbd599a1ea5280876e16ecf569c5ecc0507a,ok
+mdb-3359,https://files.mobilitydatabase.org/mdb-3359/latest.zip,2026-12-18 08:57,16036647,eb30fa5d5ca875b8ec33f7ae22f851e571c43c57452c5c6cc255f19655f9fa2c,ok
+mdb-516,https://files.mobilitydatabase.org/mdb-516/latest.zip,2026-12-18 08:57,5606305,acb122715bd90aeacf61f4559722ccf0b7de9c63317200a6dd7480246488f1e6,ok
+mdb-389,https://files.mobilitydatabase.org/mdb-389/latest.zip,2026-12-18 08:57,99954395,0e233511248e8624c354abacd42c11d27bee3533dfd50d78f9b977401ef6bd70,ok
+mdb-437,https://files.mobilitydatabase.org/mdb-437/latest.zip,2026-12-18 08:58,-1,,failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>
+mdb-53,https://files.mobilitydatabase.org/mdb-53/latest.zip,2026-12-18 08:59,1139293,5b656bc5044e1dfed48eaa1badac6bb0bb2ab62521747377c7dcce2339682202,ok
+mdb-1847,https://files.mobilitydatabase.org/mdb-1847/latest.zip,2026-12-18 08:59,5218262,36ae0bea147c5b81148e3f9d68325b2ed054209690bb4f31470b4a6b8802f543,ok
+mdb-30,https://files.mobilitydatabase.org/mdb-30/latest.zip,2026-12-18 09:00,1278415,846ccd1699c296a4df9701827169ac35d4b490e036ced6b725de553c987bfa19,ok
+mdb-470,https://files.mobilitydatabase.org/mdb-470/latest.zip,2026-12-18 09:01,56256,aff3faea1233ff34e9237e2598228eb42709b0d3191f3752d7f4d8636b0650c1,ok
+mdb-331,https://files.mobilitydatabase.org/mdb-331/latest.zip,2026-12-18 09:01,-1,,failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>
+mdb-3728,https://files.mobilitydatabase.org/mdb-3728/latest.zip,2026-12-18 09:01,3124816,df8c5ec6a22c0672f03c90f040e5063c63aaf6368e561c804ff8fbc47f2c6c62,ok
+mdb-2126,https://files.mobilitydatabase.org/mdb-2126/latest.zip,2026-12-18 09:01,74181968,d2a0c3de7763c4635e4b8f551fcb29871af411697019a403743f1412a4cc8ed4,ok
+mdb-696,https://files.mobilitydatabase.org/mdb-696/latest.zip,2026-12-18 09:08,16213503,ceedd52b0b03d78b41af910c0a9efdc39c474f33aea856aa7049ad1f20d17700,ok

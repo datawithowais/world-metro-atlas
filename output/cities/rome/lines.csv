@@ -1,0 +1,5 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+MEA,,#E27439,metro,27,18.4,556,571,431,18,08:00,3.3,16.7,Anagnina,towards Cinecitta',05:30,23:30,26.9
+MEB,,#0570B5,metro,22,18.1,242,268,242,7,07:00,8.6,6.7,Basilica San Paolo,towards Garbatella,05:30,23:30,27.9
+MEB1,,#0570B5,metro,19,17.3,240,268,240,7,06:00,8.6,6.7,Basilica San Paolo,towards Garbatella,05:33,23:27,26.6
+MEC,,#008456,metro,25,22.5,231,255,231,7,06:00,8.6,6.7,Alessandrino,towards Parco Di Centocelle,05:30,23:30,32.2

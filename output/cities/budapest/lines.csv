@@ -1,0 +1,5 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+M1,,#FFD800,metro,11,4.2,646,508,478,24,08:00,2.5,17.0,Deák Ferenc tér,towards Vörösmarty tér,04:32,23:45,20.7
+M3,,#005CA5,metro,20,16.5,595,420,384,24,07:00,2.5,13.7,Kálvin tér,towards Ferenciek tere,04:21,23:46,30.5
+M2,,#E41F18,metro,11,10.2,590,420,384,24,16:00,2.5,13.7,Keleti pályaudvar,towards Blaha Lujza tér,04:28,23:53,33.3
+M4,,#4CA22F,metro,10,6.7,558,428,392,24,07:00,2.5,12.7,Kelenföld vasútállomás,towards Bikás park,04:27,24:00,30.7

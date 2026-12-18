@@ -1,0 +1,3 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+Green,Parnell - Brides Glen,,tram / light rail,35,23.3,736,270,155,29,18:00,2.1,20.7,Balally,towards Kilmacud,05:30,24:17,20.4
+Red,The Point - Tallaght,,tram / light rail,32,22.2,804,366,377,24,15:00,2.5,21.0,Kingswood,towards Belgard,05:28,24:30,20.4

@@ -1,0 +1,3 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+M2,Gèze - Sainte-Marguerite Dromel,#E30613,metro,13,8.9,406,312,242,17,08:00,3.5,12.0,Bougainville,towards Gèze,04:50,21:30,30.9
+M1,La Rose - La Fourragère,#009FE3,metro,18,12.8,410,344,224,16,08:00,3.8,12.7,Baille,towards Castellane,05:00,21:30,31.2

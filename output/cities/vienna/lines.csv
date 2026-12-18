@@ -1,0 +1,6 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+U1,Oberlaa - Leopoldau,#E3000F,metro,24,19.0,608,454,426,24,08:00,2.5,16.0,Aderklaaer Straße,towards Großfeldsiedlung,04:51,24:13,34.0
+U3,Ottakring - Simmering,#EF7C00,metro,21,13.4,629,452,424,23,17:00,2.6,16.0,Enkplatz,towards Simmering,04:50,24:23,31.0
+U6,Siebenhirten - Floridsdorf,#9D6830,metro,24,17.4,629,466,438,22,07:00,2.7,16.3,Dresdner Straße,towards Handelskai,04:39,24:35,29.3
+U2,Seestadt - Schottentor,#A862A4,metro,21,16.9,512,459,431,18,07:00,3.3,12.7,Donaumarina,towards Donaustadtbrücke,04:48,24:30,33.5
+U4,Hütteldorf - Heiligenstadt,#319F49,metro,20,16.4,510,450,422,18,07:00,3.3,12.7,Braunschweiggasse,towards Hietzing,04:45,24:15,32.8

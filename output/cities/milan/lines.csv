@@ -1,0 +1,6 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+4,m4 - linea blu,#0000ee,metro,21,14.1,832,554,496,33,08:00,1.8,20.0,ARGONNE,towards STAZIONE FORLANINI,05:40,24:26,30.1
+1,m1 - linea rossa,#ff0000,metro,38,25.2,681,579,579,26,07:00,2.3,16.3,SESTO MARELLI,towards SESTO RONDO,05:40,24:20,27.5
+2,m2 - linea verde,#73ff01,metro,35,38.3,578,423,313,23,08:00,2.6,15.0,CASCINA GOBBA,towards CRESCENZAGO,05:40,24:32,28.8
+5,m5 - linea lilla,#c876b1,metro,19,12.2,566,508,504,18,07:00,3.3,15.0,BICOCCA,towards CA GRANDA,05:40,24:01,26.8
+3,m3 - linea gialla,#fcff01,metro,21,15.6,472,392,334,18,07:00,3.3,12.0,AFFORI CENTRO,towards AFFORI FN,05:40,24:23,30.9

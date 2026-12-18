@@ -1,0 +1,27 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+7,Flushing Local,#9A38A1,metro,22,16.6,535,450,362,23,17:00,2.6,12.0,111 St,towards 103 St-Corona Plaza,03:00,26:56,25.6
+L,14 St-Canarsie Local,#7C858C,metro,24,16.3,554,498,446,20,08:00,3.0,13.0,8 Av,towards 6 Av,03:03,26:52,26.0
+6,Lexington Avenue Local,#009952,metro,38,24.1,438,350,308,19,16:00,3.2,11.0,3 Av-138 St,towards 125 St,03:12,26:59,23.4
+S,42 St Shuttle,#7C858C,metro,11,7.4,914,772,698,18,08:00,3.3,12.0,Grand Central-42 St,towards Times Sq-42 St,03:00,26:53,25.0
+1,Broadway - 7 Avenue Local,#D82233,metro,38,23.5,462,372,308,18,08:00,3.3,10.3,137 St-City College,towards 125 St,03:05,26:54,24.7
+E,8 Avenue Local,#0062CF,metro,36,29.0,410,216,204,14,08:00,4.3,9.0,50 St,towards 42 St-Port Authority Bus Terminal,03:10,26:51,30.3
+F,Queens Blvd Express/6 Av Local,#EB6800,metro,59,49.5,388,216,202,14,17:00,4.3,9.0,Jay St-MetroTech,towards York St,03:00,26:59,26.7
+A,8 Avenue Express,#0062CF,metro,66,58.2,379,286,275,14,17:00,4.3,7.7,Euclid Av,towards Grant Av,03:02,26:59,30.0
+4,Lexington Avenue Express,#009952,metro,54,36.9,368,282,252,14,16:00,4.3,7.7,Kingsbridge Rd,towards Fordham Rd,03:07,26:57,27.2
+7X,Flushing Express,#9A38A1,metro,18,16.5,107,0,0,13,18:00,4.6,0.0,Mets-Willets Point,towards Flushing-Main St,06:15,21:40,26.9
+6X,Pelham Bay Park Express,#009952,metro,29,24.1,114,0,0,11,18:00,5.5,1.7,Buhre Av,towards Pelham Bay Park,06:09,20:16,24.6
+5,Lexington Avenue Express,#009952,metro,55,52.4,329,243,229,10,15:00,6.0,7.3,Eastchester-Dyre Av,towards Baychester Av,03:02,26:43,27.0
+2,7 Avenue Express,#D82233,metro,71,47.7,324,278,246,10,08:00,6.0,7.3,96 St,towards 110 St-Malcolm X Plaza,03:13,26:59,24.2
+Q,Broadway Express,#F6BC26,metro,34,28.8,315,280,264,10,08:00,6.0,7.3,Lexington Av/63 St,towards 57 St-7 Av,03:01,26:45,26.2
+R,Broadway Local,#F6BC26,metro,52,45.3,303,216,216,10,08:00,6.0,7.3,Court St,towards Whitehall St-South Ferry,03:05,26:55,23.6
+3,7 Avenue Express,#D82233,metro,34,29.2,302,235,226,10,07:00,6.0,7.3,96 St,towards 72 St,03:04,26:45,25.0
+J,Nassau St Local,#8E5C33,metro,30,21.4,285,260,232,10,09:00,6.0,7.7,Sutphin Blvd-Archer Av-JFK Airport,towards Jamaica Center-York College,03:08,26:55,23.9
+N,Broadway Local,#F6BC26,metro,50,42.9,285,216,216,10,16:00,6.0,7.3,8 Av,towards 59 St,03:10,26:56,25.4
+M,Queens Blvd Local/6 Av Local,#EB6800,metro,36,29.5,298,274,232,9,08:00,6.7,7.3,Middle Village-Metropolitan Av,towards Fresh Pond Rd,03:02,26:44,24.4
+D,6 Avenue Express,#EB6800,metro,41,41.4,296,216,216,9,09:00,6.7,7.3,125 St,towards 59 St-Columbus Circle,03:05,26:56,26.1
+B,6 Avenue Express,#EB6800,metro,37,38.8,220,0,0,9,17:00,6.7,7.3,135 St,towards 125 St,05:26,21:16,28.0
+G,Brooklyn-Queens Crosstown,#799534,metro,21,16.9,298,268,248,8,07:00,7.5,7.7,Hoyt-Schermerhorn Sts,towards Bergen St,03:04,26:54,27.8
+C,8 Avenue Local,#0062CF,metro,40,29.9,222,162,150,8,10:00,7.5,7.3,168 St,towards 163 St-Amsterdam Av,05:15,22:20,25.2
+W,Broadway Local,#F6BC26,metro,47,38.8,187,0,0,8,09:00,7.5,6.0,Astoria-Ditmars Blvd,towards Astoria Blvd,06:13,22:14,21.8
+Z,Nassau St Express,#8E5C33,metro,21,21.4,12,0,0,4,07:00,15.0,0.0,Jamaica Center-York College,towards Sutphin Blvd-Archer Av-JFK Airport,07:19,17:48,25.6
+FX,Brooklyn F Express,#EB6800,metro,39,43.3,4,0,0,2,07:00,30.0,0.0,Jay St-MetroTech,towards York St,07:07,16:58,29.3

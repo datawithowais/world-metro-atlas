@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New York metro (Subway): service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="New York Subway from its official GTFS timetable: 26 lines, 475 stations, about 387 km, up to 23 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta name="author" content="Muhammad Owais">
+<link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/new-york.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="New York metro (Subway): service analysis from open timetable data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="New York Subway from its official GTFS timetable: 26 lines, 475 stations, about 387 km, up to 23 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/new-york.html">
+<meta property="og:site_name" content="World Metro Atlas">
+<meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/new-york-trains-in-service.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "New York Subway: service analysis from open timetable data", "description": "New York Subway from its official GTFS timetable: 26 lines, 475 stations, about 387 km, up to 23 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/new-york.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-data-scientist/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-data-scientist/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "New York, United States"}}</script>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site div{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header.site a{color:var(--ink);text-decoration:none;font-weight:600}
+header.site nav a{font-weight:400;color:var(--muted);margin-left:16px}
+main{max-width:980px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+p.lead{font-size:1.08rem;color:#334155}
+.byline{color:var(--muted);font-size:.93rem;margin-bottom:1.4em}
+.byline a,main a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:#fff}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f5f7;font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table.sortable th{cursor:pointer;user-select:none}
+table.sortable th:after{content:" \2195";color:#b0b8c2;font-size:.8em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:1em 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-size:1.35rem}
+.kpi span{color:var(--muted);font-size:.85rem}
+figure{margin:1.2em 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+figure img{max-width:100%;height:auto;display:block}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+ul.obs li{margin-bottom:.55em}
+.note{background:#fff8e6;border:1px solid #f1e0b0;border-radius:6px;padding:10px 14px;font-size:.93rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer div{max-width:980px;margin:0 auto;padding:18px 20px}
+.small{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div><a href="../index.html">World Metro Atlas</a>
+<nav><a href="../index.html#cities">Cities</a><a href="../method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
+<main>
+
+<p class="small"><a href="../index.html">World Metro Atlas</a> / North America / New York</p>
+<h1>New York Subway: how the timetable runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
+<p class="lead">A reading of the official New York Subway timetable (metro routes only), using the
+same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
+what actually ran.</p>
+<div class="kpis"><div class="kpi"><b>26</b><span>lines</span></div><div class="kpi"><b>475</b><span>stations</span></div><div class="kpi"><b>387 km</b><span>route length (estimate)</span></div><div class="kpi"><b>8,349</b><span>weekday train trips</span></div><div class="kpi"><b>23 / h</b><span>highest peak frequency (line 7)</span></div><div class="kpi"><b>2.6 min</b><span>shortest peak headway</span></div><div class="kpi"><b>24 hours</b><span>service on the sample weekday</span></div><div class="kpi"><b>26 km/h</b><span>average scheduled speed</span></div></div>
+<h2>What the timetable shows</h2>
+<ul class="obs"><li>The timetable for the Subway lists 26 lines and 475 stations, with about 387 km of route. On the sample weekday (Tue 19 Jan 2027) it schedules 8,349 train trips.</li><li>The most frequent line is 7, with 23 trains in its busiest hour (17:00) at 111 St towards 103 St-Corona Plaza, about one train every 2.6 minutes. The median line runs 10 trains per hour at its peak; the median across all cities in this atlas is 14.5.</li><li>The weekday peak is moderate: 556 trains are running around 08:40 and about 431 at midday (78% of the peak).</li><li>Saturday has 73% of the weekday trips and Sunday 66% (atlas medians: 80% and 66%).</li><li>Trains are scheduled in every hour of the weekday, including overnight, so there is no first or last train to report. Average scheduled speed, end to end including station stops, is 26 km/h, below the atlas median of 31.6 km/h; the average trip covers 24.8 km in 57 minutes.</li></ul>
+<h2>Charts</h2>
+<figure><img src="../img/new-york-trains-in-service.png" alt="Line chart of scheduled trains in service in New York through a weekday, Saturday and Sunday" width="836" height="374" loading="lazy">
+<figcaption>Trains running at each moment of the day (5-minute steps). Trips that run past midnight are shown at the start of the chart.</figcaption></figure>
+<figure><img src="../img/new-york-peak-frequency.png" alt="Bar chart of peak trains per hour by line in New York" loading="lazy">
+<figcaption>Departures in the busiest clock hour at each line's count point, one direction, on the sample weekday.</figcaption></figure>
+<figure><img src="../img/new-york-hourly-frequency.png" alt="Weekday trains per hour by line in New York" loading="lazy">
+<figcaption>Departures in each clock hour of the weekday at each line's count point.</figcaption></figure>
+<h2>Lines</h2>
+<div class="scroll"><table class="sortable">
+<thead><tr><th>Line</th><th class="n">Stations</th><th class="n">Length km</th><th class="n">Weekday trips</th><th class="n">Saturday</th><th class="n">Sunday</th><th class="n">Peak trains/h</th><th class="n">Peak headway min</th><th>First to last</th><th class="n">Speed km/h</th><th>Count point</th></tr></thead>
+<tbody><tr><td>7<br><span class="small">Flushing Local</span></td><td class='n'>22</td><td class='n'>16.6</td><td class='n'>535</td><td class='n'>450</td><td class='n'>362</td><td class='n'>23</td><td class='n'>2.6</td><td>03:00 to 02:56 (next day)</td><td class='n'>25.6</td><td>111 St<br><span class='small'>towards 103 St-Corona Plaza</span></td></tr><tr><td>L<br><span class="small">14 St-Canarsie Local</span></td><td class='n'>24</td><td class='n'>16.3</td><td class='n'>554</td><td class='n'>498</td><td class='n'>446</td><td class='n'>20</td><td class='n'>3</td><td>03:03 to 02:52 (next day)</td><td class='n'>26</td><td>8 Av<br><span class='small'>towards 6 Av</span></td></tr><tr><td>6<br><span class="small">Lexington Avenue Local</span></td><td class='n'>38</td><td class='n'>24.1</td><td class='n'>438</td><td class='n'>350</td><td class='n'>308</td><td class='n'>19</td><td class='n'>3.2</td><td>03:12 to 02:59 (next day)</td><td class='n'>23.4</td><td>3 Av-138 St<br><span class='small'>towards 125 St</span></td></tr><tr><td>S<br><span class="small">42 St Shuttle</span></td><td class='n'>11</td><td class='n'>7.4</td><td class='n'>914</td><td class='n'>772</td><td class='n'>698</td><td class='n'>18</td><td class='n'>3.3</td><td>03:00 to 02:53 (next day)</td><td class='n'>25</td><td>Grand Central-42 St<br><span class='small'>towards Times Sq-42 St</span></td></tr><tr><td>1<br><span class="small">Broadway - 7 Avenue Local</span></td><td class='n'>38</td><td class='n'>23.5</td><td class='n'>462</td><td class='n'>372</td><td class='n'>308</td><td class='n'>18</td><td class='n'>3.3</td><td>03:05 to 02:54 (next day)</td><td class='n'>24.7</td><td>137 St-City College<br><span class='small'>towards 125 St</span></td></tr><tr><td>E<br><span class="small">8 Avenue Local</span></td><td class='n'>36</td><td class='n'>29</td><td class='n'>410</td><td class='n'>216</td><td class='n'>204</td><td class='n'>14</td><td class='n'>4.3</td><td>03:10 to 02:51 (next day)</td><td class='n'>30.3</td><td>50 St<br><span class='small'>towards 42 St-Port Authority Bus Terminal</span></td></tr><tr><td>F<br><span class="small">Queens Blvd Express/6 Av Local</span></td><td class='n'>59</td><td class='n'>49.5</td><td class='n'>388</td><td class='n'>216</td><td class='n'>202</td><td class='n'>14</td><td class='n'>4.3</td><td>03:00 to 02:59 (next day)</td><td class='n'>26.7</td><td>Jay St-MetroTech<br><span class='small'>towards York St</span></td></tr><tr><td>A<br><span class="small">8 Avenue Express</span></td><td class='n'>66</td><td class='n'>58.2</td><td class='n'>379</td><td class='n'>286</td><td class='n'>275</td><td class='n'>14</td><td class='n'>4.3</td><td>03:02 to 02:59 (next day)</td><td class='n'>30</td><td>Euclid Av<br><span class='small'>towards Grant Av</span></td></tr><tr><td>4<br><span class="small">Lexington Avenue Express</span></td><td class='n'>54</td><td class='n'>36.9</td><td class='n'>368</td><td class='n'>282</td><td class='n'>252</td><td class='n'>14</td><td class='n'>4.3</td><td>03:07 to 02:57 (next day)</td><td class='n'>27.2</td><td>Kingsbridge Rd<br><span class='small'>towards Fordham Rd</span></td></tr><tr><td>7X<br><span class="small">Flushing Express</span></td><td class='n'>18</td><td class='n'>16.5</td><td class='n'>107</td><td class='n'>0</td><td class='n'>0</td><td class='n'>13</td><td class='n'>4.6</td><td>06:15 to 21:40</td><td class='n'>26.9</td><td>Mets-Willets Point<br><span class='small'>towards Flushing-Main St</span></td></tr><tr><td>6X<br><span class="small">Pelham Bay Park Express</span></td><td class='n'>29</td><td class='n'>24.1</td><td class='n'>114</td><td class='n'>0</td><td class='n'>0</td><td class='n'>11</td><td class='n'>5.5</td><td>06:09 to 20:16</td><td class='n'>24.6</td><td>Buhre Av<br><span class='small'>towards Pelham Bay Park</span></td></tr><tr><td>5<br><span class="small">Lexington Avenue Express</span></td><td class='n'>55</td><td class='n'>52.4</td><td class='n'>329</td><td class='n'>243</td><td class='n'>229</td><td class='n'>10</td><td class='n'>6</td><td>03:02 to 02:43 (next day)</td><td class='n'>27</td><td>Eastchester-Dyre Av<br><span class='small'>towards Baychester Av</span></td></tr><tr><td>2<br><span class="small">7 Avenue Express</span></td><td class='n'>71</td><td class='n'>47.7</td><td class='n'>324</td><td class='n'>278</td><td class='n'>246</td><td class='n'>10</td><td class='n'>6</td><td>03:13 to 02:59 (next day)</td><td class='n'>24.2</td><td>96 St<br><span class='small'>towards 110 St-Malcolm X Plaza</span></td></tr><tr><td>Q<br><span class="small">Broadway Express</span></td><td class='n'>34</td><td class='n'>28.8</td><td class='n'>315</td><td class='n'>280</td><td class='n'>264</td><td class='n'>10</td><td class='n'>6</td><td>03:01 to 02:45 (next day)</td><td class='n'>26.2</td><td>Lexington Av/63 St<br><span class='small'>towards 57 St-7 Av</span></td></tr><tr><td>R<br><span class="small">Broadway Local</span></td><td class='n'>52</td><td class='n'>45.3</td><td class='n'>303</td><td class='n'>216</td><td class='n'>216</td><td class='n'>10</td><td class='n'>6</td><td>03:05 to 02:55 (next day)</td><td class='n'>23.6</td><td>Court St<br><span class='small'>towards Whitehall St-South Ferry</span></td></tr><tr><td>3<br><span class="small">7 Avenue Express</span></td><td class='n'>34</td><td class='n'>29.2</td><td class='n'>302</td><td class='n'>235</td><td class='n'>226</td><td class='n'>10</td><td class='n'>6</td><td>03:04 to 02:45 (next day)</td><td class='n'>25</td><td>96 St<br><span class='small'>towards 72 St</span></td></tr><tr><td>J<br><span class="small">Nassau St Local</span></td><td class='n'>30</td><td class='n'>21.4</td><td class='n'>285</td><td class='n'>260</td><td class='n'>232</td><td class='n'>10</td><td class='n'>6</td><td>03:08 to 02:55 (next day)</td><td class='n'>23.9</td><td>Sutphin Blvd-Archer Av-JFK Airport<br><span class='small'>towards Jamaica Center-York College</span></td></tr><tr><td>N<br><span class="small">Broadway Local</span></td><td class='n'>50</td><td class='n'>42.9</td><td class='n'>285</td><td class='n'>216</td><td class='n'>216</td><td class='n'>10</td><td class='n'>6</td><td>03:10 to 02:56 (next day)</td><td class='n'>25.4</td><td>8 Av<br><span class='small'>towards 59 St</span></td></tr><tr><td>M<br><span class="small">Queens Blvd Local/6 Av Local</span></td><td class='n'>36</td><td class='n'>29.5</td><td class='n'>298</td><td class='n'>274</td><td class='n'>232</td><td class='n'>9</td><td class='n'>6.7</td><td>03:02 to 02:44 (next day)</td><td class='n'>24.4</td><td>Middle Village-Metropolitan Av<br><span class='small'>towards Fresh Pond Rd</span></td></tr><tr><td>D<br><span class="small">6 Avenue Express</span></td><td class='n'>41</td><td class='n'>41.4</td><td class='n'>296</td><td class='n'>216</td><td class='n'>216</td><td class='n'>9</td><td class='n'>6.7</td><td>03:05 to 02:56 (next day)</td><td class='n'>26.1</td><td>125 St<br><span class='small'>towards 59 St-Columbus Circle</span></td></tr><tr><td>B<br><span class="small">6 Avenue Express</span></td><td class='n'>37</td><td class='n'>38.8</td><td class='n'>220</td><td class='n'>0</td><td class='n'>0</td><td class='n'>9</td><td class='n'>6.7</td><td>05:26 to 21:16</td><td class='n'>28</td><td>135 St<br><span class='small'>towards 125 St</span></td></tr><tr><td>G<br><span class="small">Brooklyn-Queens Crosstown</span></td><td class='n'>21</td><td class='n'>16.9</td><td class='n'>298</td><td class='n'>268</td><td class='n'>248</td><td class='n'>8</td><td class='n'>7.5</td><td>03:04 to 02:54 (next day)</td><td class='n'>27.8</td><td>Hoyt-Schermerhorn Sts<br><span class='small'>towards Bergen St</span></td></tr><tr><td>C<br><span class="small">8 Avenue Local</span></td><td class='n'>40</td><td class='n'>29.9</td><td class='n'>222</td><td class='n'>162</td><td class='n'>150</td><td class='n'>8</td><td class='n'>7.5</td><td>05:15 to 22:20</td><td class='n'>25.2</td><td>168 St<br><span class='small'>towards 163 St-Amsterdam Av</span></td></tr><tr><td>W<br><span class="small">Broadway Local</span></td><td class='n'>47</td><td class='n'>38.8</td><td class='n'>187</td><td class='n'>0</td><td class='n'>0</td><td class='n'>8</td><td class='n'>7.5</td><td>06:13 to 22:14</td><td class='n'>21.8</td><td>Astoria-Ditmars Blvd<br><span class='small'>towards Astoria Blvd</span></td></tr><tr><td>Z<br><span class="small">Nassau St Express</span></td><td class='n'>21</td><td class='n'>21.4</td><td class='n'>12</td><td class='n'>0</td><td class='n'>0</td><td class='n'>4</td><td class='n'>15</td><td>07:19 to 17:48</td><td class='n'>25.6</td><td>Jamaica Center-York College<br><span class='small'>towards Sutphin Blvd-Archer Av-JFK Airport</span></td></tr><tr><td>FX<br><span class="small">Brooklyn F Express</span></td><td class='n'>39</td><td class='n'>43.3</td><td class='n'>4</td><td class='n'>0</td><td class='n'>0</td><td class='n'>2</td><td class='n'>30</td><td>07:07 to 16:58</td><td class='n'>29.3</td><td>Jay St-MetroTech<br><span class='small'>towards York St</span></td></tr></tbody></table></div>
+<p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/new-york">CSV files for New York</a> (lines, trains in service, hourly departures).</p>
+<h2>How to read this</h2>
+<ul>
+<li><b>Sample days.</b> Weekday Tue 19 Jan 2027, Saturday Sat 16 Jan 2027, Sunday Sun 10 Jan 2027. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
+<li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
+<li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
+<li><b>Times after midnight</b> belong to the previous service day and are shown as "next day".</li>
+</ul>
+<h2>Data quality notes</h2>
+<ul><li>No specific issues were found with the checks used in this atlas.</li></ul>
+<h2>Source and licence</h2>
+<ul>
+<li>Publisher: Metropolitan Transit Authority (MTA)</li>
+<li>Feed: <a href="https://mobilitydatabase.org/feeds/gtfs/mdb-516">Mobility Database mdb-516</a>, downloaded 2026-12-18 (SHA-256 acb122715bd90aea...)</li>
+<li>Calendar covered by the feed: 2026-11-01 to 2027-05-15</li>
+<li>Licence: not stated in the Mobility Database catalog; see the publisher's terms</li>
+<li>Route types in the feed: 1: 28, 2: 1; included here: metro.</li>
+</ul>
+<p class="small">This page is an independent analysis and is not produced or endorsed by the operator or the transport authority.
+Corrections are welcome through the <a href="https://github.com/datawithowais/world-metro-atlas/issues">project issues</a>.</p>
+
+<script>
+document.querySelectorAll('table.sortable').forEach(function(t){
+ t.querySelectorAll('th').forEach(function(th,i){th.addEventListener('click',function(){
+  var b=t.tBodies[0],r=Array.from(b.rows),asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
+  r.sort(function(x,y){var a=x.cells[i].dataset.v||x.cells[i].textContent,c=y.cells[i].dataset.v||y.cells[i].textContent;
+   var na=parseFloat(a),nc=parseFloat(c);if(!isNaN(na)&&!isNaN(nc)){return asc?na-nc:nc-na}
+   return asc?a.localeCompare(c):c.localeCompare(a)});r.forEach(function(x){b.appendChild(x)})})})});
+</script>
+
+</main>
+<footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
+Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+U6,U6 Garching-Forschungszentrum - Klinikum Großhadern,#0065ad,metro,26,27.4,408,346,227,12,07:00,5.0,12.0,Harras,towards Implerstraße,04:09,25:36,37.8
+U2,U2 Feldmoching Bf. - Messestadt Ost,#c20831,metro,27,24.3,395,239,220,12,07:00,5.0,12.0,Königsplatz,towards Theresienstraße,04:06,24:53,36.4
+U5,U5 Laimer Platz - Neuperlach Süd,#bb7a00,metro,18,15.4,395,238,223,12,07:00,5.0,12.0,Karlsplatz (Stachus),towards Odeonsplatz,04:09,25:03,35.8
+U3,U3 Moosach Bf. - Fürstenried West,#ec6726,metro,25,21.1,316,240,222,12,07:00,5.0,6.0,Implerstraße,towards Poccistraße,04:09,24:54,34.7
+U4,U4 Theresienwiese - Arabellapark,#00a984,metro,13,9.3,309,236,221,12,07:00,5.0,6.0,Karlsplatz (Stachus),towards Odeonsplatz,04:15,25:16,32.2
+U1,U1 Olympia-Einkaufszentrum - Mangfallplatz,#52822f,metro,15,12.2,236,237,221,6,06:00,10.0,6.0,Candidplatz,towards Wettersteinplatz,04:14,25:02,34.0
+U7,U7 Olympia-Einkaufszentrum - Sendlinger Tor,#52822f,metro,22,20.3,99,0,0,6,07:00,10.0,0.3,Stiglmaierplatz,towards Maillingerstraße,06:24,19:38,35.3

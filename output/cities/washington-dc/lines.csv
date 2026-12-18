@@ -1,0 +1,7 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+R,Red,#C80F2D,metro,27,51.6,404,381,349,14,08:00,4.3,10.0,Rhode Island Av,towards Brookland-CUA,05:00,23:36,49.9
+Y,Yellow,#FFD100,metro,22,37.0,364,297,265,11,06:00,5.5,10.0,Braddock Rd,towards King St-Old Town,05:00,24:38,43.4
+G,Green,#00B140,metro,21,37.2,363,297,267,10,06:00,6.0,10.0,Gallery Place,towards Mt Vernon Sq,05:00,24:18,47.0
+S,Silver,#919D9D,metro,39,82.9,223,191,175,7,06:00,8.6,6.0,McLean,towards Tysons,05:00,24:35,50.2
+O,Orange,#ED8B00,metro,26,42.6,221,192,176,7,17:00,8.6,6.0,West Falls Church,towards Dunn Loring,05:00,24:22,46.5
+B,Blue,#009CDE,metro,28,48.8,216,189,173,7,17:00,8.6,6.0,Pentagon,towards Pentagon City,04:54,24:20,46.6

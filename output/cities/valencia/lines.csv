@@ -1,0 +1,7 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+1,1 - Castelló - Empalme,#FEC601,metro,41,82.7,153,124,97,5,06:00,12.0,4.3,Beniferri,towards Empalme,04:40,22:58,40.6
+2,2 - Torrent Avinguda - València Sud,#CE142B,metro,34,40.1,152,120,98,5,08:00,12.0,4.0,Beniferri,towards Campanar,05:00,23:14,31.8
+5,5 - Aragó - Marítim,#008F71,metro,21,15.3,146,124,100,4,06:00,15.0,4.0,Alameda,towards Aragó,05:25,23:25,23.9
+3,3 - Roses - La Pobla de Farnals,#DD052C,metro,27,25.5,143,117,93,4,07:00,15.0,4.0,Alameda,towards Colón,04:52,23:57,27.5
+7,7 - Torrent Avinguda - Ayora,#F28D01,metro,19,18.1,138,108,94,4,07:00,15.0,4.0,Alameda,towards Colón,05:48,22:44,28.7
+9,9 - Masia de Traver - Alboraia Peris Aragó,#B7DD79,metro,23,23.3,128,109,78,4,07:00,15.0,4.0,Alameda,towards Colón,05:14,23:02,28.7

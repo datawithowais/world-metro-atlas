@@ -1,0 +1,2 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+M1,"metropolitana, stazione Fermi (Collegno) - stazione Bengasi",#FF0000,metro,23,13.6,506,646,416,20,07:00,3.0,14.0,METRO BENGASI,towards METRO ITALIA61,05:22,24:01,25.1

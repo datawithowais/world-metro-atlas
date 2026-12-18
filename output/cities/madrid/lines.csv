@@ -1,0 +1,13 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+10,Hospital Infanta Sofía-Puerta del Sur,#005AA9,metro,31,38.1,850,652,628,18,09:00,3.3,12.0,ALONSO MARTINEZ,towards GREGORIO MARAÑON,06:05,25:45,32.7
+4,Argüelles-Pinar de Chamartín,#B65518,metro,23,14.2,502,330,312,18,09:00,3.3,13.7,ALFONSO XIII,towards AVENIDA DE LA PAZ,06:05,25:45,22.2
+6,Circular,#98989B,metro,28,23.4,448,352,344,17,08:00,3.5,12.0,ALTO DE EXTREMADURA,towards LUCERO,06:05,25:45,25.6
+1,Pinar de Chamartín-Valdecarros,#2DBEF0,metro,33,21.7,446,374,330,17,08:00,3.5,11.0,ALTO DEL ARENAL,towards BUENOS AIRES,06:05,25:45,22.8
+2,Las Rosas-Cuatro Caminos,#ED1C24,metro,20,13.3,482,442,386,15,08:00,4.0,12.3,ALSACIA,towards AVENIDA DE GUADALAJARA,06:05,25:45,24.0
+8,Nuevos Ministerios - Aeropuerto T4,#EC82B1,metro,8,15.8,442,342,342,15,08:00,4.0,10.0,AEROPUERTO T-4,towards BARAJAS,06:05,25:45,44.1
+5,Alameda de Osuna-Casa de Campo,#8FD400,metro,32,22.5,410,334,326,14,09:00,4.3,11.0,ACACIAS,towards PIRAMIDES,06:05,25:45,23.4
+9,Paco de Lucía-Arganda del Rey,#A60084,metro,29,39.4,646,500,496,13,08:00,4.6,10.7,ARTILLEROS,towards PAVONES,06:05,25:45,32.9
+7,Hospital del Henares-Pitis,#EE7518,metro,31,28.0,698,616,616,11,08:00,5.5,9.3,ALONSO CANO,towards CANAL,06:05,25:45,29.4
+R,Opera-Príncipe Pío,#FFFFFF,metro,2,1.0,396,360,360,11,07:00,5.5,11.0,OPERA,towards PRINCIPE PIO,06:05,25:45,19.2
+11,Plaza Elíptica-La Fortuna,#009B3A,metro,7,6.8,324,302,302,10,07:00,6.0,8.3,ABRANTES,towards PAN BENDITO,06:05,25:45,26.1
+12,MetroSur,#A49800,metro,28,40.6,310,302,302,10,10:00,6.0,8.0,ALCORCON CENTRAL,towards PARQUE LISBOA,06:05,25:45,40.5

@@ -1,0 +1,9 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+Blue Line,Blue Line,#00A1DE,metro,33,44.8,404,380,328,17,08:00,3.5,10.0,Belmont (Blue),towards Logan Square,03:00,26:40,32.9
+Brown Line,Brown Line,#62361B,metro,26,18.5,180,130,112,15,08:00,4.0,8.0,Quincy,towards LaSalle/Van Buren,04:00,25:30,24.3
+Red Line,Red Line,#C60C30,metro,33,35.2,424,349,317,14,17:00,4.3,10.0,Sheridan,towards Wilson,03:00,26:50,32.8
+Orange Line,Orange Line,#F9461C,metro,15,20.9,144,120,114,12,08:00,5.0,7.0,35th/Archer,towards Western (Orange),03:30,25:05,37.5
+Purple Line,Purple Line,#522398,metro,25,26.0,190,202,183,10,17:00,6.0,6.0,Davis,towards Foster,04:35,25:35,31.4
+Green Line,Green Line,#009B3A,metro,30,32.9,256,228,224,7,05:00,8.6,6.0,Harlem/Lake,towards Oak Park (Green),03:45,25:11,29.1
+Pink Line,Pink Line,#E27EA6,metro,21,17.3,123,108,102,7,07:00,8.6,6.0,Quincy,towards Washington/Wells,04:00,25:00,29.1
+Yellow Line,Yellow Line,#F9E300,metro,3,7.9,180,136,136,5,07:00,12.0,5.0,Dempster-Skokie,towards Oakton-Skokie,04:35,23:15,52.8

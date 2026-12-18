@@ -1,0 +1,2 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+Línea De Metro Bilbao,Línea De Metro Bilbao,#FF6505,metro,42,43.2,613,532,375,24,08:00,2.5,18.0,San Mamés,towards Deustu,05:45,23:02,34.0

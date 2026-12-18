@@ -1,0 +1,22 @@
+city,reason
+Kyiv (mdb-3230),"The Kyiv feed in the catalog covers buses, trolleybuses and trams only; the metro is not in it."
+Baku (mdb-3629),The community Baku feed in the catalog covers buses only.
+Bucharest (mdb-2098),download failed or feed too large: failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurre
+Boston (mdb-437),download failed or feed too large: failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurre
+Miami (mdb-331),download failed or feed too large: failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurre
+London,No GTFS feed for the Underground was found in the Mobility Database catalog (checked 18 Dec 2026).
+Tokyo Metro,Only the Toei subway lines have an open GTFS feed in the catalog; Tokyo Metro lines are not covered.
+Seoul,No GTFS feed found in the Mobility Database catalog.
+Beijing and Shanghai,No GTFS feed found in the Mobility Database catalog.
+Hong Kong,The catalog's Hong Kong feed is described as aggregate headway information rather than a full timetable; it was not used.
+Taipei,No GTFS feed found in the Mobility Database catalog.
+Stockholm,No separate metro GTFS feed in the catalog; the regional Trafiklab feeds need an API key.
+Oslo and Copenhagen,Only large national aggregate feeds are listed; left for a later version.
+Athens,The catalog lists the OASA rail feed as inactive.
+Porto,The Metro do Porto feeds in the catalog are deprecated.
+Istanbul,The catalog entry has no download link.
+Mexico City,The catalog entry is deprecated and has no download link.
+Philadelphia,The SEPTA feeds in the catalog are marked future and were not checked.
+Atlanta,The MARTA feed in the catalog is marked inactive.
+Sydney,The open feed needs an API key; the catalog copy is deprecated.
+Tel Aviv,The national Israeli feed mixes the Tel Aviv and Jerusalem light rail lines under route numbers and Hebrew-only names that could not be separated reliably in this version.

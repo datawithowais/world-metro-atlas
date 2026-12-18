@@ -1,0 +1,38 @@
+slug,feed_id,status,detail,seconds
+vienna,mdb-648,ok,"5 lines, 2888 weekday trips",5
+prague,mdb-767,ok,"3 lines, 1539 weekday trips",6
+budapest,mdb-990,ok,"4 lines, 2389 weekday trips",11
+warsaw,mdb-2092,ok,"2 lines, 1255 weekday trips",13
+helsinki,mdb-865,ok,"4 lines, 623 weekday trips",17
+barcelona,mdb-2359,ok,"10 lines, 4578 weekday trips",6
+madrid,mdb-794,ok,"12 lines, 5954 weekday trips",26
+lisbon,tld-716,ok,"4 lines, 1443 weekday trips",1
+bilbao,mdb-3052,ok,"1 lines, 613 weekday trips",1
+seville,mdb-2781,ok,"1 lines, 308 weekday trips",2
+valencia,mdb-2830,ok,"6 lines, 860 weekday trips",1
+munich,mdb-2333,ok,"7 lines, 2158 weekday trips",4
+berlin,mdb-3233,ok,"9 lines, 3810 weekday trips",13
+brussels,mdb-3675,ok,"4 lines, 1383 weekday trips",4
+milan,mdb-2666,ok,"5 lines, 3129 weekday trips",9
+rome,mdb-1294,ok,"4 lines, 1269 weekday trips",11
+turin,mdb-3587,ok,"1 lines, 506 weekday trips",3
+paris,tdg-80921,ok,"16 lines, 11832 weekday trips",22
+lyon,tdg-81943,ok,"4 lines, 2664 weekday trips",3
+toulouse,tdg-81678,ok,"2 lines, 1472 weekday trips",4
+lille,tdg-81995,ok,"2 lines, 1991 weekday trips",3
+rennes,tdg-83281,ok,"2 lines, 1740 weekday trips",2
+marseille,tdg-39589,ok,"2 lines, 816 weekday trips",2
+sofia,mdb-2848,ok,"4 lines, 1262 weekday trips",15
+kyiv,mdb-3230,skipped,"no routes of type [1]; route types present: {3: 139, 11: 49, 0: 23}",0
+dublin,mdb-2638,ok,"2 lines, 1540 weekday trips",1
+izmir,mdb-1824,ok,"1 lines, 328 weekday trips",0
+baku,mdb-3629,skipped,no routes of type [1]; route types present: {3: 201},0
+dubai,mdb-3359,ok,"2 lines, 1066 weekday trips",2
+new-york,mdb-516,ok,"26 lines, 8349 weekday trips",6
+chicago,mdb-389,ok,"8 lines, 1901 weekday trips",8
+san-francisco-bay-area,mdb-53,ok,"6 lines, 1021 weekday trips",1
+washington-dc,mdb-1847,ok,"6 lines, 1791 weekday trips",2
+los-angeles,mdb-30,ok,"6 lines, 1340 weekday trips",1
+baltimore,mdb-470,ok,"1 lines, 247 weekday trips",0
+seattle,mdb-3728,ok,"3 lines, 692 weekday trips",1
+montreal,mdb-2126,ok,"4 lines, 1634 weekday trips",14

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valencia metro (Metrovalencia): service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="Valencia Metrovalencia from its official GTFS timetable: 6 lines, 96 stations, about 143 km, up to 5 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta name="author" content="Muhammad Owais">
+<link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/valencia.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Valencia metro (Metrovalencia): service analysis from open timetable data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="Valencia Metrovalencia from its official GTFS timetable: 6 lines, 96 stations, about 143 km, up to 5 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/valencia.html">
+<meta property="og:site_name" content="World Metro Atlas">
+<meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/valencia-trains-in-service.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Valencia Metrovalencia: service analysis from open timetable data", "description": "Valencia Metrovalencia from its official GTFS timetable: 6 lines, 96 stations, about 143 km, up to 5 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/valencia.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-data-scientist/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-data-scientist/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Valencia, Spain"}}</script>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site div{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header.site a{color:var(--ink);text-decoration:none;font-weight:600}
+header.site nav a{font-weight:400;color:var(--muted);margin-left:16px}
+main{max-width:980px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+p.lead{font-size:1.08rem;color:#334155}
+.byline{color:var(--muted);font-size:.93rem;margin-bottom:1.4em}
+.byline a,main a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:#fff}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f5f7;font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table.sortable th{cursor:pointer;user-select:none}
+table.sortable th:after{content:" \2195";color:#b0b8c2;font-size:.8em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:1em 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-size:1.35rem}
+.kpi span{color:var(--muted);font-size:.85rem}
+figure{margin:1.2em 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+figure img{max-width:100%;height:auto;display:block}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+ul.obs li{margin-bottom:.55em}
+.note{background:#fff8e6;border:1px solid #f1e0b0;border-radius:6px;padding:10px 14px;font-size:.93rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer div{max-width:980px;margin:0 auto;padding:18px 20px}
+.small{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div><a href="../index.html">World Metro Atlas</a>
+<nav><a href="../index.html#cities">Cities</a><a href="../method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
+<main>
+
+<p class="small"><a href="../index.html">World Metro Atlas</a> / Europe / Valencia</p>
+<h1>Valencia Metrovalencia: how the timetable runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
+<p class="lead">A reading of the official Valencia Metrovalencia timetable (metro routes only), using the
+same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
+what actually ran.</p>
+<div class="kpis"><div class="kpi"><b>6</b><span>lines</span></div><div class="kpi"><b>96</b><span>stations</span></div><div class="kpi"><b>143 km</b><span>route length (estimate)</span></div><div class="kpi"><b>860</b><span>weekday train trips</span></div><div class="kpi"><b>5 / h</b><span>highest peak frequency (line 1)</span></div><div class="kpi"><b>12 min</b><span>shortest peak headway</span></div><div class="kpi"><b>04:40 to 23:57</b><span>first and last departure</span></div><div class="kpi"><b>31.4 km/h</b><span>average scheduled speed</span></div></div>
+<h2>What the timetable shows</h2>
+<ul class="obs"><li>The timetable for the Metrovalencia lists 6 lines and 96 stations, with about 143 km of route. On the sample weekday (Thu 21 Jan 2027) it schedules 860 train trips.</li><li>The most frequent line is 1, with 5 trains in its busiest hour (06:00) at Beniferri towards Empalme, about one train every 12 minutes. The median line runs 4 trains per hour at its peak; the median across all cities in this atlas is 14.5.</li><li>Service is close to flat through the day: at midday about 87% as many trains are running as at the busiest moment (45 trains around 07:35).</li><li>Saturday has 82% of the weekday trips and Sunday 65% (atlas medians: 80% and 66%).</li><li>The first weekday departure is at 04:40 and the last at 23:57. Average scheduled speed, end to end including station stops, is 31.4 km/h, close to the atlas median of 31.6 km/h; the average trip covers 22.8 km in 44 minutes.</li></ul>
+<h2>Charts</h2>
+<figure><img src="../img/valencia-trains-in-service.png" alt="Line chart of scheduled trains in service in Valencia through a weekday, Saturday and Sunday" width="836" height="374" loading="lazy">
+<figcaption>Trains running at each moment of the day (5-minute steps). Trips that run past midnight are shown at the start of the chart.</figcaption></figure>
+<figure><img src="../img/valencia-peak-frequency.png" alt="Bar chart of peak trains per hour by line in Valencia" loading="lazy">
+<figcaption>Departures in the busiest clock hour at each line's count point, one direction, on the sample weekday.</figcaption></figure>
+<figure><img src="../img/valencia-hourly-frequency.png" alt="Weekday trains per hour by line in Valencia" loading="lazy">
+<figcaption>Departures in each clock hour of the weekday at each line's count point.</figcaption></figure>
+<h2>Lines</h2>
+<div class="scroll"><table class="sortable">
+<thead><tr><th>Line</th><th class="n">Stations</th><th class="n">Length km</th><th class="n">Weekday trips</th><th class="n">Saturday</th><th class="n">Sunday</th><th class="n">Peak trains/h</th><th class="n">Peak headway min</th><th>First to last</th><th class="n">Speed km/h</th><th>Count point</th></tr></thead>
+<tbody><tr><td>1<br><span class="small">1 - Castelló - Empalme</span></td><td class='n'>41</td><td class='n'>82.7</td><td class='n'>153</td><td class='n'>124</td><td class='n'>97</td><td class='n'>5</td><td class='n'>12</td><td>04:40 to 22:58</td><td class='n'>40.6</td><td>Beniferri<br><span class='small'>towards Empalme</span></td></tr><tr><td>2<br><span class="small">2 - Torrent Avinguda - València Sud</span></td><td class='n'>34</td><td class='n'>40.1</td><td class='n'>152</td><td class='n'>120</td><td class='n'>98</td><td class='n'>5</td><td class='n'>12</td><td>05:00 to 23:14</td><td class='n'>31.8</td><td>Beniferri<br><span class='small'>towards Campanar</span></td></tr><tr><td>5<br><span class="small">5 - Aragó - Marítim</span></td><td class='n'>21</td><td class='n'>15.3</td><td class='n'>146</td><td class='n'>124</td><td class='n'>100</td><td class='n'>4</td><td class='n'>15</td><td>05:25 to 23:25</td><td class='n'>23.9</td><td>Alameda<br><span class='small'>towards Aragó</span></td></tr><tr><td>3<br><span class="small">3 - Roses - La Pobla de Farnals</span></td><td class='n'>27</td><td class='n'>25.5</td><td class='n'>143</td><td class='n'>117</td><td class='n'>93</td><td class='n'>4</td><td class='n'>15</td><td>04:52 to 23:57</td><td class='n'>27.5</td><td>Alameda<br><span class='small'>towards Colón</span></td></tr><tr><td>7<br><span class="small">7 - Torrent Avinguda - Ayora</span></td><td class='n'>19</td><td class='n'>18.1</td><td class='n'>138</td><td class='n'>108</td><td class='n'>94</td><td class='n'>4</td><td class='n'>15</td><td>05:48 to 22:44</td><td class='n'>28.7</td><td>Alameda<br><span class='small'>towards Colón</span></td></tr><tr><td>9<br><span class="small">9 - Masia de Traver - Alboraia Peris Aragó</span></td><td class='n'>23</td><td class='n'>23.3</td><td class='n'>128</td><td class='n'>109</td><td class='n'>78</td><td class='n'>4</td><td class='n'>15</td><td>05:14 to 23:02</td><td class='n'>28.7</td><td>Alameda<br><span class='small'>towards Colón</span></td></tr></tbody></table></div>
+<p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/valencia">CSV files for Valencia</a> (lines, trains in service, hourly departures).</p>
+<h2>How to read this</h2>
+<ul>
+<li><b>Sample days.</b> Weekday Thu 21 Jan 2027, Saturday Sat 16 Jan 2027, Sunday Sun 10 Jan 2027. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
+<li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
+<li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
+<li><b>Times after midnight</b> belong to the previous service day and are shown as "next day".</li>
+</ul>
+<h2>Data quality notes</h2>
+<ul><li>Some shapes did not match their stop sequence and were replaced by straight-line distances.</li><li>The feed has no parent stations, so stations were counted by unique stop name.</li></ul>
+<h2>Source and licence</h2>
+<ul>
+<li>Publisher: FGV - Generalitat Valenciana Metro de Valencia</li>
+<li>Feed: <a href="https://mobilitydatabase.org/feeds/gtfs/mdb-2830">Mobility Database mdb-2830</a>, downloaded 2026-12-18 (SHA-256 b72fdd7b6d8303c0...)</li>
+<li>Calendar covered by the feed: 2026-12-13 to 2027-06-30</li>
+<li>Licence: <a href="https://nap.transportes.gob.es/licencia-datos">https://nap.transportes.gob.es/licencia-datos</a></li>
+<li>Route types in the feed: 1: 120, 0: 33; included here: metro.</li>
+</ul>
+<p class="small">This page is an independent analysis and is not produced or endorsed by the operator or the transport authority.
+Corrections are welcome through the <a href="https://github.com/datawithowais/world-metro-atlas/issues">project issues</a>.</p>
+
+<script>
+document.querySelectorAll('table.sortable').forEach(function(t){
+ t.querySelectorAll('th').forEach(function(th,i){th.addEventListener('click',function(){
+  var b=t.tBodies[0],r=Array.from(b.rows),asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
+  r.sort(function(x,y){var a=x.cells[i].dataset.v||x.cells[i].textContent,c=y.cells[i].dataset.v||y.cells[i].textContent;
+   var na=parseFloat(a),nc=parseFloat(c);if(!isNaN(na)&&!isNaN(nc)){return asc?na-nc:nc-na}
+   return asc?a.localeCompare(c):c.localeCompare(a)});r.forEach(function(x){b.appendChild(x)})})})});
+</script>
+
+</main>
+<footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
+Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+</body>
+</html>

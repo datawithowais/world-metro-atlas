@@ -1,0 +1,7 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+Grey,Oakland Int'l Airport OAK to Coliseum,#B0BEC7,metro,2,5.2,370,350,312,10,06:00,6.0,9.7,Coliseum,towards Oakland International Airport,04:59,25:16,34.3
+Yellow,Antioch to SF Int'l Airport SFO/Millbrae,#FFFF33,metro,28,101.2,230,138,126,6,06:00,10.0,6.0,12th Street / Oakland City Center,towards 19th Street Oakland,04:42,23:59,56.7
+Red,Richmond to SF Int'l Airport SFO/Millbrae,#FF0000,metro,24,60.0,90,84,72,6,06:00,10.0,6.0,San Francisco International Airport,towards San Francisco International Airport,04:51,20:51,47.7
+Orange,Berryessa/North San Jose to Richmond,#FF9933,metro,21,81.4,120,114,102,3,00:00,20.0,3.0,12th Street / Oakland City Center,towards 19th Street Oakland,04:44,24:27,59.8
+Blue,Dublin/Pleasanton to Daly City,#0099CC,metro,18,62.7,118,110,98,3,06:00,20.0,3.0,Bay Fair,towards Castro Valley,04:48,25:16,58.5
+Green,Berryessa/North San Jose to Daly City,#339933,metro,22,85.7,93,87,75,3,05:00,20.0,3.0,Fremont,towards Warm Springs / South Fremont,04:28,19:20,62.3

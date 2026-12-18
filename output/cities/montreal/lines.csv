@@ -1,0 +1,5 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+2,Ligne 2 - Orange,#D95700,metro,31,28.3,472,308,282,21,08:00,2.9,10.0,STATION LIONEL-GROULX,towards STATION PLACE ST-HENRI,05:24,24:33,35.8
+1,Ligne 1 - Verte,#00B300,metro,27,20.1,466,300,278,21,16:00,2.9,10.0,STATION ANGRIGNON,towards STATION MONK,05:30,24:38,32.0
+5,Ligne 5 - Bleue,#0095E6,metro,12,9.5,382,264,256,15,08:00,4.0,8.0,STATION SNOWDON,towards STATION CÔTE-DES-NEIGES,05:30,24:45,35.5
+4,Ligne 4 - Jaune,#FFD900,metro,3,3.8,314,242,236,13,16:00,4.6,6.0,STATION BERRI-UQAM,towards STATION JEAN-DRAPEAU,05:30,25:00,37.3

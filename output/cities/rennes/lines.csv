@@ -1,0 +1,3 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+a,Rennes (J.F. Kennedy) <> Rennes (La Poterie),#EE1D23,metro,15,8.6,1006,774,528,45,17:00,1.3,27.7,J.F. Kennedy,towards Villejean-Université,05:15,25:30,30.5
+b,Cesson-Sévigné (Cesson - Viasilva) <> Rennes <> Saint-Jacques-de-la-Lande (Saint-Jacques - Gaîté),#00893E,metro,15,12.9,734,594,448,29,17:00,2.1,22.0,Sainte-Anne,towards Jules Ferry,05:10,25:22,36.4

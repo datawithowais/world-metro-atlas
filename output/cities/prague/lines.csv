@@ -1,0 +1,4 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+C,Letňany - Ládví - Háje,#CF003D,metro,20,22.4,583,382,382,24,07:00,2.5,12.7,Vltavská,towards Nádraží Holešovice,04:32,23:44,37.5
+B,Zličín - Černý Most,#F8B322,metro,24,25.7,506,339,339,20,08:00,3.0,12.0,Anděl,towards Smíchovské nádraží,04:44,23:45,37.8
+A,Nemocnice Motol - Petřiny - Skalka - Depo Hostivař,#00A562,metro,16,16.9,450,294,294,16,08:00,3.8,12.0,Můstek,towards Muzeum,04:39,23:53,33.7

@@ -1,0 +1,3 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+MRed,,#E91D2F,metro,36,65.8,659,551,468,27,18:00,2.2,15.0,Dubai Internet City  Metro Station  1,towards Al Fardan Exchange Metro Station 1,05:00,22:52,40.1
+MGrn,,#0AAE53,metro,20,22.2,407,301,227,18,17:00,3.3,7.7,Al Jadaf Metro Station 1,towards Creek Metro Station 1,05:00,23:25,33.6

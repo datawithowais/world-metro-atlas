@@ -1,0 +1,5 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+Am,Amarela,#ffcc00,metro,13,9.6,395,256,256,16,08:00,3.8,10.3,Campo Grande,towards Cidade Universitária,06:30,25:07,27.4
+Az,Azul,#6699cc,metro,18,12.8,362,287,287,14,09:00,4.3,9.0,Alfornelos,towards Amadora Este,06:30,25:11,27.5
+Vd,Verde,#00cc99,metro,13,8.0,374,278,278,12,09:00,5.0,10.3,Alameda,towards Areeiro,06:30,25:11,25.9
+Vm,Vermelha,#ff3366,metro,12,10.0,312,289,289,10,08:00,6.0,8.7,Encarnação,towards Aeroporto,06:30,25:10,30.4

@@ -1,0 +1,3 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+B,Borderouge / Ramonville,#ffdd00,metro,20,15.4,892,874,504,37,17:00,1.6,21.3,Saint Agne-SNCF,towards Empalot,05:15,24:00,34.2
+A,Basso Cambo / Balma - Gramont,#db001b,metro,18,11.6,580,578,360,24,16:00,2.5,15.0,Bellefontaine,towards Reynerie,05:15,24:00,30.5

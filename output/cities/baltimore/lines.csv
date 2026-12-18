@@ -1,0 +1,2 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+METRO SUBWAYLINK,Owings Mills - Johns Hopkins,#008000,metro,14,23.9,247,152,152,8,09:00,7.5,6.0,OLD COURT METRO,towards OWINGS MILLS METRO,03:45,24:02,48.7

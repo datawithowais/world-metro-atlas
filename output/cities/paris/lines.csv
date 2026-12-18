@@ -1,0 +1,17 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+14,14,#640082,metro,21,27.7,863,713,603,39,09:00,1.5,18.0,Porte de Clichy,towards Saint-Ouen,05:30,24:34,41.4
+13,13,#82C8E6,metro,32,24.2,930,762,578,36,08:00,1.7,20.7,Pernety,towards Plaisance,05:30,24:40,27.0
+1,1,#FFBE00,metro,25,16.5,904,808,674,36,08:00,1.7,18.0,Les Sablons,towards Pont de Neuilly,05:30,24:39,27.2
+7,7,#FF82B4,metro,38,23.2,813,560,487,34,09:00,1.8,17.3,Porte de la Villette,towards Aubervilliers - Pantin - Quatre Chemins,05:28,24:34,24.7
+5,5,#FF5A00,metro,22,14.6,814,612,530,32,08:00,1.9,18.0,Bastille,towards Quai de la Rapée,05:30,24:42,25.4
+9,9,#D2D200,metro,37,19.6,774,590,480,32,08:00,1.9,17.0,Porte de Montreuil,towards Robespierre,05:30,24:32,23.4
+4,4,#A0006E,metro,29,13.2,846,720,576,31,18:00,1.9,20.0,Étienne Marcel,towards Réaumur - Sébastopol,05:30,24:41,22.2
+2,2,#0055C8,metro,25,12.3,768,592,440,31,08:00,1.9,20.0,Victor Hugo,towards Porte Dauphine,05:30,24:42,22.2
+11,11,#6E491E,metro,19,12.2,831,645,519,30,08:00,2.0,15.7,Serge Gainsbourg,towards Romainville - Carnot,05:30,25:51,30.0
+6,6,#82DC73,metro,28,13.6,804,628,552,30,17:00,2.0,18.0,Bir-Hakeim,towards Passy,05:30,24:40,23.0
+3,3,#6E6E00,metro,25,11.6,758,534,394,30,08:00,2.0,16.7,Havre - Caumartin,towards Opéra,05:30,24:45,21.9
+12,12,#00643C,metro,31,17.0,663,570,456,25,08:00,2.4,17.0,Corentin Celton,towards Mairie d'Issy,05:30,24:33,23.8
+8,8,#D282BE,metro,38,23.2,644,514,412,25,09:00,2.4,16.0,Boucicaut,towards Lourmel,05:21,24:24,26.6
+10,10,#DC9600,metro,23,13.5,518,438,357,20,08:00,3.0,13.0,Boulogne Jean Jaurès,towards Boulogne Pont de Saint-Cloud,05:30,24:47,24.7
+3B,3B,#82C8E6,metro,4,1.5,518,434,348,20,18:00,3.0,14.0,Gambetta,towards Pelleport,05:27,25:11,24.1
+7B,7B,#82DC73,metro,8,4.0,384,352,320,12,08:00,5.0,11.7,Louis Blanc,towards Jaurès,05:31,25:06,22.7

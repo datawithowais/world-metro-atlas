@@ -1,0 +1,11 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+L5,Cornellà Centre - Vall d'Hebron,#005A97,metro,27,18.5,709,463,357,22,08:00,2.7,17.3,Horta,towards El Carmel,05:00,28:33,26.4
+L1,Hospital de Bellvitge - Fondo,#CE1126,metro,30,20.2,661,452,360,18,09:00,3.3,14.0,Mercat Nou,towards Santa Eulàlia,05:00,28:33,26.2
+L2,Paral·lel - Badalona Pompeu Fabra,#93248F,metro,18,12.8,573,351,297,17,07:00,3.5,13.7,Verneda,towards Artigues | Sant Adrià,05:00,28:34,27.0
+L3,Zona Universitària - Trinitat Nova,#1EB53A,metro,26,17.8,610,347,285,16,07:00,3.8,12.3,Montbau,towards Mundet,05:00,28:28,26.0
+L4,La Pau - Trinitat Nova,#F7A30E,metro,22,16.5,500,432,377,13,07:00,4.6,12.0,Urquinaona,towards Passeig de Gràcia,05:00,28:31,27.6
+L10N,La Sagrera - Gorg,#00A6D6,metro,6,5.8,321,274,319,10,07:00,6.0,7.0,Onze de Setembre,towards La Sagrera,05:00,24:29,32.1
+L9N,La Sagrera - Can Zam,#FB712B,metro,9,8.0,320,273,318,10,06:00,6.0,7.0,La Sagrera,towards Onze de Setembre,05:00,24:29,30.7
+L9S,Aeroport T1 - Zona Universitària,#FB712B,metro,15,19.6,292,282,320,9,08:00,6.7,7.3,Torrassa,towards Collblanc,05:00,24:29,37.2
+L11,Trinitat Nova - Can Cuiàs,#89B94C,metro,5,2.1,304,205,168,8,08:00,7.5,7.7,Trinitat Nova,towards Casa de l'Aigua,05:00,28:33,19.6
+L10S,ZAL | Riu Vell - Collblanc,#00A6D6,metro,11,8.5,288,280,321,8,07:00,7.5,7.3,Torrassa,towards Collblanc,05:00,24:27,25.7
