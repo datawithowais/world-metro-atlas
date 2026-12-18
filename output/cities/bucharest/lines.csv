@@ -1,0 +1,6 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+M2,Pipera - Berceni - Tudor Arghezi,#495676,metro,15,19.7,408,227,227,15,08:00,4.0,7.7,Tineretului,towards Eroii Revoluției,05:00,23:37,39.1
+M1,Pantelimon/Republica - Dristor 2,#F8C301,metro,22,28.8,307,228,228,11,16:00,5.5,6.3,Piața Muncii,towards Dristor 2,04:50,23:35,33.4
+M5,Eroilor 2 - Valea Ialomiței/Râul Doamnei,#F7951E,metro,10,6.6,327,254,254,10,06:00,6.0,7.7,Eroilor,towards Academia militară,04:42,23:40,26.4
+M3,Preciziei - Anghel Saligny,#DA251C,metro,15,19.6,299,225,225,10,08:00,6.0,6.3,1 Decembrie 1918,towards Nicolae Teclu,04:55,23:45,35.1
+M4,Gara de Nord 2 - Straulesti,#3C746B,metro,8,7.2,289,246,246,10,08:00,6.0,8.3,Basarab,towards Grivița,05:03,23:47,5.0

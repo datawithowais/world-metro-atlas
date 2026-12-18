@@ -1,9 +1,7 @@
 city,reason
 Kyiv (mdb-3230),"The Kyiv feed in the catalog covers buses, trolleybuses and trams only; the metro is not in it."
 Baku (mdb-3629),The community Baku feed in the catalog covers buses only.
-Bucharest (mdb-2098),download failed or feed too large: failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurre
-Boston (mdb-437),download failed or feed too large: failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurre
-Miami (mdb-331),download failed or feed too large: failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurre
+Melbourne (mdb-3670),"The feed in the catalog is 309 MB, over the 300 MB limit used for this version."
 London,No GTFS feed for the Underground was found in the Mobility Database catalog (checked 18 Dec 2026).
 Tokyo Metro,Only the Toei subway lines have an open GTFS feed in the catalog; Tokyo Metro lines are not covered.
 Seoul,No GTFS feed found in the Mobility Database catalog.
@@ -20,10 +18,11 @@ Philadelphia,The SEPTA feeds in the catalog are marked future and were not check
 Atlanta,The MARTA feed in the catalog is marked inactive.
 Sydney,The open feed needs an API key; the catalog copy is deprecated.
 Tel Aviv,The national Israeli feed mixes the Tel Aviv and Jerusalem light rail lines under route numbers and Hebrew-only names that could not be separated reliably in this version.
-Sao Paulo,"The SPTrans feed lists the Metro and CPTM lines as hourly frequencies that are the same on every day of the week (down to one train a minute at peak), which looks like a planning approximation rather than the operating timetable; left out."
+Sao Paulo,"The SPTrans feed lists the Metro and CPTM lines as hourly frequencies that are the same on every day of the week (down to one train a minute at peak), which does not match the day-to-day pattern of an operating timetable; left out."
 Delhi NCR (Namo Bharat RRTS),"The catalog feed (mdb-3665) contains only two bus routes, not the rail service."
 Manila,"The latest feed in the catalog (mdb-1106) ended in June 2020, during pandemic service changes, so it was not used."
 Singapore,"The only openly licensed feed in the catalog (mdb-3409) is community-built, weekday-only, and its frequency tables give peak values that could not be checked against an official timetable."
 Algiers,The catalog feed (mdb-1199) is a 2019 national rail timetable (SNTF) and does not include the Algiers Metro.
 Nairobi,"The Kenya Railways feed (mdb-3712) has malformed files (semicolon-separated trips) and covers intercity trains, not urban rail."
-Casablanca,"The tramway feed in the catalog (mdb-3462, not marked official) has no Saturday trips and running times that imply about 41 km/h end to end, which is not plausible for street tramway; left out."
+Casablanca,"The tramway feed in the catalog (mdb-3462, not marked official) has no Saturday trips and running times that imply about 41 km/h end to end, much faster than street tramways usually run, so the times look schematic; left out."
+Brisbane,"The Translink SEQ feed publishes rail routes as origin and destination pairs (57 of them on a weekday), which this method cannot group into lines without hand-made rules; left for a later version."

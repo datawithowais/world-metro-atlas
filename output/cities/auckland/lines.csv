@@ -1,0 +1,4 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+E-W,E-W,#97C93D,rail,27,50.1,192,144,126,8,08:00,7.5,4.0,Glen Innes Train Station,towards Panmure Train Station,05:02,23:03,34.1
+S-C,S-C,#D52923,rail,23,55.8,162,146,126,6,08:00,10.0,4.0,Takaanini Train Station,towards Papakura Train Station,05:06,23:24,38.0
+O-W,O-W,#00AEEF,rail,19,27.3,71,80,72,2,06:00,30.0,2.0,Penrose Train Station,towards Ellerslie Train Station,05:37,23:07,32.1

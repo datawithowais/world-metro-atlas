@@ -1,0 +1,9 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+Mandurah Line,Mandurah Line,#CB6015,rail,13,71.2,254,137,118,12,08:00,5.0,4.3,Elizabeth Quay Stn,towards Canning Bridge Stn,04:30,24:17,78.0
+Yanchep Line,Yanchep Line,#949300,rail,16,54.9,251,137,118,12,07:00,5.0,4.3,Warwick Stn,towards Stirling Stn,04:33,24:08,60.3
+Armadale Line,Armadale Line,#F2A900,rail,20,37.6,150,135,123,7,17:00,8.6,4.0,Queens Park Stn,towards Cannington Stn,04:53,24:11,49.5
+Fremantle Line,Fremantle Line,#002F6C,rail,16,19.0,161,143,129,6,05:00,10.0,4.0,West Leederville Stn,towards Subiaco Stn,05:19,24:17,38.1
+Airport Line,Airport Line,#4FC7B5,rail,19,25.3,156,134,120,5,06:00,12.0,4.0,Redcliffe Stn,towards Airport Central Stn,05:09,24:03,39.5
+Midland Line,Midland Line,#910048,rail,15,16.4,156,131,120,5,06:00,12.0,4.0,Mciver Stn,towards Claisebrook Stn,05:16,24:10,37.6
+Ellenbrook Line,Ellenbrook Line,#D32737,rail,13,28.0,155,130,119,5,06:00,12.0,4.0,Morley Stn,towards Noranda Stn,05:13,23:50,53.8
+Thornlie-Cockburn Line,Thornlie-Cockburn Line,#AB72C2,rail,15,31.6,140,133,121,4,06:00,15.0,4.0,Queens Park Stn,towards Cannington Stn,05:10,23:56,52.7

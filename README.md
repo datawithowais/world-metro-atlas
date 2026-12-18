@@ -4,7 +4,7 @@ How the world's metro and rail transit systems run, read from their open timetab
 
 **Live site:** https://datawithowais.github.io/world-metro-atlas/
 
-The atlas applies one method to 46 metro and urban rail systems in several world regions. For each city it
+The atlas applies one method to 55 metro and urban rail systems in several world regions. For each city it
 reports lines, stations, route length, peak trains per hour, peak headway, first and last trains, weekday against
 weekend service, trains in service through the day and average scheduled speed, with notes on data quality. Every
 figure comes from an official GTFS feed listed in the [Mobility Database](https://mobilitydatabase.org).
@@ -39,18 +39,24 @@ More detail: [method page](https://datawithowais.github.io/world-metro-atlas/met
 
 | City | Country | System | Feed | Publisher | Licence |
 |---|---|---|---|---|---|
+| [Adelaide](https://datawithowais.github.io/world-metro-atlas/cities/adelaide.html) | Australia | Adelaide Metro trains | mdb-660 | Adelaide Metro | not stated in catalog |
+| [Auckland](https://datawithowais.github.io/world-metro-atlas/cities/auckland.html) | New Zealand | AT Metro trains | mdb-1029 | Auckland Transport | not stated in catalog |
 | [Baltimore](https://datawithowais.github.io/world-metro-atlas/cities/baltimore.html) | United States | Metro SubwayLink | mdb-470 | Maryland Transit Administration Metro Subway | not stated in catalog |
+| [Bangkok](https://datawithowais.github.io/world-metro-atlas/cities/bangkok.html) | Thailand | rail transit | mdb-1831 | Office of Transport and Traffic Policy and Planning | [link](https://creativecommons.org/licenses/by/4.0/) |
 | [Barcelona](https://datawithowais.github.io/world-metro-atlas/cities/barcelona.html) | Spain | Metro | mdb-2359 | Transports Metropolitans de Barcelona (TMB) | [link](https://developer.tmb.cat/) |
 | [Bengaluru](https://datawithowais.github.io/world-metro-atlas/cities/bengaluru.html) | India | Namma Metro | mdb-3634 | Namma Metro | not stated in catalog |
 | [Berlin](https://datawithowais.github.io/world-metro-atlas/cities/berlin.html) | Germany | U-Bahn | mdb-3233 | Verkehrsverbund Berlin-Brandenburg (VBB) | [link](https://creativecommons.org/licenses/by/4.0/deed.en) |
 | [Bilbao](https://datawithowais.github.io/world-metro-atlas/cities/bilbao.html) | Spain | Metro | mdb-3052 | Metro Bilbao | [link](https://data.ctb.eus/en/pages/legal-notice) |
+| [Boston](https://datawithowais.github.io/world-metro-atlas/cities/boston.html) | United States | Subway | mdb-437 | Massachusetts Bay Transportation Authority (MBTA) | [link](https://www.mass.gov/files/documents/2017/10/27/develop_license_agree_0.pdf) |
 | [Brussels](https://datawithowais.github.io/world-metro-atlas/cities/brussels.html) | Belgium | Metro | mdb-3675 | Société des Transports Intercommunaux de Bruxelles/Maatschappij voor het Intercommunaal Vervoer te Brussel (STIB / MIVB) | [link](https://data.belgianmobility.io/en/terms.html) |
+| [Bucharest](https://datawithowais.github.io/world-metro-atlas/cities/bucharest.html) | Romania | Metro | mdb-2098 | Asociația de Dezvoltare Intercomunitară pentru Transport Public București – Ilfov (TPBI) | not stated in catalog |
 | [Budapest](https://datawithowais.github.io/world-metro-atlas/cities/budapest.html) | Hungary | Metro | mdb-990 | Budapesti Közlekedési Központ (BKK) | not stated in catalog |
 | [Cairo](https://datawithowais.github.io/world-metro-atlas/cities/cairo.html) | Egypt | Metro | mdb-3354 | Cairo Metro | [link](https://creativecommons.org/licenses/by-nc-sa/2.0/) |
 | [Canberra](https://datawithowais.github.io/world-metro-atlas/cities/canberra.html) | Australia | Light Rail | mdb-935 | Canberra Metro Operations | [link](https://creativecommons.org/licenses/by/4.0/legalcode) |
 | [Chicago](https://datawithowais.github.io/world-metro-atlas/cities/chicago.html) | United States | L | mdb-389 | Chicago Transit Authority (CTA) | not stated in catalog |
 | [Dubai](https://datawithowais.github.io/world-metro-atlas/cities/dubai.html) | United Arab Emirates | Metro | mdb-3359 | Road and Transport Authority (RTA) | [link](https://data.dubai/documents/20117/0/Open+Data+License+-+English+%284%29.pdf/b4116590-0abb-ee75-5d74-ca33eca79b64) |
 | [Dublin](https://datawithowais.github.io/world-metro-atlas/cities/dublin.html) | Ireland | Luas | mdb-2638 | LUAS | [link](https://www.transportforireland.ie/transitData/PT_Data.html) |
+| [Guadalajara](https://datawithowais.github.io/world-metro-atlas/cities/guadalajara.html) | Mexico | Mi Tren | mdb-3632 | Secretaría de Transporte del Estado de Jalisco (SETRAN) | not stated in catalog |
 | [Helsinki](https://datawithowais.github.io/world-metro-atlas/cities/helsinki.html) | Finland | Metro | mdb-865 | Helsingin seudun liikenne (HSL) | [link](http://developer.reittiopas.fi/pages/en/home.php) |
 | [Hyderabad](https://datawithowais.github.io/world-metro-atlas/cities/hyderabad.html) | India | Metro | mdb-2457 | Hyderabad Metro Rail Ltd. | [link](https://hmrl.co.in/open-data.html) |
 | [Izmir](https://datawithowais.github.io/world-metro-atlas/cities/izmir.html) | Turkiye | Metro | mdb-1824 | METRO İZMİR | [link](https://acikveri.bizizmir.com/dataset/toplu-ulasim-gtfs-verileri/resource/c2995cbe-2e89-451b-86e7-2cc2a4f4a94a) |
@@ -63,11 +69,13 @@ More detail: [method page](https://datawithowais.github.io/world-metro-atlas/met
 | [Lyon](https://datawithowais.github.io/world-metro-atlas/cities/lyon.html) | France | Metro | tdg-81943 | SYTRAL Mobilités | [link](https://wiki.lafabriquedesmobilites.fr/wiki/Licence_Mobilit%C3%A9s) |
 | [Madrid](https://datawithowais.github.io/world-metro-atlas/cities/madrid.html) | Spain | Metro | mdb-794 | Metro de Madrid | [link](http://www.crtm.es/licencia-de-uso) |
 | [Marseille](https://datawithowais.github.io/world-metro-atlas/cities/marseille.html) | France | Metro | tdg-39589 | Métropole d'Aix-Marseille-Provence | [link](https://www.data.gouv.fr/pages/legal/licences/etalab-2.0) |
+| [Miami](https://datawithowais.github.io/world-metro-atlas/cities/miami.html) | United States | Metrorail | mdb-331 | Miami-Dade Transit | not stated in catalog |
 | [Milan](https://datawithowais.github.io/world-metro-atlas/cities/milan.html) | Italy | Metro | mdb-2666 | Azienda Trasporti MIlanesi (ATM) | [link](https://dati.comune.milano.it/dataset/ds929-orari-del-trasporto-pubblico-locale-nel-comune-di-milano-in-formato-gtfs) |
 | [Montreal](https://datawithowais.github.io/world-metro-atlas/cities/montreal.html) | Canada | Metro | mdb-2126 | Société de transport de Montréal (STM) | [link](https://www.stm.info/en/about/developers/terms-use) |
 | [Munich](https://datawithowais.github.io/world-metro-atlas/cities/munich.html) | Germany | U-Bahn | mdb-2333 | Münchner Verkehrsgesellschaft (MVG) | [link](https://www.mvg.de/verbindungen/Fahrplandaten.html) |
 | [New York](https://datawithowais.github.io/world-metro-atlas/cities/new-york.html) | United States | Subway | mdb-516 | Metropolitan Transit Authority (MTA) | not stated in catalog |
 | [Paris](https://datawithowais.github.io/world-metro-atlas/cities/paris.html) | France | Metro | tdg-80921 | Île-de-France Mobilités | [link](https://wiki.lafabriquedesmobilites.fr/wiki/Licence_Mobilit%C3%A9s) |
+| [Perth](https://datawithowais.github.io/world-metro-atlas/cities/perth.html) | Australia | Transperth Trains | mdb-1086 | Transperth | [link](https://www.transperth.wa.gov.au/About/Spatial-Data-Access) |
 | [Prague](https://datawithowais.github.io/world-metro-atlas/cities/prague.html) | Czechia | Metro | mdb-767 | Prazska integrovana doprava (PID) | [link](https://pid.cz/o-systemu/opendata/) |
 | [Rennes](https://datawithowais.github.io/world-metro-atlas/cities/rennes.html) | France | Metro | tdg-83281 | STAR | [link](https://opendatacommons.org/licenses/odbl/1.0/) |
 | [Rome](https://datawithowais.github.io/world-metro-atlas/cities/rome.html) | Italy | Metro | mdb-1294 | Roma Servizi per la Mobilità | [link](https://romamobilita.it/it/tecnologie/open-data/dataset) |
@@ -85,6 +93,7 @@ More detail: [method page](https://datawithowais.github.io/world-metro-atlas/met
 | [Vienna](https://datawithowais.github.io/world-metro-atlas/cities/vienna.html) | Austria | U-Bahn | mdb-648 | Wiener Lokalbahnen (WLB), Wiener Linien | not stated in catalog |
 | [Warsaw](https://datawithowais.github.io/world-metro-atlas/cities/warsaw.html) | Poland | Metro | mdb-2092 | Warszawski Transport Publiczny (ZTM Warszawa) | [link](http://creativecommons.org/publicdomain/zero/1.0/) |
 | [Washington DC](https://datawithowais.github.io/world-metro-atlas/cities/washington-dc.html) | United States | Metrorail | mdb-1847 | Washington Metropolitan Area Transit Authority (WMATA) | [link](https://developer.wmata.com/license) |
+| [Wellington](https://datawithowais.github.io/world-metro-atlas/cities/wellington.html) | New Zealand | Metlink rail | mdb-1132 | Metlink | [link](http://www.metlink.org.nz/customer-services/general-transit-feed-specification/) |
 
 Download dates, file sizes and SHA-256 checksums are in `output/download_log.csv` and `output/feeds.csv`. Where the
 catalog lists no licence, the publisher's own terms apply; only derived statistics are published here, not the feeds.
@@ -93,9 +102,7 @@ catalog lists no licence, the publisher's own terms apply; only derived statisti
 
 - Kyiv (mdb-3230): The Kyiv feed in the catalog covers buses, trolleybuses and trams only; the metro is not in it.
 - Baku (mdb-3629): The community Baku feed in the catalog covers buses only.
-- Bucharest (mdb-2098): download failed or feed too large: failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurre
-- Boston (mdb-437): download failed or feed too large: failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurre
-- Miami (mdb-331): download failed or feed too large: failed: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurre
+- Melbourne (mdb-3670): The feed in the catalog is 309 MB, over the 300 MB limit used for this version.
 - London: No GTFS feed for the Underground was found in the Mobility Database catalog (checked 18 Dec 2026).
 - Tokyo Metro: Only the Toei subway lines have an open GTFS feed in the catalog; Tokyo Metro lines are not covered.
 - Seoul: No GTFS feed found in the Mobility Database catalog.
@@ -112,13 +119,14 @@ catalog lists no licence, the publisher's own terms apply; only derived statisti
 - Atlanta: The MARTA feed in the catalog is marked inactive.
 - Sydney: The open feed needs an API key; the catalog copy is deprecated.
 - Tel Aviv: The national Israeli feed mixes the Tel Aviv and Jerusalem light rail lines under route numbers and Hebrew-only names that could not be separated reliably in this version.
-- Sao Paulo: The SPTrans feed lists the Metro and CPTM lines as hourly frequencies that are the same on every day of the week (down to one train a minute at peak), which looks like a planning approximation rather than the operating timetable; left out.
+- Sao Paulo: The SPTrans feed lists the Metro and CPTM lines as hourly frequencies that are the same on every day of the week (down to one train a minute at peak), which does not match the day-to-day pattern of an operating timetable; left out.
 - Delhi NCR (Namo Bharat RRTS): The catalog feed (mdb-3665) contains only two bus routes, not the rail service.
 - Manila: The latest feed in the catalog (mdb-1106) ended in June 2020, during pandemic service changes, so it was not used.
 - Singapore: The only openly licensed feed in the catalog (mdb-3409) is community-built, weekday-only, and its frequency tables give peak values that could not be checked against an official timetable.
 - Algiers: The catalog feed (mdb-1199) is a 2019 national rail timetable (SNTF) and does not include the Algiers Metro.
 - Nairobi: The Kenya Railways feed (mdb-3712) has malformed files (semicolon-separated trips) and covers intercity trains, not urban rail.
-- Casablanca: The tramway feed in the catalog (mdb-3462, not marked official) has no Saturday trips and running times that imply about 41 km/h end to end, which is not plausible for street tramway; left out.
+- Casablanca: The tramway feed in the catalog (mdb-3462, not marked official) has no Saturday trips and running times that imply about 41 km/h end to end, much faster than street tramways usually run, so the times look schematic; left out.
+- Brisbane: The Translink SEQ feed publishes rail routes as origin and destination pairs (57 of them on a weekday), which this method cannot group into lines without hand-made rules; left for a later version.
 
 ## Outputs
 

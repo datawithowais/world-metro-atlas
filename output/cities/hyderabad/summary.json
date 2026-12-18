@@ -42,5 +42,7 @@
   "station_method": "parent stations",
   "frequencies_expanded": false,
   "duplicate_trip_share": 0.0,
-  "quality_notes": []
+  "quality_notes": [
+    "The weekday calendar in this feed is also switched on for Saturdays and Sundays, so the weekend figures add the weekday and weekend timetables together and are probably overstated."
+  ]
 }

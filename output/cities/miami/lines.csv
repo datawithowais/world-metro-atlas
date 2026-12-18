@@ -1,0 +1,2 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+2600,REGULAR METRORAIL SERVICE,#FF8040,rail,23,39.9,346,265,265,12,07:00,5.0,8.0,ALLAPATTAH STATION,towards EARLINGTON HTS.STAT.RAIL,05:00,24:25,44.5

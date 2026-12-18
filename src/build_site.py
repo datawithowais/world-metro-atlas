@@ -462,7 +462,12 @@ def collect_skipped(cities):
     for c in cities:
         d = dl.get(c["feed_id"])
         if c["slug"] not in done and d and d["status"] != "ok":
-            out.append((f"{c['city']} ({c['feed_id']})", "download failed or feed too large: " + d["status"][:80]))
+            if d["status"].startswith("skipped"):
+                why = (f"The feed in the catalog is {int(float(d['bytes'])/1e6)} MB, over the 300 MB limit used "
+                       f"for this version.")
+            else:
+                why = "The feed could not be downloaded: " + d["status"][:80]
+            out.append((f"{c['city']} ({c['feed_id']})", why))
     with open(os.path.join(os.path.dirname(__file__), "not_included.csv"), encoding="utf-8") as f:
         out += [(r["city"], r["reason"]) for r in csv.DictReader(f)]
     with open(os.path.join(OUTPUT_DIR, "skipped.csv"), "w", newline="", encoding="utf-8") as f:

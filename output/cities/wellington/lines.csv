@@ -1,0 +1,6 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+KPL,Kāpiti Line (Waikanae - Wellington),#d4d110,rail,14,55.2,117,65,58,5,07:00,12.0,3.0,Kenepuru Station,towards Linden Station,05:00,23:14,55.2
+HVL,Hutt Valley Line (Upper Hutt - Wellington),#ffab2f,rail,17,32.4,111,65,57,4,15:00,15.0,3.0,Heretaunga Station,towards Trentham Station,04:30,23:05,44.2
+JVL,Johnsonville Line (Johnsonville - Wellington),#42c3dc,rail,9,10.2,90,64,58,4,07:00,15.0,2.0,Awarua Street Station,towards Ngaio Station,05:32,23:30,25.3
+MEL,Melling Line (Melling - Wellington),#ffab2f,rail,4,12.4,46,0,0,4,16:00,15.0,1.0,Ngauranga Station,towards Wellington Station,06:14,18:40,48.5
+WRL,Wairarapa Line (Masterton - Wellington),#feca0a,rail,12,90.8,10,4,4,2,06:00,30.0,0.0,Carterton Station,towards Matarawa Station,05:46,18:18,52.6

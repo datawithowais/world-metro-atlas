@@ -1,0 +1,12 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+SEAFRD,Seaford to City,#FE5000,rail,24,39.6,133,70,70,9,17:00,6.7,4.0,Hallett Cove Railway Station,towards Hallett Cove Beach Railway Station,05:17,24:00,46.0
+BEL,Belair to City,#509E2F,rail,15,21.5,88,74,74,4,08:00,15.0,2.0,Goodwood Railway Station,towards Adelaide Showground Railway Station,05:08,25:06,32.3
+GAWC,Gawler Central to City,#C23B33,rail,26,42.6,79,70,70,3,06:00,20.0,2.0,Gawler Oval Railway Station,towards Gawler Railway Station,05:05,23:50,46.1
+FLNDRS,Flinders to City,#FE5000,rail,11,16.9,78,70,70,3,07:00,20.0,2.0,Goodwood Railway Station,towards Clarence Park Railway Station,06:15,24:02,36.0
+OUTHA,Outer Harbor to City,#007DC3,rail,22,21.9,80,74,74,2,05:00,30.0,2.0,Woodville Railway Station,towards St Clair Railway Station,04:37,24:50,37.6
+PTDOCK,Port Dock to City,#007DC3,rail,11,12.0,78,72,72,2,05:00,30.0,2.0,Bowden Railway Station,towards Croydon Railway Station,05:00,24:30,34.2
+GRNG,Grange to City,#007DC3,rail,11,12.9,68,36,36,2,05:00,30.0,2.0,Bowden Railway Station,towards Croydon Railway Station,05:15,24:17,36.1
+GAW,Gawler to City,#C23B33,rail,24,40.5,51,0,0,2,06:00,30.0,2.0,Ovingham Railway Station,towards Dudley Park Railway Station,06:33,18:23,48.5
+OSBORN,Osborne to City,#007DC3,rail,15,19.5,14,0,0,2,07:00,30.0,0.0,Woodville Railway Station,towards St Clair Railway Station,06:23,19:05,33.9
+NOAR,Noarlunga to City,#FE5000,rail,14,30.3,4,0,0,2,07:00,30.0,0.0,Mile End Railway Station,towards Adelaide Railway Station,06:48,07:48,45.4
+SALIS,Salisbury to City,#C23B33,rail,3,20.5,2,0,0,1,08:00,60.0,0.0,Mawson Lakes Railway Station,towards Adelaide Railway Station,07:51,08:25,55.3

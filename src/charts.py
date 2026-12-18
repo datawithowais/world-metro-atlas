@@ -57,7 +57,8 @@ def peak_tph(lines, city, path):
     for y, (v, h) in enumerate(zip(d["peak_trains_per_hour"], d["peak_headway_min"])):
         ax.text(v + 0.2, y, f"{v}  (every {h:g} min)", va="center", fontsize=8, color=MUTED)
     ax.set_xlabel("Trains per hour, busiest hour, one direction", color=MUTED, fontsize=9)
-    ax.set_title(f"{city}: peak frequency by line", loc="left", fontsize=11, color=INK)
+    extra = f" (20 most frequent of {len(lines)} lines)" if len(lines) > 20 else ""
+    ax.set_title(f"{city}: peak frequency by line{extra}", loc="left", fontsize=11, color=INK)
     ax.set_xlim(0, d["peak_trains_per_hour"].max() * 1.35 + 1)
     _style(ax)
     ax.grid(axis="y", visible=False)

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perth metro (Transperth Trains): service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="Perth Transperth Trains from its official GTFS timetable: 8 lines, 85 stations, about 244 km, up to 12 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta name="author" content="Muhammad Owais">
+<link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/perth.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Perth metro (Transperth Trains): service analysis from open timetable data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="Perth Transperth Trains from its official GTFS timetable: 8 lines, 85 stations, about 244 km, up to 12 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/perth.html">
+<meta property="og:site_name" content="World Metro Atlas">
+<meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/perth-trains-in-service.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Perth Transperth Trains: service analysis from open timetable data", "description": "Perth Transperth Trains from its official GTFS timetable: 8 lines, 85 stations, about 244 km, up to 12 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/perth.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-data-scientist/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-data-scientist/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Perth, Australia"}}</script>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site div{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header.site a{color:var(--ink);text-decoration:none;font-weight:600}
+header.site nav a{font-weight:400;color:var(--muted);margin-left:16px}
+main{max-width:980px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+p.lead{font-size:1.08rem;color:#334155}
+.byline{color:var(--muted);font-size:.93rem;margin-bottom:1.4em}
+.byline a,main a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:#fff}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f5f7;font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table.sortable th{cursor:pointer;user-select:none}
+table.sortable th:after{content:" \2195";color:#b0b8c2;font-size:.8em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:1em 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-size:1.35rem}
+.kpi span{color:var(--muted);font-size:.85rem}
+figure{margin:1.2em 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+figure img{max-width:100%;height:auto;display:block}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+ul.obs li{margin-bottom:.55em}
+.note{background:#fff8e6;border:1px solid #f1e0b0;border-radius:6px;padding:10px 14px;font-size:.93rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer div{max-width:980px;margin:0 auto;padding:18px 20px}
+.small{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div><a href="../index.html">World Metro Atlas</a>
+<nav><a href="../index.html#cities">Cities</a><a href="../method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
+<main>
+
+<p class="small"><a href="../index.html">World Metro Atlas</a> / Oceania / Perth</p>
+<h1>Perth Transperth Trains: how the timetable runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
+<p class="lead">A reading of the official Perth Transperth Trains timetable (rail routes only), using the
+same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
+what actually ran.</p>
+<div class="kpis"><div class="kpi"><b>8</b><span>lines</span></div><div class="kpi"><b>85</b><span>stations</span></div><div class="kpi"><b>244 km</b><span>route length (estimate)</span></div><div class="kpi"><b>1,423</b><span>weekday train trips</span></div><div class="kpi"><b>12 / h</b><span>highest peak frequency (line Mandurah Line)</span></div><div class="kpi"><b>5 min</b><span>shortest peak headway</span></div><div class="kpi"><b>04:30 to 00:17</b><span>first and last departure</span></div><div class="kpi"><b>55.5 km/h</b><span>average scheduled speed</span></div></div>
+<h2>What the timetable shows</h2>
+<ul class="obs"><li>The Perth Transperth Trains timetable lists 8 lines and 85 stations, with about 244 km of route. On the sample weekday (Wed 27 Jan 2027) it schedules 1,423 train trips.</li><li>The most frequent line is Mandurah Line, with 12 trains in its busiest hour (08:00) at Elizabeth Quay Stn towards Canning Bridge Stn, about one train every 5 minutes. The median line runs 5.5 trains per hour at its peak; the median across all cities in this atlas is 12.</li><li>The weekday has a clear rush-hour peak: 77 trains are scheduled to be running around 07:15, against about 47 at midday (61% of the peak).</li><li>Saturday has 76% of the weekday trips and Sunday 68% (atlas medians: 79% and 69%).</li><li>The first weekday departure is at 04:30 and the last at 00:17 (next day). Average scheduled speed, end to end including station stops, is 55.5 km/h, above the atlas median of 31.8 km/h; the average trip covers 35.6 km in 38 minutes.</li></ul>
+<h2>Key numbers</h2>
+<div class='scroll'><table><tbody><tr><th>Sample days</th><td>weekday Wed 27 Jan 2027; Saturday Sat 23 Jan 2027; Sunday Sun 24 Jan 2027</td></tr><tr><th>Train trips</th><td>weekday 1,423; Saturday 1,080; Sunday 968</td></tr><tr><th>Trains in service</th><td>77 at the busiest moment (07:15); about 47 at midday</td></tr><tr><th>Weekday service hours</th><td>04:30 to 00:17 (next day) (19.8 h)</td></tr><tr><th>Route length</th><td>244.3 km of network; 284 km if each line is measured on its own (shared sections counted once per line)</td></tr><tr><th>Average trip</th><td>35.6 km in 38 minutes, 55.5 km/h</td></tr><tr><th>Peak frequency</th><td>highest 12 trains per hour (line Mandurah Line); median line 5.5; median peak headway 11 min</td></tr></tbody></table></div>
+<h2>Charts</h2>
+<figure><img src="../img/perth-trains-in-service.png" alt="Line chart of scheduled trains in service in Perth through a weekday, Saturday and Sunday" width="836" height="374" loading="lazy">
+<figcaption>Trains running at each moment of the day (5-minute steps). Trips that run past midnight are shown at the start of the chart.</figcaption></figure>
+<figure><img src="../img/perth-peak-frequency.png" alt="Bar chart of peak trains per hour by line in Perth" loading="lazy">
+<figcaption>Departures in the busiest clock hour at each line's count point, one direction, on the sample weekday.</figcaption></figure>
+<figure><img src="../img/perth-hourly-frequency.png" alt="Weekday trains per hour by line in Perth" loading="lazy">
+<figcaption>Departures in each clock hour of the weekday at each line's count point.</figcaption></figure>
+<h2>Lines</h2>
+<div class="scroll"><table class="sortable">
+<thead><tr><th>Line</th><th class="n">Stations</th><th class="n">Length km</th><th class="n">Weekday trips</th><th class="n">Saturday</th><th class="n">Sunday</th><th class="n">Peak trains/h</th><th class="n">Peak headway min</th><th>First to last</th><th class="n">Speed km/h</th><th>Count point</th></tr></thead>
+<tbody><tr><td>Mandurah Line</td><td class='n'>13</td><td class='n'>71.2</td><td class='n'>254</td><td class='n'>137</td><td class='n'>118</td><td class='n'>12</td><td class='n'>5</td><td>04:30 to 00:17 (next day)</td><td class='n'>78</td><td>Elizabeth Quay Stn<br><span class='small'>towards Canning Bridge Stn</span></td></tr><tr><td>Yanchep Line</td><td class='n'>16</td><td class='n'>54.9</td><td class='n'>251</td><td class='n'>137</td><td class='n'>118</td><td class='n'>12</td><td class='n'>5</td><td>04:33 to 00:08 (next day)</td><td class='n'>60.3</td><td>Warwick Stn<br><span class='small'>towards Stirling Stn</span></td></tr><tr><td>Armadale Line</td><td class='n'>20</td><td class='n'>37.6</td><td class='n'>150</td><td class='n'>135</td><td class='n'>123</td><td class='n'>7</td><td class='n'>8.6</td><td>04:53 to 00:11 (next day)</td><td class='n'>49.5</td><td>Queens Park Stn<br><span class='small'>towards Cannington Stn</span></td></tr><tr><td>Fremantle Line</td><td class='n'>16</td><td class='n'>19</td><td class='n'>161</td><td class='n'>143</td><td class='n'>129</td><td class='n'>6</td><td class='n'>10</td><td>05:19 to 00:17 (next day)</td><td class='n'>38.1</td><td>West Leederville Stn<br><span class='small'>towards Subiaco Stn</span></td></tr><tr><td>Airport Line</td><td class='n'>19</td><td class='n'>25.3</td><td class='n'>156</td><td class='n'>134</td><td class='n'>120</td><td class='n'>5</td><td class='n'>12</td><td>05:09 to 00:03 (next day)</td><td class='n'>39.5</td><td>Redcliffe Stn<br><span class='small'>towards Airport Central Stn</span></td></tr><tr><td>Midland Line</td><td class='n'>15</td><td class='n'>16.4</td><td class='n'>156</td><td class='n'>131</td><td class='n'>120</td><td class='n'>5</td><td class='n'>12</td><td>05:16 to 00:10 (next day)</td><td class='n'>37.6</td><td>Mciver Stn<br><span class='small'>towards Claisebrook Stn</span></td></tr><tr><td>Ellenbrook Line</td><td class='n'>13</td><td class='n'>28</td><td class='n'>155</td><td class='n'>130</td><td class='n'>119</td><td class='n'>5</td><td class='n'>12</td><td>05:13 to 23:50</td><td class='n'>53.8</td><td>Morley Stn<br><span class='small'>towards Noranda Stn</span></td></tr><tr><td>Thornlie-Cockburn Line</td><td class='n'>15</td><td class='n'>31.6</td><td class='n'>140</td><td class='n'>133</td><td class='n'>121</td><td class='n'>4</td><td class='n'>15</td><td>05:10 to 23:56</td><td class='n'>52.7</td><td>Queens Park Stn<br><span class='small'>towards Cannington Stn</span></td></tr></tbody></table></div>
+<p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/perth">CSV files for Perth</a> (lines, trains in service, hourly departures).</p>
+<h2>How to read this</h2>
+<ul>
+<li><b>Sample days.</b> Weekday Wed 27 Jan 2027, Saturday Sat 23 Jan 2027, Sunday Sun 24 Jan 2027. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
+<li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
+<li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
+<li><b>Times after midnight</b> belong to the previous service day and are shown as "next day".</li>
+</ul>
+<h2>Data quality notes</h2>
+<ul><li>Regional Transwa services in the same feed are left out.</li></ul>
+<h2>Source and licence</h2>
+<ul>
+<li>Publisher: Transperth</li>
+<li>Feed: <a href="https://mobilitydatabase.org/feeds/gtfs/mdb-1086">Mobility Database mdb-1086</a>, downloaded 2026-12-18 (SHA-256 aee9c432240d52b2...)</li>
+<li>Calendar covered by the feed: 2026-12-15 to 2027-03-15</li>
+<li>Licence: <a href="https://www.transperth.wa.gov.au/About/Spatial-Data-Access">https://www.transperth.wa.gov.au/About/Spatial-Data-Access</a></li>
+<li>Route types in the feed: 3: 410, 2: 13, 4: 1; included here: rail.</li>
+</ul>
+<p class="small">This page is an independent analysis and is not produced or endorsed by the operator or the transport authority.
+Corrections are welcome through the <a href="https://github.com/datawithowais/world-metro-atlas/issues">project issues</a>.</p>
+
+<script>
+document.querySelectorAll('table.sortable').forEach(function(t){
+ t.querySelectorAll('th').forEach(function(th,i){th.addEventListener('click',function(){
+  var b=t.tBodies[0],r=Array.from(b.rows),asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
+  r.sort(function(x,y){var a=x.cells[i].dataset.v||x.cells[i].textContent,c=y.cells[i].dataset.v||y.cells[i].textContent;
+   var na=parseFloat(a),nc=parseFloat(c);if(!isNaN(na)&&!isNaN(nc)){return asc?na-nc:nc-na}
+   return asc?a.localeCompare(c):c.localeCompare(a)});r.forEach(function(x){b.appendChild(x)})})})});
+</script>
+
+</main>
+<footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
+Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+</body>
+</html>

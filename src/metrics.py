@@ -41,7 +41,8 @@ WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", 
 # platform suffixes removed before matching stop names, e.g. "Central 2", "Central (Platform 1)"
 PLATFORM_SUFFIX = (r"(\s*[\(\[]?\s*(platform|plataforma|quai|gleis|track|via|and[eé]n|binario|voie)\s*\w{0,3}\s*[\)\]]?$)"
                    r"|(\s+\d{1,2}[a-z]?$)"
-                   r"|(\s*[-\u2013,]\s*[^-\u2013,]*\bplatform\b[^-\u2013,]*$)")
+                   r"|(\s*[-\u2013,]\s*[^-\u2013,]*\bplatform\b[^-\u2013,]*$)"
+                   r"|(\s+(rail\s+)?(north|south|east|west)bound$)")
 
 
 def prune_parallel(pairs, tol=1.25):
@@ -79,6 +80,16 @@ def prune_parallel(pairs, tol=1.25):
         if found:
             removed.add(i)
     return pairs.drop(index=list(removed))
+
+
+def latin_part(v):
+    """Bilingual names written 'local;English' keep the English part."""
+    if isinstance(v, str) and ";" in v:
+        parts = [p.strip() for p in v.split(";") if p.strip()]
+        latin = [p for p in parts if re.search(r"[A-Za-z]", p) and not re.search(r"[\u0E00-\u0E7F\u0600-\u06FF\u3040-\u30FF\u4E00-\u9FFF]", p)]
+        if latin and len(latin[-1]) >= 5:
+            return latin[-1]
+    return v
 
 
 class FeedError(Exception):
@@ -123,7 +134,7 @@ def rail_routes(feed, modes, route_filter, line_strip=""):
     if line_strip:
         # merge routes that the feed splits by direction or branch (configured per city)
         sel["line"] = sel["line"].str.replace(line_strip, "", regex=True).str.strip()
-    sel["line_long"] = long_
+    sel["line_long"] = long_.map(latin_part)
     col = sel["route_color"].fillna("").str.strip().str.lstrip("#")
     sel["color"] = np.where(col.str.fullmatch(r"[0-9A-Fa-f]{6}"), "#" + col, "")
     return sel, inventory
@@ -367,6 +378,7 @@ def analyse(city, feed_path, out_dir):
     m = english(feed, "stops", "stop_name")
     if m:
         stops["stop_name"] = stops["stop_name"].map(lambda v: m.get(v, v))
+    stops["stop_name"] = stops["stop_name"].map(latin_part)
     stops["lat"] = pd.to_numeric(stops["stop_lat"], errors="coerce")
     stops["lon"] = pd.to_numeric(stops["stop_lon"], errors="coerce")
     sinfo = stops.set_index("stop_id")

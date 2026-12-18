@@ -1,0 +1,5 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+TL-4,,#f08312,metro,8,20.1,412,412,412,12,06:00,5.0,12.0,Concepción del Valle,towards El Cuervo,04:50,22:35,32.5
+TL-2,,#007355,metro,10,8.5,360,360,360,10,05:00,6.0,10.0,Belisario Domínguez,towards Oblatos,05:00,23:00,28.9
+TL-1,,#7a1f2b,metro,20,16.0,356,356,356,10,06:00,6.0,10.0,18 de Marzo,towards Isla Raza,05:00,22:44,25.3
+TL-3,,#d71184,metro,18,19.7,234,234,178,9,05:00,6.7,5.0,Arcos de Zapopan,towards Periférico Belenes,05:00,22:30,36.1

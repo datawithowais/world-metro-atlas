@@ -1,0 +1,10 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+Blue,Blue Line,#1964B7,metro,38,46.5,1512,1512,1512,30,18:00,2.0,18.0,MRT Bang Khae,towards MRT lak Song,05:30,23:47,29.5
+Sukhumvit,Sukhumvit (Light green Line),#65b724,tram / light rail,47,51.1,980,384,384,22,20:00,2.7,17.7,BTS 11th Infantry Regiment,towards BTS Bang Bau,06:00,23:52,29.4
+Silom,Silom (Dark green Line),#246B5B,tram / light rail,14,13.1,426,372,372,18,07:00,3.3,10.0,BTS Bang Wa,towards BTS Wutthakat,06:00,23:52,25.8
+Purple,Purple Line,#660066,metro,16,20.9,326,226,226,13,08:00,4.6,7.3,MRT Bang Krasor,towards MRT Nonthaburi Civic Center,05:30,23:42,34.0
+Pink,Pink Line,#cd4692,metro,32,36.8,516,492,492,12,07:00,5.0,6.0,MRT Bang Chan,towards MRT Nopparat,06:00,23:50,31.0
+Yellow,Yellow Line,#FFE547,metro,23,28.7,276,276,276,12,08:00,5.0,6.0,MRT Bang Kapi,towards MRT Lad Phrao 101,06:00,23:50,23.8
+Gold,Gold Line,#A3862A,tram / light rail,3,1.7,286,300,300,10,07:00,6.0,7.7,BTS Charoen Nakhon,towards BTS Khlong San,06:00,23:48,20.6
+Red,Dark Red Line,#e10506,tram / light rail,13,36.4,259,259,259,6,07:00,10.0,4.0,SRT Bang Khen (Dark Red Line),towards SRT Thung Song Hong [Dark Red Line),05:00,23:45,50.1
+ARL,Airport Rail Link,#E32020,rail,8,28.6,192,178,178,6,07:00,10.0,5.0,ARL Ban Thap Chang,towards ARL Hua Mak,05:30,23:45,49.1

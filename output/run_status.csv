@@ -47,3 +47,12 @@ jakarta-lrt-jabodebek,mdb-3693,ok,"2 lines, 430 weekday trips",1
 kuala-lumpur,tld-6771,ok,"7 lines, 2395 weekday trips",10
 cairo,mdb-3354,ok,"2 lines, 1171 weekday trips",4
 canberra,mdb-935,ok,"3 lines, 268 weekday trips",1
+miami,mdb-331,ok,"1 lines, 346 weekday trips",2
+perth,mdb-1086,ok,"8 lines, 1423 weekday trips",6
+auckland,mdb-1029,ok,"3 lines, 425 weekday trips",3
+wellington,mdb-1132,ok,"5 lines, 374 weekday trips",3
+guadalajara,mdb-3632,ok,"4 lines, 1362 weekday trips",8
+bangkok,mdb-1831,ok,"9 lines, 4773 weekday trips",12
+adelaide,mdb-660,ok,"11 lines, 675 weekday trips",3
+bucharest,mdb-2098,ok,"5 lines, 1630 weekday trips",2
+boston,mdb-437,ok,"8 lines, 2772 weekday trips",5
