@@ -1,0 +1,2 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+M1,Jalur Utara-Selatan (Lebak Bulus - Bundaran HI),#0055A5,metro,13,14.7,284,218,218,12,08:00,5.0,6.0,Lebak Bulus Bank Syariah Indonesia,towards Fatmawati Indomaret,05:00,23:31,29.8

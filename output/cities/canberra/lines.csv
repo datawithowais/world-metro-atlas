@@ -1,0 +1,4 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+1,Alinga Street - Gungahlin Place,#BD0021,tram / light rail,14,12.0,238,152,132,12,08:00,5.0,6.0,Alinga Street,towards Elouera Street,06:00,23:30,29.2
+X2,EPIC - Alinga Street,#BD0021,tram / light rail,8,6.0,11,1,1,6,09:00,10.0,0.0,Alinga Street,towards Elouera Street,05:56,15:27,27.9
+X1,Sandford Street - Gungahlin Place,#BD0021,tram / light rail,6,5.2,19,5,5,3,18:00,20.0,0.0,Gungahlin Place,towards Manning Clark Crescent,06:00,24:00,33.0

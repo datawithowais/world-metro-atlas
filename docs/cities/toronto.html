@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toronto metro (Subway): service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="Toronto Subway from its official GTFS timetable: 3 lines, 71 stations, about 70 km, up to 26 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta name="author" content="Muhammad Owais">
+<link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/toronto.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Toronto metro (Subway): service analysis from open timetable data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="Toronto Subway from its official GTFS timetable: 3 lines, 71 stations, about 70 km, up to 26 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/toronto.html">
+<meta property="og:site_name" content="World Metro Atlas">
+<meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/toronto-trains-in-service.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Toronto Subway: service analysis from open timetable data", "description": "Toronto Subway from its official GTFS timetable: 3 lines, 71 stations, about 70 km, up to 26 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/toronto.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-data-scientist/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-data-scientist/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Toronto, Canada"}}</script>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site div{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header.site a{color:var(--ink);text-decoration:none;font-weight:600}
+header.site nav a{font-weight:400;color:var(--muted);margin-left:16px}
+main{max-width:980px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+p.lead{font-size:1.08rem;color:#334155}
+.byline{color:var(--muted);font-size:.93rem;margin-bottom:1.4em}
+.byline a,main a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:#fff}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f5f7;font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table.sortable th{cursor:pointer;user-select:none}
+table.sortable th:after{content:" \2195";color:#b0b8c2;font-size:.8em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:1em 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-size:1.35rem}
+.kpi span{color:var(--muted);font-size:.85rem}
+figure{margin:1.2em 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+figure img{max-width:100%;height:auto;display:block}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+ul.obs li{margin-bottom:.55em}
+.note{background:#fff8e6;border:1px solid #f1e0b0;border-radius:6px;padding:10px 14px;font-size:.93rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer div{max-width:980px;margin:0 auto;padding:18px 20px}
+.small{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div><a href="../index.html">World Metro Atlas</a>
+<nav><a href="../index.html#cities">Cities</a><a href="../method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
+<main>
+
+<p class="small"><a href="../index.html">World Metro Atlas</a> / North America / Toronto</p>
+<h1>Toronto Subway: how the timetable runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
+<p class="lead">A reading of the official Toronto Subway timetable (metro routes only), using the
+same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
+what actually ran.</p>
+<div class="kpis"><div class="kpi"><b>3</b><span>lines</span></div><div class="kpi"><b>71</b><span>stations</span></div><div class="kpi"><b>70 km</b><span>route length (estimate)</span></div><div class="kpi"><b>1,939</b><span>weekday train trips</span></div><div class="kpi"><b>26 / h</b><span>highest peak frequency (line 2)</span></div><div class="kpi"><b>2.3 min</b><span>shortest peak headway</span></div><div class="kpi"><b>05:30 to 02:25</b><span>first and last departure</span></div><div class="kpi"><b>30.2 km/h</b><span>average scheduled speed</span></div></div>
+<h2>What the timetable shows</h2>
+<ul class="obs"><li>The Toronto Subway timetable lists 3 lines and 71 stations, with about 70 km of route. On the sample weekday (Wed 23 Dec 2026) it schedules 1,939 train trips.</li><li>The most frequent line is 2, with 26 trains in its busiest hour (07:00) at Coxwell Station towards Woodbine Station, about one train every 2.3 minutes. The median line runs 24 trains per hour at its peak; the median across all cities in this atlas is 15.</li><li>The weekday peak is moderate: 120 trains are running around 08:50 and about 82 at midday (68% of the peak).</li><li>Saturday has 77% of the weekday trips and Sunday 68% (atlas medians: 79% and 68%).</li><li>The first weekday departure is at 05:30 and the last at 02:25 (next day). Average scheduled speed, end to end including station stops, is 30.2 km/h, below the atlas median of 31.7 km/h; the average trip covers 24.9 km in 50 minutes.</li></ul>
+<h2>Key numbers</h2>
+<div class='scroll'><table><tbody><tr><th>Sample days</th><td>weekday Wed 23 Dec 2026; Saturday Sat 02 Jan 2027; Sunday Sun 20 Dec 2026</td></tr><tr><th>Train trips</th><td>weekday 1,939; Saturday 1,496; Sunday 1,319</td></tr><tr><th>Trains in service</th><td>120 at the busiest moment (08:50); about 82 at midday</td></tr><tr><th>Weekday service hours</th><td>05:30 to 02:25 (next day) (20.9 h)</td></tr><tr><th>Route length</th><td>70 km of network</td></tr><tr><th>Average trip</th><td>24.9 km in 50 minutes, 30.2 km/h</td></tr><tr><th>Peak frequency</th><td>highest 26 trains per hour (line 2); median line 24; median peak headway 2.5 min</td></tr></tbody></table></div>
+<h2>Charts</h2>
+<figure><img src="../img/toronto-trains-in-service.png" alt="Line chart of scheduled trains in service in Toronto through a weekday, Saturday and Sunday" width="836" height="374" loading="lazy">
+<figcaption>Trains running at each moment of the day (5-minute steps). Trips that run past midnight are shown at the start of the chart.</figcaption></figure>
+<figure><img src="../img/toronto-peak-frequency.png" alt="Bar chart of peak trains per hour by line in Toronto" loading="lazy">
+<figcaption>Departures in the busiest clock hour at each line's count point, one direction, on the sample weekday.</figcaption></figure>
+<figure><img src="../img/toronto-hourly-frequency.png" alt="Weekday trains per hour by line in Toronto" loading="lazy">
+<figcaption>Departures in each clock hour of the weekday at each line's count point.</figcaption></figure>
+<h2>Lines</h2>
+<div class="scroll"><table class="sortable">
+<thead><tr><th>Line</th><th class="n">Stations</th><th class="n">Length km</th><th class="n">Weekday trips</th><th class="n">Saturday</th><th class="n">Sunday</th><th class="n">Peak trains/h</th><th class="n">Peak headway min</th><th>First to last</th><th class="n">Speed km/h</th><th>Count point</th></tr></thead>
+<tbody><tr><td>2<br><span class="small">Line 2 (Bloor - Danforth)</span></td><td class='n'>31</td><td class='n'>26.2</td><td class='n'>767</td><td class='n'>486</td><td class='n'>448</td><td class='n'>26</td><td class='n'>2.3</td><td>05:40 to 01:31 (next day)</td><td class='n'>31.2</td><td>Coxwell Station<br><span class='small'>towards Woodbine Station</span></td></tr><tr><td>1<br><span class="small">Line 1 (Yonge-University)</span></td><td class='n'>38</td><td class='n'>38.9</td><td class='n'>715</td><td class='n'>559</td><td class='n'>469</td><td class='n'>24</td><td class='n'>2.5</td><td>05:31 to 01:20 (next day)</td><td class='n'>29</td><td>Downsview Park Station<br><span class='small'>towards Finch West Station</span></td></tr><tr><td>4<br><span class="small">Line 4 (Sheppard)</span></td><td class='n'>5</td><td class='n'>5.4</td><td class='n'>457</td><td class='n'>451</td><td class='n'>402</td><td class='n'>11</td><td class='n'>5.5</td><td>05:30 to 02:25 (next day)</td><td class='n'>38.2</td><td>Bayview Station<br><span class='small'>towards Sheppard-Yonge Station</span></td></tr></tbody></table></div>
+<p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/toronto">CSV files for Toronto</a> (lines, trains in service, hourly departures).</p>
+<h2>How to read this</h2>
+<ul>
+<li><b>Sample days.</b> Weekday Wed 23 Dec 2026, Saturday Sat 02 Jan 2027, Sunday Sun 20 Dec 2026. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
+<li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
+<li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
+<li><b>Times after midnight</b> belong to the previous service day and are shown as "next day".</li>
+</ul>
+<h2>Data quality notes</h2>
+<ul><li>The feed&#x27;s calendar starts on 20 Dec 2026, after the analysis date.</li><li>The feed has no parent stations, so stations were counted by unique stop name.</li></ul>
+<h2>Source and licence</h2>
+<ul>
+<li>Publisher: Toronto Transit Commission (TTC)</li>
+<li>Feed: <a href="https://mobilitydatabase.org/feeds/gtfs/mdb-732">Mobility Database mdb-732</a>, downloaded 2026-12-18 (SHA-256 70374b5a23123017...)</li>
+<li>Calendar covered by the feed: 2026-12-20 to 2027-01-02</li>
+<li>Licence: <a href="https://open.toronto.ca/dataset/ttc-routes-and-schedules/">https://open.toronto.ca/dataset/ttc-routes-and-schedules/</a></li>
+<li>Route types in the feed: 3: 203, 0: 18, 1: 3; included here: metro.</li>
+</ul>
+<p class="small">This page is an independent analysis and is not produced or endorsed by the operator or the transport authority.
+Corrections are welcome through the <a href="https://github.com/datawithowais/world-metro-atlas/issues">project issues</a>.</p>
+
+<script>
+document.querySelectorAll('table.sortable').forEach(function(t){
+ t.querySelectorAll('th').forEach(function(th,i){th.addEventListener('click',function(){
+  var b=t.tBodies[0],r=Array.from(b.rows),asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
+  r.sort(function(x,y){var a=x.cells[i].dataset.v||x.cells[i].textContent,c=y.cells[i].dataset.v||y.cells[i].textContent;
+   var na=parseFloat(a),nc=parseFloat(c);if(!isNaN(na)&&!isNaN(nc)){return asc?na-nc:nc-na}
+   return asc?a.localeCompare(c):c.localeCompare(a)});r.forEach(function(x){b.appendChild(x)})})})});
+</script>
+
+</main>
+<footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
+Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+</body>
+</html>

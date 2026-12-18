@@ -1,0 +1,8 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+L1,Línea 1,#C8102E,metro,27,20.2,925,472,399,36,08:00,1.7,23.7,Alcántara,towards El Golf,05:25,22:59,32.7
+L2,Línea 2,#F2A900,metro,26,24.7,613,425,297,24,07:00,2.5,16.0,Santa Ana,towards Los Héroes,05:23,22:58,36.5
+L5,Línea 5,#00965E,metro,30,28.9,636,406,295,23,08:00,2.6,16.7,Santa Ana,towards Plaza de Armas,05:11,22:58,36.3
+L4,Línea 4,#151F6D,metro,23,23.3,530,410,276,22,19:00,2.7,12.0,Elisa Correa,towards Hospital Sótero del Río,05:30,22:59,37.0
+L3,Línea 3,#703F2A,metro,21,24.5,457,380,292,15,07:00,4.0,12.0,Villa Frei,towards Plaza Egaña,05:30,23:05,36.6
+L6,Línea 6,#8E3A80,metro,10,14.4,395,305,281,14,07:00,4.3,9.0,Inés de Suárez,towards Los Leones,05:56,23:05,38.5
+L4A,Línea 4A,#0072CE,metro,6,7.7,378,368,344,11,06:00,5.5,11.0,La Cisterna,towards San Ramón,05:50,22:58,44.2

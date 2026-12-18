@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuala Lumpur metro (Rapid KL rail): service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="Kuala Lumpur Rapid KL rail from its official GTFS timetable: 7 lines, 154 stations, about 243 km, up to 20 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta name="author" content="Muhammad Owais">
+<link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/kuala-lumpur.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kuala Lumpur metro (Rapid KL rail): service analysis from open timetable data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="Kuala Lumpur Rapid KL rail from its official GTFS timetable: 7 lines, 154 stations, about 243 km, up to 20 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/kuala-lumpur.html">
+<meta property="og:site_name" content="World Metro Atlas">
+<meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/kuala-lumpur-trains-in-service.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kuala Lumpur Rapid KL rail: service analysis from open timetable data", "description": "Kuala Lumpur Rapid KL rail from its official GTFS timetable: 7 lines, 154 stations, about 243 km, up to 20 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/kuala-lumpur.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-data-scientist/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-data-scientist/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Kuala Lumpur, Malaysia"}}</script>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site div{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header.site a{color:var(--ink);text-decoration:none;font-weight:600}
+header.site nav a{font-weight:400;color:var(--muted);margin-left:16px}
+main{max-width:980px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+p.lead{font-size:1.08rem;color:#334155}
+.byline{color:var(--muted);font-size:.93rem;margin-bottom:1.4em}
+.byline a,main a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:#fff}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f5f7;font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table.sortable th{cursor:pointer;user-select:none}
+table.sortable th:after{content:" \2195";color:#b0b8c2;font-size:.8em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:1em 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-size:1.35rem}
+.kpi span{color:var(--muted);font-size:.85rem}
+figure{margin:1.2em 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+figure img{max-width:100%;height:auto;display:block}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+ul.obs li{margin-bottom:.55em}
+.note{background:#fff8e6;border:1px solid #f1e0b0;border-radius:6px;padding:10px 14px;font-size:.93rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer div{max-width:980px;margin:0 auto;padding:18px 20px}
+.small{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div><a href="../index.html">World Metro Atlas</a>
+<nav><a href="../index.html#cities">Cities</a><a href="../method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
+<main>
+
+<p class="small"><a href="../index.html">World Metro Atlas</a> / Asia / Kuala Lumpur</p>
+<h1>Kuala Lumpur Rapid KL rail: how the timetable runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
+<p class="lead">A reading of the official Kuala Lumpur Rapid KL rail timetable (metro routes only), using the
+same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
+what actually ran.</p>
+<div class="kpis"><div class="kpi"><b>7</b><span>lines</span></div><div class="kpi"><b>154</b><span>stations</span></div><div class="kpi"><b>243 km</b><span>route length (estimate)</span></div><div class="kpi"><b>2,395</b><span>weekday train trips</span></div><div class="kpi"><b>20 / h</b><span>highest peak frequency (line SPL)</span></div><div class="kpi"><b>3 min</b><span>shortest peak headway</span></div><div class="kpi"><b>06:00 to 23:55</b><span>first and last departure</span></div><div class="kpi"><b>35.2 km/h</b><span>average scheduled speed</span></div></div>
+<h2>What the timetable shows</h2>
+<ul class="obs"><li>The Kuala Lumpur Rapid KL rail timetable lists 7 lines and 154 stations, with about 243 km of route. On the sample weekday (Wed 02 Dec 2026) it schedules 2,395 train trips.</li><li>The most frequent line is SPL, with 20 trains in its busiest hour (07:00) at ALAM SUTERA towards KINRARA BK5, about one train every 3 minutes. The median line runs 15 trains per hour at its peak; the median across all cities in this atlas is 15.</li><li>The weekday has a clear rush-hour peak: 208 trains are scheduled to be running around 08:45, against about 120 at midday (58% of the peak).</li><li>Saturday has 81% of the weekday trips and Sunday 81% (atlas medians: 79% and 68%).</li><li>The first weekday departure is at 06:00 and the last at 23:55. Average scheduled speed, end to end including station stops, is 35.2 km/h, above the atlas median of 31.7 km/h; the average trip covers 35.1 km in 60 minutes.</li></ul>
+<h2>Key numbers</h2>
+<div class='scroll'><table><tbody><tr><th>Sample days</th><td>weekday Wed 02 Dec 2026; Saturday Sat 28 Nov 2026; Sunday Sun 29 Nov 2026</td></tr><tr><th>Train trips</th><td>weekday 2,395; Saturday 1,944; Sunday 1,938</td></tr><tr><th>Trains in service</th><td>208 at the busiest moment (08:45); about 120 at midday</td></tr><tr><th>Weekday service hours</th><td>06:00 to 23:55 (17.9 h)</td></tr><tr><th>Route length</th><td>243.3 km of network; 252.6 km if each line is measured on its own (shared sections counted once per line)</td></tr><tr><th>Average trip</th><td>35.1 km in 60 minutes, 35.2 km/h</td></tr><tr><th>Peak frequency</th><td>highest 20 trains per hour (line SPL); median line 15; median peak headway 4 min</td></tr></tbody></table></div>
+<h2>Charts</h2>
+<figure><img src="../img/kuala-lumpur-trains-in-service.png" alt="Line chart of scheduled trains in service in Kuala Lumpur through a weekday, Saturday and Sunday" width="836" height="374" loading="lazy">
+<figcaption>Trains running at each moment of the day (5-minute steps). Trips that run past midnight are shown at the start of the chart.</figcaption></figure>
+<figure><img src="../img/kuala-lumpur-peak-frequency.png" alt="Bar chart of peak trains per hour by line in Kuala Lumpur" loading="lazy">
+<figcaption>Departures in the busiest clock hour at each line's count point, one direction, on the sample weekday.</figcaption></figure>
+<figure><img src="../img/kuala-lumpur-hourly-frequency.png" alt="Weekday trains per hour by line in Kuala Lumpur" loading="lazy">
+<figcaption>Departures in each clock hour of the weekday at each line's count point.</figcaption></figure>
+<h2>Lines</h2>
+<div class="scroll"><table class="sortable">
+<thead><tr><th>Line</th><th class="n">Stations</th><th class="n">Length km</th><th class="n">Weekday trips</th><th class="n">Saturday</th><th class="n">Sunday</th><th class="n">Peak trains/h</th><th class="n">Peak headway min</th><th>First to last</th><th class="n">Speed km/h</th><th>Count point</th></tr></thead>
+<tbody><tr><td>SPL<br><span class="small">Sri Petaling Line</span></td><td class='n'>29</td><td class='n'>37.3</td><td class='n'>512</td><td class='n'>432</td><td class='n'>432</td><td class='n'>20</td><td class='n'>3</td><td>06:00 to 23:55</td><td class='n'>37.5</td><td>ALAM SUTERA<br><span class='small'>towards KINRARA BK5</span></td></tr><tr><td>AGL<br><span class="small">Ampang Line</span></td><td class='n'>18</td><td class='n'>14.9</td><td class='n'>498</td><td class='n'>418</td><td class='n'>418</td><td class='n'>20</td><td class='n'>3</td><td>06:00 to 23:20</td><td class='n'>32.5</td><td>AMPANG<br><span class='small'>towards CAHAYA</span></td></tr><tr><td>KJL<br><span class="small">Kelana Jaya Line</span></td><td class='n'>37</td><td class='n'>45.8</td><td class='n'>350</td><td class='n'>296</td><td class='n'>296</td><td class='n'>15</td><td class='n'>4</td><td>06:00 to 23:12</td><td class='n'>28.1</td><td>ABDULLAH HUKUM<br><span class='small'>towards BANGSAR - BANK RAKYAT</span></td></tr><tr><td>PYL<br><span class="small">Putrajaya Line</span></td><td class='n'>36</td><td class='n'>57</td><td class='n'>311</td><td class='n'>204</td><td class='n'>204</td><td class='n'>15</td><td class='n'>4</td><td>06:00 to 23:52</td><td class='n'>50.4</td><td>16 SIERRA<br><span class='small'>towards PUTRA PERMAI</span></td></tr><tr><td>KGL<br><span class="small">Kajang Line</span></td><td class='n'>29</td><td class='n'>51.5</td><td class='n'>256</td><td class='n'>204</td><td class='n'>204</td><td class='n'>10</td><td class='n'>6</td><td>06:00 to 23:50</td><td class='n'>35.1</td><td>BANDAR TUN HUSSEIN ONN<br><span class='small'>towards BATU 11 CHERAS</span></td></tr><tr><td>MRL<br><span class="small">KL Monorail Line</span></td><td class='n'>11</td><td class='n'>8.6</td><td class='n'>238</td><td class='n'>176</td><td class='n'>176</td><td class='n'>9</td><td class='n'>6.7</td><td>06:00 to 23:20</td><td class='n'>20.2</td><td>BUKIT BINTANG<br><span class='small'>towards IMBI</span></td></tr><tr><td>SAL<br><span class="small">Shah Alam Line</span></td><td class='n'>20</td><td class='n'>37.5</td><td class='n'>230</td><td class='n'>214</td><td class='n'>208</td><td class='n'>8</td><td class='n'>7.5</td><td>06:00 to 23:50</td><td class='n'>34.3</td><td>BANDAR BARU KLANG<br><span class='small'>towards PASAR KLANG</span></td></tr></tbody></table></div>
+<p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/kuala-lumpur">CSV files for Kuala Lumpur</a> (lines, trains in service, hourly departures).</p>
+<h2>How to read this</h2>
+<ul>
+<li><b>Sample days.</b> Weekday Wed 02 Dec 2026, Saturday Sat 28 Nov 2026, Sunday Sun 29 Nov 2026. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
+<li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
+<li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
+<li><b>Times after midnight</b> belong to the previous service day and are shown as "next day".</li>
+</ul>
+<h2>Data quality notes</h2>
+<ul><li>Part of the service is published as frequencies (a train every N minutes) and was expanded into individual trips.</li><li>The feed has no parent stations, so stations were counted by unique stop name.</li></ul>
+<h2>Source and licence</h2>
+<ul>
+<li>Publisher: Prasarana Malaysia</li>
+<li>Feed: <a href="https://mobilitydatabase.org/feeds/gtfs/tld-6771">Mobility Database tld-6771</a>, downloaded 2026-12-18 (SHA-256 07dc2483d9164a52...)</li>
+<li>Calendar covered by the feed: 2019-01-01 to 2026-12-31</li>
+<li>Licence: not stated in the Mobility Database catalog; see the publisher's terms</li>
+<li>Route types in the feed: 1: 7, 0: 1; included here: metro.</li>
+</ul>
+<p class="small">This page is an independent analysis and is not produced or endorsed by the operator or the transport authority.
+Corrections are welcome through the <a href="https://github.com/datawithowais/world-metro-atlas/issues">project issues</a>.</p>
+
+<script>
+document.querySelectorAll('table.sortable').forEach(function(t){
+ t.querySelectorAll('th').forEach(function(th,i){th.addEventListener('click',function(){
+  var b=t.tBodies[0],r=Array.from(b.rows),asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
+  r.sort(function(x,y){var a=x.cells[i].dataset.v||x.cells[i].textContent,c=y.cells[i].dataset.v||y.cells[i].textContent;
+   var na=parseFloat(a),nc=parseFloat(c);if(!isNaN(na)&&!isNaN(nc)){return asc?na-nc:nc-na}
+   return asc?a.localeCompare(c):c.localeCompare(a)});r.forEach(function(x){b.appendChild(x)})})})});
+</script>
+
+</main>
+<footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-data-scientist/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
+Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+</body>
+</html>

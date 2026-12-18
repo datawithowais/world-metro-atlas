@@ -1,0 +1,3 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+Lini Cibubur,Dukuh Atas - Harjamukti,#20409A,tram / light rail,12,24.6,216,134,134,8,06:00,7.5,5.3,Cawang,towards Ciliwung,05:18,23:02,31.1
+Lini Bekasi,Dukuh Atas - Jati Mulya,#0E6938,tram / light rail,14,27.4,214,136,136,8,17:00,7.5,5.7,Bekasi Barat,towards Cikunir 2,05:12,22:56,33.5

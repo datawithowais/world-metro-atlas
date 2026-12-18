@@ -50,44 +50,55 @@ def download(url, dest):
     return size, h.hexdigest()
 
 
-def main(only=None):
-    os.makedirs(RAW_DIR, exist_ok=True)
-    cat = catalog_rows()
-    log_path = os.path.join(OUTPUT_DIR, "download_log.csv")
+def read_log(log_path):
+    """Latest record per feed (the log is append-only, so several runs can share it)."""
     done = {}
     if os.path.exists(log_path):
         with open(log_path, encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 done[r["feed_id"]] = r
-    fields = ["feed_id", "url", "downloaded_utc", "bytes", "sha256", "status"]
-    for c in load_cities():
+    return done
+
+
+FIELDS = ["feed_id", "url", "downloaded_utc", "bytes", "sha256", "status"]
+
+
+def main(only=None):
+    os.makedirs(RAW_DIR, exist_ok=True)
+    cat = catalog_rows()
+    log_path = os.path.join(OUTPUT_DIR, "download_log.csv")
+    if not os.path.exists(log_path):
+        with open(log_path, "w", newline="", encoding="utf-8") as f:
+            csv.DictWriter(f, fieldnames=FIELDS).writeheader()
+    cities = load_cities()
+    if only:
+        order = {s: i for i, s in enumerate(only)}
+        cities = sorted([c for c in cities if c["slug"] in order], key=lambda c: order[c["slug"]])
+    for c in cities:
         fid = c["feed_id"]
-        if only and c["slug"] not in only:
-            continue
         dest = os.path.join(RAW_DIR, fid + ".zip")
-        if fid in done and done[fid]["status"] == "ok" and os.path.exists(dest):
+        prev = read_log(log_path).get(fid)
+        if prev and prev["status"] == "ok" and os.path.exists(dest):
             continue
         row = cat.get(fid, {})
         url = row.get("urls.latest") or f"https://files.mobilitydatabase.org/{fid}/latest.zip"
         size = head_size(url)
-        rec = {"feed_id": fid, "url": url, "downloaded_utc": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+        rec = {"feed_id": fid, "url": url, "downloaded_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
                "bytes": size, "sha256": "", "status": ""}
         if size > MAX_FEED_MB * 1e6:
             rec["status"] = f"skipped: {size/1e6:.0f} MB over limit"
         else:
-            try:
-                n, sha = download(url, dest)
-                rec.update(bytes=n, sha256=sha, status="ok")
-            except Exception as e:
-                rec["status"] = f"failed: {type(e).__name__}: {e}"[:200]
+            for attempt in range(3):
+                try:
+                    n, sha = download(url, dest)
+                    rec.update(bytes=n, sha256=sha, status="ok")
+                    break
+                except Exception as e:
+                    rec["status"] = f"failed: {type(e).__name__}: {e}"[:200]
         print(c["slug"], fid, rec["bytes"], rec["status"], flush=True)
-        done[fid] = rec
-        with open(log_path, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=fields)
-            w.writeheader()
-            for v in done.values():
-                w.writerow({k: v.get(k, "") for k in fields})
+        with open(log_path, "a", newline="", encoding="utf-8") as f:
+            csv.DictWriter(f, fieldnames=FIELDS).writerow(rec)
 
 
 if __name__ == "__main__":
-    main(set(sys.argv[1:]) or None)
+    main(sys.argv[1:] or None)

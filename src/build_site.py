@@ -148,7 +148,7 @@ def observations(s, lines, med):
     obs = []
     wd = day_label(s["weekday_date"])
     obs.append(
-        f"The timetable for the {E(s['system'])} lists {s['lines']} line{'s' if s['lines'] != 1 else ''} and "
+        f"The {E(s['city'])} {E(s['system'])} timetable lists {s['lines']} line{'s' if s['lines'] != 1 else ''} and "
         f"{s['stations']} stations, with about {fmt_num(s['route_km'], 0)} km of route. On the sample weekday "
         f"({wd}) it schedules {fmt_int(s['weekday_trips'])} train trips.")
     top = lines.iloc[0]
@@ -184,7 +184,7 @@ def observations(s, lines, med):
         t += f" (atlas medians: {med['sat_share']:.0%} and {med['sun_share']:.0%})."
         obs.append(t)
     else:
-        obs.append("The sample window contains no weekend service for these lines.")
+        obs.append("The feed shows no weekend service for these lines in the sample window; some feeds describe weekdays only (see the notes below).")
     if s["hours_with_service"] >= 24:
         t = ("Trains are scheduled in every hour of the weekday, including overnight, so there is no first or "
              "last train to report.")
@@ -242,6 +242,28 @@ def city_page(s, lines, cat, dl, med):
         (f"{fmt_num(s['avg_speed_kmh'])} km/h", "average scheduled speed"),
     ]
     kpis = "".join(f'<div class="kpi"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in k)
+    span_txt = ("every hour of the day" if s["hours_with_service"] >= 24 else
+                f"{gtfs_time(s['first_departure'])} to {gtfs_time(s['last_departure'])} ({fmt_num(s['service_span_h'])} h)")
+    key_rows = [
+        ("Sample days", f"weekday {day_label(s['weekday_date'])}; Saturday {day_label(s['saturday_date'])}; "
+                        f"Sunday {day_label(s['sunday_date'])}"),
+        ("Train trips", f"weekday {fmt_int(s['weekday_trips'])}; Saturday {fmt_int(s['saturday_trips'])}; "
+                        f"Sunday {fmt_int(s['sunday_trips'])}"),
+        ("Trains in service", f"{s['peak_trains_in_service']} at the busiest moment ({s['peak_in_service_time']}); "
+                              f"about {s['midday_in_service']} at midday"),
+        ("Weekday service hours", span_txt),
+        ("Route length", f"{fmt_num(s['route_km'])} km of network" + (
+            f"; {fmt_num(s['line_km'])} km if each line is measured on its own (shared sections counted once per line)"
+            if s["line_km"] - s["route_km"] >= 1 else "")),
+        ("Average trip", f"{fmt_num(s['avg_trip_km'])} km in {fmt_num(s['avg_trip_min'], 0)} minutes, "
+                         f"{fmt_num(s['avg_speed_kmh'])} km/h"),
+        ("Peak frequency", f"highest {s['max_peak_tph']} trains per hour (line {s['max_peak_line']}); "
+                           f"median line {fmt_num(s['median_peak_tph'])}; median peak headway "
+                           f"{fmt_num(s['median_peak_headway_min'])} min"),
+    ]
+    key_table = ("<div class='scroll'><table><tbody>" +
+                 "".join(f"<tr><th>{E(a)}</th><td>{E(b)}</td></tr>" for a, b in key_rows) +
+                 "</tbody></table></div>")
     trs = []
     for _, r in lines.iterrows():
         name = E(str(r["line"]))
@@ -268,6 +290,8 @@ what actually ran.</p>
 <div class="kpis">{kpis}</div>
 <h2>What the timetable shows</h2>
 <ul class="obs">{''.join(f'<li>{o}</li>' for o in obs)}</ul>
+<h2>Key numbers</h2>
+{key_table}
 <h2>Charts</h2>
 <figure><img src="{img}{slug}-trains-in-service.png" alt="Line chart of scheduled trains in service in {E(city)} through a weekday, Saturday and Sunday" width="836" height="374" loading="lazy">
 <figcaption>Trains running at each moment of the day (5-minute steps). Trips that run past midnight are shown at the start of the chart.</figcaption></figure>

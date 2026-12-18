@@ -1,0 +1,5 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+Asakusa Line,Asakusa Line,#FF535F,metro,20,17.8,650,610,610,21,08:00,2.9,12.7,Asakusa,towards Honjo-azumabashi,05:00,24:22,27.7
+Mita Line,Mita Line,#0067B0,metro,27,25.2,406,352,352,19,08:00,3.2,10.0,Mita,towards Shirokane-takanawa,05:00,23:55,28.6
+Oedo Line,Oedo Line,#CF3366,metro,38,36.6,452,387,387,17,07:00,3.5,10.0,Akabanebashi,towards Azabu-juban,05:00,24:25,25.8
+Shinjuku Line,Shinjuku Line,#9FB01C,metro,21,23.1,396,359,359,16,08:00,3.8,10.0,Akebonobashi,towards Ichigaya,05:00,24:10,32.9

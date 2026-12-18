@@ -1,0 +1,4 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+Expo Line,Expo Line,#0033a0,metro,24,36.0,894,728,620,30,08:00,2.0,20.0,22nd Street Station,towards New Westminster Station,05:06,25:28,41.7
+Canada Line,Canada Line,#007c9f,metro,17,18.4,626,526,518,20,07:00,3.0,15.0,Waterfront Station,towards Vancouver City Centre Station,04:48,25:15,33.5
+Millennium Line,Millennium Line,#ffcd00,metro,17,25.5,541,363,322,20,06:00,3.0,10.0,Coquitlam Central Station,towards Lincoln Station,05:03,25:29,42.3

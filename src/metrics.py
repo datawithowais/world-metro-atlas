@@ -40,7 +40,8 @@ WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", 
 
 # platform suffixes removed before matching stop names, e.g. "Central 2", "Central (Platform 1)"
 PLATFORM_SUFFIX = (r"(\s*[\(\[]?\s*(platform|plataforma|quai|gleis|track|via|and[eé]n|binario|voie)\s*\w{0,3}\s*[\)\]]?$)"
-                   r"|(\s+\d{1,2}[a-z]?$)")
+                   r"|(\s+\d{1,2}[a-z]?$)"
+                   r"|(\s*[-\u2013,]\s*[^-\u2013,]*\bplatform\b[^-\u2013,]*$)")
 
 
 def prune_parallel(pairs, tol=1.25):
@@ -85,8 +86,23 @@ class FeedError(Exception):
 
 
 # ----------------------------------------------------------------- routes / trips
+def english(feed, table, field):
+    """Map of original value -> English translation from translations.txt (GTFS-style), if any."""
+    tr = feed.read("translations.txt")
+    if tr is None or tr.empty or not {"table_name", "field_name", "language", "translation"} <= set(tr.columns):
+        return {}
+    if "field_value" not in tr:
+        return {}
+    t = tr[(tr["table_name"] == table) & (tr["field_name"] == field) & (tr["language"].str.lower() == "en")]
+    return dict(zip(t["field_value"], t["translation"]))
+
+
 def rail_routes(feed, modes, route_filter, line_strip=""):
     routes = feed.read("routes.txt")
+    for fld in ["route_long_name", "route_short_name"]:
+        m = english(feed, "routes", fld)
+        if m and fld in routes:
+            routes[fld] = routes[fld].map(lambda v: m.get(v, v))
     if routes is None or routes.empty:
         raise FeedError("routes.txt missing or empty")
     for c in ["route_short_name", "route_long_name", "route_color", "agency_id", "route_desc"]:
@@ -348,6 +364,9 @@ def analyse(city, feed_path, out_dir):
                                          "location_type"])
     if "parent_station" not in stops:
         stops["parent_station"] = np.nan
+    m = english(feed, "stops", "stop_name")
+    if m:
+        stops["stop_name"] = stops["stop_name"].map(lambda v: m.get(v, v))
     stops["lat"] = pd.to_numeric(stops["stop_lat"], errors="coerce")
     stops["lon"] = pd.to_numeric(stops["stop_lon"], errors="coerce")
     sinfo = stops.set_index("stop_id")
@@ -360,14 +379,22 @@ def analyse(city, feed_path, out_dir):
         names = sinfo["stop_name"].reindex(station_of.values).values
         station_name = pd.Series(np.where(pd.isna(names), used["stop_name"].values, names), index=used.index)
     else:
-        norm = (used["stop_name"].fillna("").str.lower().str.replace(r"\s+", " ", regex=True).str.strip()
-                .str.replace(PLATFORM_SUFFIX, "", regex=True).str.strip())
+        norm0 = used["stop_name"].fillna("").str.lower().str.replace(r"\s+", " ", regex=True).str.strip()
+        norm = norm0.str.replace(PLATFORM_SUFFIX, "", regex=True).str.strip()
+        # only merge stops whose shortened names match when they are close together (platforms of one
+        # station); "SS 15" and "SS 18" a kilometre apart stay separate
+        cen = pd.DataFrame({"k": norm, "lat": used["lat"], "lon": used["lon"]}).groupby("k")[["lat", "lon"]].transform("mean")
+        spread = pd.Series(haversine_km(used["lat"].values, used["lon"].values, cen["lat"].values, cen["lon"].values),
+                           index=used.index).groupby(norm).transform("max")
+        norm = pd.Series(np.where(spread > 0.25, norm0, norm), index=used.index)
         station_of = pd.Series(np.where(norm == "", used.index, "name:" + norm), index=used.index)
-        station_name = used["stop_name"]
+        short = used["stop_name"].fillna("").str.replace(PLATFORM_SUFFIX, "", regex=True, case=False).str.strip()
+        station_name = pd.Series(np.where(spread > 0.25, used["stop_name"].fillna(""), short), index=used.index)
     st["station"] = st["stop_id"].map(station_of)
     # station coordinates: mean of member stop coordinates (falls back to parent coords)
     coord = pd.DataFrame({"station": station_of, "lat": used["lat"], "lon": used["lon"]})
     scoord = coord.groupby("station")[["lat", "lon"]].mean()
+    station_name = pd.Series(station_name, index=used.index).fillna("").astype(str).str.replace(r"\s+", " ", regex=True).str.strip()
     sname = pd.Series(station_name.values, index=station_of.values)
     sname = sname[~sname.index.duplicated()]
 

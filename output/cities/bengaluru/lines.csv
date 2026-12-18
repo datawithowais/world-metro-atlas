@@ -1,0 +1,5 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+Purple,Whitefield (Kadugodi) - Challaghatta,#8C2877,metro,37,43.4,346,346,220,23,09:00,2.6,8.3,Cubbon Park,towards Mahatma Gandhi Road,05:00,23:02,32.2
+Green,Madavara - Silk Institute,#009933,metro,32,33.2,310,310,219,12,08:00,5.0,7.3,Banashankari,towards Rashtreeya Vidyalaya Road,05:00,23:05,33.1
+Yellow,Rashtreeya Vidyalaya Road - Delta Electronics Bommasandra,#FFDF00,metro,16,18.0,259,259,176,11,10:00,5.5,6.3,Hosa Road,towards Beratena Agrahara,06:00,23:55,32.9
+Pink,Kalena Agrahara - S.G. Palya (Suddagunte Palya),#FF49A7,metro,6,6.6,226,226,193,8,08:00,7.5,6.0,Kalena Agrahara,towards Hulimavu,06:00,22:54,32.3

@@ -1,0 +1,4 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+C3_BLUE,Nagole - Raidurg - Nagole - C3,#007ABB,metro,23,27.4,487,886,755,22,09:00,2.7,12.0,Ameerpet,towards Madhura Nagar,04:50,23:45,34.1
+C1_RED,Miyapur - LB Nagar - Miyapur - C1,#E31E24,metro,27,28.0,447,848,758,15,18:00,4.0,12.3,Ameerpet,towards Panjagutta,04:39,23:45,35.5
+C2_GREEN,JBS Parade Ground - MG Bus Station - JBS Parade Ground - C2,#009846,metro,9,9.7,179,351,281,5,06:00,12.0,5.0,Chikkadpally,towards RTC Cross Roads,05:30,23:45,38.5

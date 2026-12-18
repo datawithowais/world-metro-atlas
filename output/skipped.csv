@@ -20,3 +20,10 @@ Philadelphia,The SEPTA feeds in the catalog are marked future and were not check
 Atlanta,The MARTA feed in the catalog is marked inactive.
 Sydney,The open feed needs an API key; the catalog copy is deprecated.
 Tel Aviv,The national Israeli feed mixes the Tel Aviv and Jerusalem light rail lines under route numbers and Hebrew-only names that could not be separated reliably in this version.
+Sao Paulo,"The SPTrans feed lists the Metro and CPTM lines as hourly frequencies that are the same on every day of the week (down to one train a minute at peak), which looks like a planning approximation rather than the operating timetable; left out."
+Delhi NCR (Namo Bharat RRTS),"The catalog feed (mdb-3665) contains only two bus routes, not the rail service."
+Manila,"The latest feed in the catalog (mdb-1106) ended in June 2020, during pandemic service changes, so it was not used."
+Singapore,"The only openly licensed feed in the catalog (mdb-3409) is community-built, weekday-only, and its frequency tables give peak values that could not be checked against an official timetable."
+Algiers,The catalog feed (mdb-1199) is a 2019 national rail timetable (SNTF) and does not include the Algiers Metro.
+Nairobi,"The Kenya Railways feed (mdb-3712) has malformed files (semicolon-separated trips) and covers intercity trains, not urban rail."
+Casablanca,"The tramway feed in the catalog (mdb-3462, not marked official) has no Saturday trips and running times that imply about 41 km/h end to end, which is not plausible for street tramway; left out."

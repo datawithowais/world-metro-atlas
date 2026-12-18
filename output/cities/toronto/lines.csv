@@ -1,0 +1,4 @@
+line,line_name,color,mode,stations,length_km,weekday_trips,saturday_trips,sunday_trips,peak_trains_per_hour,peak_hour,peak_headway_min,midday_trains_per_hour,count_point,count_direction,first_departure,last_departure,avg_speed_kmh
+2,Line 2 (Bloor - Danforth),#008000,metro,31,26.2,767,486,448,26,07:00,2.3,18.0,Coxwell Station,towards Woodbine Station,05:40,25:31,31.2
+1,Line 1 (Yonge-University),#D5C82B,metro,38,38.9,715,559,469,24,09:00,2.5,15.0,Downsview Park Station,towards Finch West Station,05:31,25:20,29.0
+4,Line 4 (Sheppard),#B300B3,metro,5,5.4,457,451,402,11,00:00,5.5,11.0,Bayview Station,towards Sheppard-Yonge Station,05:30,26:25,38.2
