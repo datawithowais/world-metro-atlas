@@ -9,7 +9,7 @@ reports lines, stations, route length, peak trains per hour, peak headway, first
 weekend service, trains in service through the day and average scheduled speed, with notes on data quality. Every
 figure comes from an official GTFS feed listed in the [Mobility Database](https://mobilitydatabase.org).
 
-Analysis by [Muhammad Owais](https://www.linkedin.com/in/muhammad-owais-data-scientist/), transportation data scientist.
+Analysis by [Muhammad Owais](https://www.linkedin.com/in/muhammad-owais-962071292/), transportation data scientist.
 
 ## Why
 

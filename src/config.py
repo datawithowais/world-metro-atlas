@@ -22,7 +22,7 @@ MAX_PLAUSIBLE_KMH = 130    # stop-to-stop speeds above this are flagged as impla
 SITE_BASE = "https://datawithowais.github.io/world-metro-atlas/"
 AUTHOR = "Muhammad Owais"
 AUTHOR_ROLE = "transportation data scientist"
-LINKEDIN = "https://www.linkedin.com/in/muhammad-owais-data-scientist/"
+LINKEDIN = "https://www.linkedin.com/in/muhammad-owais-962071292/"
 GITHUB = "https://github.com/datawithowais"
 REPO = "https://github.com/datawithowais/world-metro-atlas"
 
