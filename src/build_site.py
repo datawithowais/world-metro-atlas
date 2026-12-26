@@ -110,15 +110,16 @@ def page(title, desc, canonical, body, rel_root, og_image=None, jsonld=None):
 <meta property="og:url" content="{E(canonical)}">
 <meta property="og:site_name" content="World Metro Atlas">
 {img}<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {ld}<style>{CSS}</style>
 </head>
 <body>
-<header class="site"><div><a href="{rel_root}index.html">World Metro Atlas</a>
-<nav><a href="{rel_root}index.html#cities">Cities</a><a href="{rel_root}method.html">Method</a><a href="{REPO}">Code and data</a></nav></div></header>
+<header class="site"><div><a href="https://datawithowais.github.io/">Muhammad Owais</a> <a href="{SITE_BASE}">World Metro Atlas</a>
+<nav><a href="{SITE_BASE}#cities">Cities</a><a href="{rel_root}method.html">Method</a><a href="{REPO}">Code and data</a></nav></div></header>
 <main>
 {body}
 </main>
-<footer><div>Analysis by <a href="{LINKEDIN}">{E(AUTHOR)}</a>, {AUTHOR_ROLE}. Code: <a href="{GITHUB}">github.com/datawithowais</a>.
+<footer><div><p><a href="https://datawithowais.github.io/london-bus-performance/">London buses</a> &nbsp; <a href="https://datawithowais.github.io/new-york-bus-performance/">New York buses</a> &nbsp; <a href="https://datawithowais.github.io/chicago-bus-performance/">Chicago buses</a> &nbsp; <a href="https://datawithowais.github.io/world-metro-atlas/">Metros in 55 cities</a> &nbsp; <a href="https://datawithowais.github.io/brt-ridership-data/">Bus rapid transit data</a> &nbsp; <a href="https://datawithowais.github.io/bus-ridership-by-route/">Bus ridership datasets</a> &nbsp; <a href="https://datawithowais.github.io/articles/">Articles</a> &nbsp; <a href="https://datawithowais.github.io/tools/">Calculators</a> &nbsp; <a href="https://datawithowais.github.io/glossary/">Glossary</a> &nbsp; <a href="https://datawithowais.github.io/about/">About</a></p>Analysis by <a href="https://datawithowais.github.io/about/">{E(AUTHOR)}</a>, {AUTHOR_ROLE}. Code: <a href="{GITHUB}">github.com/datawithowais</a>.
 Built from official GTFS schedules listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
 </body>
 </html>
@@ -126,7 +127,7 @@ Built from official GTFS schedules listed in the <a href="https://mobilitydataba
 
 
 def byline():
-    return (f'<p class="byline">Analysis by <a href="{LINKEDIN}">{E(AUTHOR)}</a>, {AUTHOR_ROLE} '
+    return (f'<p class="byline">Analysis by <a href="https://datawithowais.github.io/about/">{E(AUTHOR)}</a>, {AUTHOR_ROLE} '
             f'(<a href="{GITHUB}">GitHub</a>). Built from published schedule data.</p>')
 
 
@@ -221,6 +222,17 @@ COUNT_UNCLEAR = {"dublin": "Weekday trips on both lines look far too high beside
 MAIN_SITE = "https://datawithowais.github.io/"
 
 
+def near(s, summaries):
+    """Six systems from the same continent, the closest in size, to link from each city page."""
+    same = [x for x in summaries if x["continent"] == s["continent"] and x["slug"] != s["slug"]]
+    if len(same) < 6:
+        same += [x for x in summaries if x["continent"] != s["continent"]]
+        same = same[:0] + sorted(same, key=lambda x: (x["continent"] != s["continent"], abs(x["stations"] - s["stations"])))
+    else:
+        same = sorted(same, key=lambda x: abs(x["stations"] - s["stations"]))
+    return same[:6]
+
+
 def quick_answers(s):
     name = f"{E(s['city'])} {E(s['system'])}"
     clock = lambda t: gtfs_time(t).split(" ")[0]
@@ -242,14 +254,35 @@ def quick_answers(s):
     return f"<h2>Quick answers</h2>{qa}{links}"
 
 
-def city_page(s, lines, cat, dl, med):
+def size(name):
+    from PIL import Image
+    p = os.path.join(SITE_DIR, "img", name)
+    if not os.path.exists(p):
+        return ""
+    w, h = Image.open(p).size
+    return f'width="{w}" height="{h}"'
+
+
+def city_page(s, lines, cat, dl, med, near=()):
     slug = s["slug"]
     canonical = f"{SITE_BASE}cities/{slug}.html"
     city = s["city"]
-    title = f"{city} {s['system']}: first and last trains, frequency and speed | {AUTHOR}"
-    desc = (f"{city} {s['system']} from its official GTFS schedule: {s['lines']} lines, {s['stations']} stations, "
-            f"about {fmt_num(s['route_km'], 0)} km, up to {s['max_peak_tph']} trains per hour, weekday and weekend "
-            f"service, first and last trains, and scheduled speed.")
+    title = f"{city} {s['system']} hours: first and last train, frequency"
+    if len(title) > 62:
+        title = f"{city} {s['system']} hours: first and last train"
+    clock = lambda t: gtfs_time(t).split(" ")[0]
+    if "(" in city:  # "Jakarta (LRT Jabodebek)" already names the system
+        plain = city.split(" (")[0]
+        title = title.replace(city, plain)
+    if s["slug"] in NIGHT_UNCLEAR:
+        desc = f"{city.split(' (')[0]} {s['system']}: how often trains run, line by line"
+    elif s["hours_with_service"] >= 24:
+        desc = f"{city.split(' (')[0]} {s['system']} runs all night on at least one line"
+    else:
+        desc = f"{city.split(' (')[0]} {s['system']}: first weekday train {clock(s['first_departure'])}, last train {clock(s['last_departure'])}"
+    if s["slug"] not in COUNT_UNCLEAR:
+        desc += f". A train every {fmt_num(s['best_peak_headway_min'])} minutes at the busiest time"
+    desc += f". {s['lines']} line{'s' if s['lines'] != 1 else ''}, {s['stations']} stations, {fmt_num(s['avg_speed_kmh'], 0)} km/h on average."
     row = cat.get(s["feed_id"], {})
     lic = row.get("urls.license") or ""
     provider = row.get("provider") or ""
@@ -306,7 +339,7 @@ def city_page(s, lines, cat, dl, med):
                 "not stated in the Mobility Database catalog; see the publisher's terms")
     img = "../img/"
     body = f"""
-<p class="small"><a href="../index.html">World Metro Atlas</a> / {E(s['continent'])} / {E(city)}</p>
+<p class="small"><a href="../">World Metro Atlas</a> / {E(s['continent'])} / {E(city)}</p>
 <h1>{E(city)} {E(s['system'])}: first and last trains, frequency and speed</h1>
 {byline()}
 <p class="lead">A reading of the official {E(city)} {E(s['system'])} schedule ({E(s['modes'])} routes only), using the
@@ -321,9 +354,9 @@ what actually ran.</p>
 <h2>Charts</h2>
 <figure><img src="{img}{slug}-trains-in-service.png" alt="Line chart of scheduled trains in service in {E(city)} through a weekday, Saturday and Sunday" width="836" height="374" loading="lazy">
 <figcaption>Trains running at each moment of the day (5-minute steps). Trips that run past midnight are shown at the start of the chart.</figcaption></figure>
-<figure><img src="{img}{slug}-peak-frequency.png" alt="Bar chart of peak trains per hour by line in {E(city)}" loading="lazy">
+<figure><img src="{img}{slug}-peak-frequency.png" alt="Bar chart of peak trains per hour by line in {E(city)}" {size(slug + "-peak-frequency.png")} loading="lazy">
 <figcaption>Departures in the busiest clock hour at each line's count point, one direction, on the sample weekday.</figcaption></figure>
-<figure><img src="{img}{slug}-hourly-frequency.png" alt="Weekday trains per hour by line in {E(city)}" loading="lazy">
+<figure><img src="{img}{slug}-hourly-frequency.png" alt="Weekday trains per hour by line in {E(city)}" {size(slug + "-hourly-frequency.png")} loading="lazy">
 <figcaption>Departures in each clock hour of the weekday at each line's count point.</figcaption></figure>
 <h2>Lines</h2>
 <div class="scroll"><table class="sortable">
@@ -340,6 +373,8 @@ what actually ran.</p>
 </ul>
 <h2>Data quality notes</h2>
 <ul>{''.join(f'<li>{E(n)}</li>' for n in notes)}</ul>
+<h2>Other systems to compare</h2>
+<p>{' &nbsp; '.join(f'<a href="{x["slug"]}.html">{E(x["city"])} {E(x["system"])}</a>' for x in near)}</p>
 <h2>Source and licence</h2>
 <ul>
 <li>Publisher: {E(provider)}</li>
@@ -432,9 +467,8 @@ registration, or the feed could not be read. Feeds checked and left out:</p>
 Each city page lists its data source and licence.</p>
 {SORT_JS}
 """
-    title = f"World Metro Atlas: metro and rail transit service compared from open schedule data | {AUTHOR}, {AUTHOR_ROLE}"
-    desc = (f"{n} metro and urban rail systems compared with one method from their official GTFS schedules: lines, "
-            f"stations, route length, peak trains per hour, service hours, weekend service and scheduled speed.")
+    title = f"World Metro Atlas: {n} metro systems compared"
+    desc = f"Compare {n} metro and rail systems: first and last trains, trains per hour, lines, stations, length and speed, all measured the same way from official schedules."
     jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": "World Metro Atlas", "description": desc,
               "url": SITE_BASE, "creator": {"@type": "Person", "name": AUTHOR, "jobTitle": "Transportation Data Scientist",
                                            "url": LINKEDIN, "sameAs": [LINKEDIN, GITHUB]},
@@ -466,7 +500,7 @@ SHA-256 checksum. Only metro and urban rail routes are kept; buses and other mod
 <h2>Reproduce</h2>
 <p>The code and per-city CSV files are at <a href="{REPO}">{REPO.replace('https://', '')}</a>. Run the pipeline with Python 3, pandas, numpy and matplotlib.</p>
 """
-    title = f"Method: comparing metro schedules with GTFS | World Metro Atlas by {AUTHOR}, {AUTHOR_ROLE}"
+    title = "How the World Metro Atlas compares metro schedules"
     desc = "How the World Metro Atlas measures lines, stations, route length, peak trains per hour, service span and scheduled speed from GTFS schedules."
     return page(title, desc, SITE_BASE + "method.html", body, "")
 
@@ -527,7 +561,7 @@ def main():
     os.makedirs(os.path.join(SITE_DIR, "cities"), exist_ok=True)
     for s in summaries:
         with open(os.path.join(SITE_DIR, "cities", s["slug"] + ".html"), "w", encoding="utf-8") as f:
-            f.write(city_page(s, tables[s["slug"]], cat, dl, med))
+            f.write(city_page(s, tables[s["slug"]], cat, dl, med, near(s, summaries)))
     with open(os.path.join(SITE_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(index_page(summaries, skipped))
     with open(os.path.join(SITE_DIR, "method.html"), "w", encoding="utf-8") as f:

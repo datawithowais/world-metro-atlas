@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vienna U-Bahn: first and last trains, frequency and speed | Muhammad Owais</title>
-<meta name="description" content="Vienna U-Bahn from its official GTFS schedule: 5 lines, 99 stations, about 83 km, up to 24 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<title>Vienna U-Bahn hours: first and last train, frequency</title>
+<meta name="description" content="Vienna U-Bahn: first weekday train 04:39, last train 00:35. A train every 2.5 minutes at the busiest time. 5 lines, 99 stations, 32 km/h on average.">
 <meta name="author" content="Muhammad Owais">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/vienna.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Vienna U-Bahn: first and last trains, frequency and speed | Muhammad Owais">
-<meta property="og:description" content="Vienna U-Bahn from its official GTFS schedule: 5 lines, 99 stations, about 83 km, up to 24 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:title" content="Vienna U-Bahn hours: first and last train, frequency">
+<meta property="og:description" content="Vienna U-Bahn: first weekday train 04:39, last train 00:35. A train every 2.5 minutes at the busiest time. 5 lines, 99 stations, 32 km/h on average.">
 <meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/vienna.html">
 <meta property="og:site_name" content="World Metro Atlas">
 <meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/vienna-trains-in-service.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Vienna U-Bahn: service analysis from open schedule data", "description": "Vienna U-Bahn from its official GTFS schedule: 5 lines, 99 stations, about 83 km, up to 24 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/vienna.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-962071292/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-962071292/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Vienna, Austria"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Vienna U-Bahn: service analysis from open schedule data", "description": "Vienna U-Bahn: first weekday train 04:39, last train 00:35. A train every 2.5 minutes at the busiest time. 5 lines, 99 stations, 32 km/h on average.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/vienna.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-962071292/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-962071292/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Vienna, Austria"}}</script>
 <style>
 :root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
 *{box-sizing:border-box}
@@ -52,13 +53,13 @@ footer div{max-width:980px;margin:0 auto;padding:18px 20px}
 </style>
 </head>
 <body>
-<header class="site"><div><a href="../index.html">World Metro Atlas</a>
-<nav><a href="../index.html#cities">Cities</a><a href="../method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
+<header class="site"><div><a href="https://datawithowais.github.io/">Muhammad Owais</a> <a href="https://datawithowais.github.io/world-metro-atlas/">World Metro Atlas</a>
+<nav><a href="https://datawithowais.github.io/world-metro-atlas/#cities">Cities</a><a href="../method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
 <main>
 
-<p class="small"><a href="../index.html">World Metro Atlas</a> / Europe / Vienna</p>
+<p class="small"><a href="../">World Metro Atlas</a> / Europe / Vienna</p>
 <h1>Vienna U-Bahn: first and last trains, frequency and speed</h1>
-<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published schedule data.</p>
+<p class="byline">Analysis by <a href="https://datawithowais.github.io/about/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published schedule data.</p>
 <p class="lead">A reading of the official Vienna U-Bahn schedule (metro routes only), using the
 same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
 what actually ran.</p>
@@ -71,9 +72,9 @@ what actually ran.</p>
 <h2>Charts</h2>
 <figure><img src="../img/vienna-trains-in-service.png" alt="Line chart of scheduled trains in service in Vienna through a weekday, Saturday and Sunday" width="836" height="374" loading="lazy">
 <figcaption>Trains running at each moment of the day (5-minute steps). Trips that run past midnight are shown at the start of the chart.</figcaption></figure>
-<figure><img src="../img/vienna-peak-frequency.png" alt="Bar chart of peak trains per hour by line in Vienna" loading="lazy">
+<figure><img src="../img/vienna-peak-frequency.png" alt="Bar chart of peak trains per hour by line in Vienna" width="699" height="309" loading="lazy">
 <figcaption>Departures in the busiest clock hour at each line's count point, one direction, on the sample weekday.</figcaption></figure>
-<figure><img src="../img/vienna-hourly-frequency.png" alt="Weekday trains per hour by line in Vienna" loading="lazy">
+<figure><img src="../img/vienna-hourly-frequency.png" alt="Weekday trains per hour by line in Vienna" width="739" height="395" loading="lazy">
 <figcaption>Departures in each clock hour of the weekday at each line's count point.</figcaption></figure>
 <h2>Lines</h2>
 <div class="scroll"><table class="sortable">
@@ -90,6 +91,8 @@ what actually ran.</p>
 </ul>
 <h2>Data quality notes</h2>
 <ul><li>The feed has no parent stations, so stations were counted by unique stop name.</li></ul>
+<h2>Other systems to compare</h2>
+<p><a href="valencia.html">Valencia Metrovalencia</a> &nbsp; <a href="munich.html">Munich U-Bahn</a> &nbsp; <a href="rome.html">Rome Metro</a> &nbsp; <a href="milan.html">Milan Metro</a> &nbsp; <a href="dublin.html">Dublin Luas</a> &nbsp; <a href="lille.html">Lille Metro</a></p>
 <h2>Source and licence</h2>
 <ul>
 <li>Publisher: Wiener Lokalbahnen (WLB), Wiener Linien</li>
@@ -111,7 +114,7 @@ document.querySelectorAll('table.sortable').forEach(function(t){
 </script>
 
 </main>
-<footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
+<footer><div><p><a href="https://datawithowais.github.io/london-bus-performance/">London buses</a> &nbsp; <a href="https://datawithowais.github.io/new-york-bus-performance/">New York buses</a> &nbsp; <a href="https://datawithowais.github.io/chicago-bus-performance/">Chicago buses</a> &nbsp; <a href="https://datawithowais.github.io/world-metro-atlas/">Metros in 55 cities</a> &nbsp; <a href="https://datawithowais.github.io/brt-ridership-data/">Bus rapid transit data</a> &nbsp; <a href="https://datawithowais.github.io/bus-ridership-by-route/">Bus ridership datasets</a> &nbsp; <a href="https://datawithowais.github.io/articles/">Articles</a> &nbsp; <a href="https://datawithowais.github.io/tools/">Calculators</a> &nbsp; <a href="https://datawithowais.github.io/glossary/">Glossary</a> &nbsp; <a href="https://datawithowais.github.io/about/">About</a></p>Analysis by <a href="https://datawithowais.github.io/about/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
 Built from official GTFS schedules listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
 </body>
 </html>

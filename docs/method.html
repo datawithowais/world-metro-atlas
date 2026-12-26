@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Method: comparing metro schedules with GTFS | World Metro Atlas by Muhammad Owais, transportation data scientist</title>
+<title>How the World Metro Atlas compares metro schedules</title>
 <meta name="description" content="How the World Metro Atlas measures lines, stations, route length, peak trains per hour, service span and scheduled speed from GTFS schedules.">
 <meta name="author" content="Muhammad Owais">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/method.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Method: comparing metro schedules with GTFS | World Metro Atlas by Muhammad Owais, transportation data scientist">
+<meta property="og:title" content="How the World Metro Atlas compares metro schedules">
 <meta property="og:description" content="How the World Metro Atlas measures lines, stations, route length, peak trains per hour, service span and scheduled speed from GTFS schedules.">
 <meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/method.html">
 <meta property="og:site_name" content="World Metro Atlas">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 :root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
 *{box-sizing:border-box}
@@ -50,12 +51,12 @@ footer div{max-width:980px;margin:0 auto;padding:18px 20px}
 </style>
 </head>
 <body>
-<header class="site"><div><a href="index.html">World Metro Atlas</a>
-<nav><a href="index.html#cities">Cities</a><a href="method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
+<header class="site"><div><a href="https://datawithowais.github.io/">Muhammad Owais</a> <a href="https://datawithowais.github.io/world-metro-atlas/">World Metro Atlas</a>
+<nav><a href="https://datawithowais.github.io/world-metro-atlas/#cities">Cities</a><a href="method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
 <main>
 
 <h1>Method: how the World Metro Atlas reads a schedule</h1>
-<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published schedule data.</p>
+<p class="byline">Analysis by <a href="https://datawithowais.github.io/about/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published schedule data.</p>
 <p class="lead">Every city is processed by the same script with the same settings. This page explains what each figure means and where it can mislead.</p>
 <h2>Data</h2>
 <p>Schedules come from the <a href="https://mobilitydatabase.org">Mobility Database</a>, an open catalogue of
@@ -77,7 +78,7 @@ SHA-256 checksum. Only metro and urban rail routes are kept; buses and other mod
 <p>The code and per-city CSV files are at <a href="https://github.com/datawithowais/world-metro-atlas">github.com/datawithowais/world-metro-atlas</a>. Run the pipeline with Python 3, pandas, numpy and matplotlib.</p>
 
 </main>
-<footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
+<footer><div><p><a href="https://datawithowais.github.io/london-bus-performance/">London buses</a> &nbsp; <a href="https://datawithowais.github.io/new-york-bus-performance/">New York buses</a> &nbsp; <a href="https://datawithowais.github.io/chicago-bus-performance/">Chicago buses</a> &nbsp; <a href="https://datawithowais.github.io/world-metro-atlas/">Metros in 55 cities</a> &nbsp; <a href="https://datawithowais.github.io/brt-ridership-data/">Bus rapid transit data</a> &nbsp; <a href="https://datawithowais.github.io/bus-ridership-by-route/">Bus ridership datasets</a> &nbsp; <a href="https://datawithowais.github.io/articles/">Articles</a> &nbsp; <a href="https://datawithowais.github.io/tools/">Calculators</a> &nbsp; <a href="https://datawithowais.github.io/glossary/">Glossary</a> &nbsp; <a href="https://datawithowais.github.io/about/">About</a></p>Analysis by <a href="https://datawithowais.github.io/about/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
 Built from official GTFS schedules listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
 </body>
 </html>
