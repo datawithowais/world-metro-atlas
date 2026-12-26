@@ -118,7 +118,7 @@ def page(title, desc, canonical, body, rel_root, og_image=None, jsonld=None):
 {body}
 </main>
 <footer><div>Analysis by <a href="{LINKEDIN}">{E(AUTHOR)}</a>, {AUTHOR_ROLE}. Code: <a href="{GITHUB}">github.com/datawithowais</a>.
-Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+Built from official GTFS schedules listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
 </body>
 </html>
 """
@@ -126,7 +126,7 @@ Built from official GTFS timetables listed in the <a href="https://mobilitydatab
 
 def byline():
     return (f'<p class="byline">Analysis by <a href="{LINKEDIN}">{E(AUTHOR)}</a>, {AUTHOR_ROLE} '
-            f'(<a href="{GITHUB}">GitHub</a>). Built from published timetable data.</p>')
+            f'(<a href="{GITHUB}">GitHub</a>). Built from published schedule data.</p>')
 
 
 def load_catalog():
@@ -148,7 +148,7 @@ def observations(s, lines, med):
     obs = []
     wd = day_label(s["weekday_date"])
     obs.append(
-        f"The {E(s['city'])} {E(s['system'])} timetable lists {s['lines']} line{'s' if s['lines'] != 1 else ''} and "
+        f"The {E(s['city'])} {E(s['system'])} schedule lists {s['lines']} line{'s' if s['lines'] != 1 else ''} and "
         f"{s['stations']} stations, with about {fmt_num(s['route_km'], 0)} km of route. On the sample weekday "
         f"({wd}) it schedules {fmt_int(s['weekday_trips'])} train trips.")
     top = lines.iloc[0]
@@ -177,9 +177,9 @@ def observations(s, lines, med):
         sat = s["saturday_trips"] / wdt if wdt else 0
         sun = s["sunday_trips"] / wdt if wdt else 0
         t = (f"Saturday has {sat:.0%} of the weekday trips and Sunday {sun:.0%}" if s["sunday_trips"] else
-             f"Saturday has {sat:.0%} of the weekday trips; the timetable shows no Sunday service in the sample window")
+             f"Saturday has {sat:.0%} of the weekday trips; the schedule shows no Sunday service in the sample window")
         if not s["saturday_trips"]:
-            t = (f"The timetable shows no Saturday service in the sample window; Sunday has {sun:.0%} of the "
+            t = (f"The schedule shows no Saturday service in the sample window; Sunday has {sun:.0%} of the "
                  f"weekday trips")
         t += f" (atlas medians: {med['sat_share']:.0%} and {med['sun_share']:.0%})."
         obs.append(t)
@@ -219,10 +219,10 @@ def city_page(s, lines, cat, dl, med):
     slug = s["slug"]
     canonical = f"{SITE_BASE}cities/{slug}.html"
     city = s["city"]
-    title = f"{city} metro: service analysis from open timetable data | {AUTHOR}, {AUTHOR_ROLE}"
+    title = f"{city} metro: service analysis from open schedule data | {AUTHOR}, {AUTHOR_ROLE}"
     if s["system"].lower() not in ("metro",):
-        title = f"{city} metro ({s['system']}): service analysis from open timetable data | {AUTHOR}, {AUTHOR_ROLE}"
-    desc = (f"{city} {s['system']} from its official GTFS timetable: {s['lines']} lines, {s['stations']} stations, "
+        title = f"{city} metro ({s['system']}): service analysis from open schedule data | {AUTHOR}, {AUTHOR_ROLE}"
+    desc = (f"{city} {s['system']} from its official GTFS schedule: {s['lines']} lines, {s['stations']} stations, "
             f"about {fmt_num(s['route_km'], 0)} km, up to {s['max_peak_tph']} trains per hour, weekday and weekend "
             f"service, first and last trains, and scheduled speed.")
     row = cat.get(s["feed_id"], {})
@@ -282,13 +282,13 @@ def city_page(s, lines, cat, dl, med):
     img = "../img/"
     body = f"""
 <p class="small"><a href="../index.html">World Metro Atlas</a> / {E(s['continent'])} / {E(city)}</p>
-<h1>{E(city)} {E(s['system'])}: how the timetable runs</h1>
+<h1>{E(city)} {E(s['system'])}: how the schedule runs</h1>
 {byline()}
-<p class="lead">A reading of the official {E(city)} {E(s['system'])} timetable ({E(s['modes'])} routes only), using the
+<p class="lead">A reading of the official {E(city)} {E(s['system'])} schedule ({E(s['modes'])} routes only), using the
 same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
 what actually ran.</p>
 <div class="kpis">{kpis}</div>
-<h2>What the timetable shows</h2>
+<h2>What the schedule shows</h2>
 <ul class="obs">{''.join(f'<li>{o}</li>' for o in obs)}</ul>
 <h2>Key numbers</h2>
 {key_table}
@@ -306,7 +306,7 @@ what actually ran.</p>
 <p class="small">Download: <a href="{REPO}/tree/main/output/cities/{slug}">CSV files for {E(city)}</a> (lines, trains in service, hourly departures).</p>
 <h2>How to read this</h2>
 <ul>
-<li><b>Sample days.</b> Weekday {day_label(s['weekday_date'])}, Saturday {day_label(s['saturday_date'])}, Sunday {day_label(s['sunday_date'])}. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Sample days.</b> Weekday {day_label(s['weekday_date'])}, Saturday {day_label(s['saturday_date'])}, Sunday {day_label(s['sunday_date'])}. Each is the most common schedule of its kind in an eight-week window, so one-off holidays are avoided.</li>
 <li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
 <li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
 <li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
@@ -326,7 +326,7 @@ what actually ran.</p>
 Corrections are welcome through the <a href="{REPO}/issues">project issues</a>.</p>
 {SORT_JS}
 """
-    jsonld = {"@context": "https://schema.org", "@type": "Article", "headline": f"{city} {s['system']}: service analysis from open timetable data",
+    jsonld = {"@context": "https://schema.org", "@type": "Article", "headline": f"{city} {s['system']}: service analysis from open schedule data",
               "description": desc, "url": canonical, "datePublished": BUILD_DATE,
               "author": {"@type": "Person", "name": AUTHOR, "jobTitle": "Transportation Data Scientist",
                          "url": LINKEDIN, "sameAs": [LINKEDIN, GITHUB]},
@@ -376,12 +376,12 @@ def index_page(summaries, skipped):
     skipped_html = "".join(f"<li>{E(a)}: {E(b)}</li>" for a, b in skipped)
     n = len(summaries)
     body = f"""
-<h1>World Metro Atlas: how the world's metro and rail transit systems run, from their open timetables</h1>
+<h1>World Metro Atlas: how the world's metro and rail transit systems run, from their open schedules</h1>
 {byline()}
-<p class="lead">{n} metro and urban rail systems in {len(conts)} world regions, read with one method from the timetables their
+<p class="lead">{n} metro and urban rail systems in {len(conts)} world regions, read with one method from the schedules their
 operators publish in GTFS format. For each city: lines, stations, route length, trains per hour at the peak, first and last
 trains, weekday against weekend service, trains in service through the day, and scheduled speed.</p>
-<p>Timetables say what is planned, not how many people ride or what actually ran on a given day. They are still a
+<p>Schedules say what is planned, not how many people ride or what actually ran on a given day. They are still a
 good common ground for comparison: every figure here comes from a file anyone can download, and the same rules are
 applied to every city. The <a href="method.html">method page</a> explains each figure in plain words.</p>
 <h2 id="cities">Comparison table</h2>
@@ -402,12 +402,12 @@ registration, or the feed could not be read. Feeds checked and left out:</p>
 <ul class="small">{skipped_html}</ul>
 <h2>About</h2>
 <p>The atlas is maintained by <a href="{LINKEDIN}">{E(AUTHOR)}</a>, {AUTHOR_ROLE}. The pipeline is open source
-(<a href="{REPO}">{REPO.replace('https://', '')}</a>) and can be re-run whenever operators publish new timetables.
+(<a href="{REPO}">{REPO.replace('https://', '')}</a>) and can be re-run whenever operators publish new schedules.
 Each city page lists its data source and licence.</p>
 {SORT_JS}
 """
-    title = f"World Metro Atlas: metro and rail transit service compared from open timetable data | {AUTHOR}, {AUTHOR_ROLE}"
-    desc = (f"{n} metro and urban rail systems compared with one method from their official GTFS timetables: lines, "
+    title = f"World Metro Atlas: metro and rail transit service compared from open schedule data | {AUTHOR}, {AUTHOR_ROLE}"
+    desc = (f"{n} metro and urban rail systems compared with one method from their official GTFS schedules: lines, "
             f"stations, route length, peak trains per hour, service hours, weekend service and scheduled speed.")
     jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": "World Metro Atlas", "description": desc,
               "url": SITE_BASE, "creator": {"@type": "Person", "name": AUTHOR, "jobTitle": "Transportation Data Scientist",
@@ -418,11 +418,11 @@ Each city page lists its data source and licence.</p>
 
 def method_page():
     body = f"""
-<h1>Method: how the World Metro Atlas reads a timetable</h1>
+<h1>Method: how the World Metro Atlas reads a schedule</h1>
 {byline()}
 <p class="lead">Every city is processed by the same script with the same settings. This page explains what each figure means and where it can mislead.</p>
 <h2>Data</h2>
-<p>Timetables come from the <a href="https://mobilitydatabase.org">Mobility Database</a>, an open catalogue of
+<p>Schedules come from the <a href="https://mobilitydatabase.org">Mobility Database</a>, an open catalogue of
 official GTFS feeds. Each feed was downloaded once from the catalogue's stable link and recorded with its date, size and
 SHA-256 checksum. Only metro and urban rail routes are kept; buses and other modes in the same feed are ignored.</p>
 <h2>Definitions</h2>
@@ -431,7 +431,7 @@ SHA-256 checksum. Only metro and urban rail routes are kept; buses and other mod
 </tbody></table></div>
 <h2>Limits</h2>
 <ul>
-<li>A timetable is a plan. Disruptions, extra trains and cancellations do not appear.</li>
+<li>A schedule is a plan. Disruptions, extra trains and cancellations do not appear.</li>
 <li>Feeds differ in detail. Some round times to the minute, some lack track shapes or parent stations. Each city page lists what was found.</li>
 <li>Line definitions follow the feed. If an operator publishes branches as separate routes with their own names, they appear as separate lines.</li>
 <li>Route length is an estimate from station positions and shapes. Published official lengths may differ, especially for lines with depots, branches or parallel express tracks.</li>
@@ -440,8 +440,8 @@ SHA-256 checksum. Only metro and urban rail routes are kept; buses and other mod
 <h2>Reproduce</h2>
 <p>The code and per-city CSV files are at <a href="{REPO}">{REPO.replace('https://', '')}</a>. Run the pipeline with Python 3, pandas, numpy and matplotlib.</p>
 """
-    title = f"Method: comparing metro timetables with GTFS | World Metro Atlas by {AUTHOR}, {AUTHOR_ROLE}"
-    desc = "How the World Metro Atlas measures lines, stations, route length, peak trains per hour, service span and scheduled speed from GTFS timetables."
+    title = f"Method: comparing metro schedules with GTFS | World Metro Atlas by {AUTHOR}, {AUTHOR_ROLE}"
+    desc = "How the World Metro Atlas measures lines, stations, route length, peak trains per hour, service span and scheduled speed from GTFS schedules."
     return page(title, desc, SITE_BASE + "method.html", body, "")
 
 
@@ -541,7 +541,7 @@ def write_readme(summaries, skipped, cat, dl):
     skipped_rows = "\n".join(f"- {a}: {b}" for a, b in skipped)
     text = f"""# World Metro Atlas
 
-How the world's metro and rail transit systems run, read from their open timetables.
+How the world's metro and rail transit systems run, read from their open schedules.
 
 **Live site:** {SITE_BASE}
 
@@ -554,7 +554,7 @@ Analysis by [Muhammad Owais]({LINKEDIN}), {AUTHOR_ROLE}.
 
 ## Why
 
-Timetables are the one transit dataset that most cities publish in the same format. Read with the same rules, they
+Schedules are the one transit dataset that most cities publish in the same format. Read with the same rules, they
 allow a fair, repeatable comparison of how much service each system plans and when. They do not show ridership or
 what actually ran on the day, and this project does not claim to.
 

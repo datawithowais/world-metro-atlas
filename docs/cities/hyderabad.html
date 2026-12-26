@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hyderabad metro: service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
-<meta name="description" content="Hyderabad Metro from its official GTFS timetable: 3 lines, 57 stations, about 64 km, up to 22 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<title>Hyderabad metro: service analysis from open schedule data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="Hyderabad Metro from its official GTFS schedule: 3 lines, 57 stations, about 64 km, up to 22 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
 <meta name="author" content="Muhammad Owais">
 <link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/hyderabad.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Hyderabad metro: service analysis from open timetable data | Muhammad Owais, transportation data scientist">
-<meta property="og:description" content="Hyderabad Metro from its official GTFS timetable: 3 lines, 57 stations, about 64 km, up to 22 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:title" content="Hyderabad metro: service analysis from open schedule data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="Hyderabad Metro from its official GTFS schedule: 3 lines, 57 stations, about 64 km, up to 22 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
 <meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/hyderabad.html">
 <meta property="og:site_name" content="World Metro Atlas">
 <meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/hyderabad-trains-in-service.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Hyderabad Metro: service analysis from open timetable data", "description": "Hyderabad Metro from its official GTFS timetable: 3 lines, 57 stations, about 64 km, up to 22 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/hyderabad.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-962071292/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-962071292/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Hyderabad, India"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Hyderabad Metro: service analysis from open schedule data", "description": "Hyderabad Metro from its official GTFS schedule: 3 lines, 57 stations, about 64 km, up to 22 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/hyderabad.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-962071292/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-962071292/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Hyderabad, India"}}</script>
 <style>
 :root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
 *{box-sizing:border-box}
@@ -56,14 +56,14 @@ footer div{max-width:980px;margin:0 auto;padding:18px 20px}
 <main>
 
 <p class="small"><a href="../index.html">World Metro Atlas</a> / Asia / Hyderabad</p>
-<h1>Hyderabad Metro: how the timetable runs</h1>
-<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
-<p class="lead">A reading of the official Hyderabad Metro timetable (metro routes only), using the
+<h1>Hyderabad Metro: how the schedule runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published schedule data.</p>
+<p class="lead">A reading of the official Hyderabad Metro schedule (metro routes only), using the
 same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
 what actually ran.</p>
 <div class="kpis"><div class="kpi"><b>3</b><span>lines</span></div><div class="kpi"><b>57</b><span>stations</span></div><div class="kpi"><b>64 km</b><span>route length (estimate)</span></div><div class="kpi"><b>1,113</b><span>weekday train trips</span></div><div class="kpi"><b>22 / h</b><span>highest peak frequency (line C3_BLUE)</span></div><div class="kpi"><b>2.7 min</b><span>shortest peak headway</span></div><div class="kpi"><b>04:39 to 23:45</b><span>first and last departure</span></div><div class="kpi"><b>35 km/h</b><span>average scheduled speed</span></div></div>
-<h2>What the timetable shows</h2>
-<ul class="obs"><li>The Hyderabad Metro timetable lists 3 lines and 57 stations, with about 64 km of route. On the sample weekday (Tue 19 Jan 2027) it schedules 1,113 train trips.</li><li>The most frequent line is C3_BLUE, with 22 trains in its busiest hour (09:00) at Ameerpet towards Madhura Nagar, about one train every 2.7 minutes. The median line runs 15 trains per hour at its peak; the median across all cities in this atlas is 12.</li><li>The weekday peak is moderate: 63 trains are running around 09:15 and about 47 at midday (75% of the peak).</li><li>Saturday has 187% of the weekday trips and Sunday 161% (atlas medians: 79% and 69%).</li><li>The first weekday departure is at 04:39 and the last at 23:45. Average scheduled speed, end to end including station stops, is 35 km/h, above the atlas median of 31.8 km/h; the average trip covers 24.4 km in 42 minutes.</li></ul>
+<h2>What the schedule shows</h2>
+<ul class="obs"><li>The Hyderabad Metro schedule lists 3 lines and 57 stations, with about 64 km of route. On the sample weekday (Tue 19 Jan 2027) it schedules 1,113 train trips.</li><li>The most frequent line is C3_BLUE, with 22 trains in its busiest hour (09:00) at Ameerpet towards Madhura Nagar, about one train every 2.7 minutes. The median line runs 15 trains per hour at its peak; the median across all cities in this atlas is 12.</li><li>The weekday peak is moderate: 63 trains are running around 09:15 and about 47 at midday (75% of the peak).</li><li>Saturday has 187% of the weekday trips and Sunday 161% (atlas medians: 79% and 69%).</li><li>The first weekday departure is at 04:39 and the last at 23:45. Average scheduled speed, end to end including station stops, is 35 km/h, above the atlas median of 31.8 km/h; the average trip covers 24.4 km in 42 minutes.</li></ul>
 <h2>Key numbers</h2>
 <div class='scroll'><table><tbody><tr><th>Sample days</th><td>weekday Tue 19 Jan 2027; Saturday Sat 16 Jan 2027; Sunday Sun 10 Jan 2027</td></tr><tr><th>Train trips</th><td>weekday 1,113; Saturday 2,085; Sunday 1,794</td></tr><tr><th>Trains in service</th><td>63 at the busiest moment (09:15); about 47 at midday</td></tr><tr><th>Weekday service hours</th><td>04:39 to 23:45 (19.1 h)</td></tr><tr><th>Route length</th><td>64.4 km of network</td></tr><tr><th>Average trip</th><td>24.4 km in 42 minutes, 35 km/h</td></tr><tr><th>Peak frequency</th><td>highest 22 trains per hour (line C3_BLUE); median line 15; median peak headway 4 min</td></tr></tbody></table></div>
 <h2>Charts</h2>
@@ -80,14 +80,14 @@ what actually ran.</p>
 <p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/hyderabad">CSV files for Hyderabad</a> (lines, trains in service, hourly departures).</p>
 <h2>How to read this</h2>
 <ul>
-<li><b>Sample days.</b> Weekday Tue 19 Jan 2027, Saturday Sat 16 Jan 2027, Sunday Sun 10 Jan 2027. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Sample days.</b> Weekday Tue 19 Jan 2027, Saturday Sat 16 Jan 2027, Sunday Sun 10 Jan 2027. Each is the most common schedule of its kind in an eight-week window, so one-off holidays are avoided.</li>
 <li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
 <li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
 <li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
 <li><b>Times after midnight</b> belong to the previous service day and are shown as "next day".</li>
 </ul>
 <h2>Data quality notes</h2>
-<ul><li>The weekday calendar in this feed is also switched on for Saturdays and Sundays, so the weekend figures add the weekday and weekend timetables together and are probably overstated.</li></ul>
+<ul><li>The weekday calendar in this feed is also switched on for Saturdays and Sundays, so the weekend figures add the weekday and weekend schedules together and are probably overstated.</li></ul>
 <h2>Source and licence</h2>
 <ul>
 <li>Publisher: Hyderabad Metro Rail Ltd.</li>
@@ -110,6 +110,6 @@ document.querySelectorAll('table.sortable').forEach(function(t){
 
 </main>
 <footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
-Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+Built from official GTFS schedules listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
 </body>
 </html>

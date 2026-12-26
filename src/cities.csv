@@ -4,7 +4,7 @@ prague,Prague,Czechia,Europe,mdb-767,1,,,Metro,
 budapest,Budapest,Hungary,Europe,mdb-990,1,,,Metro,
 warsaw,Warsaw,Poland,Europe,mdb-2092,1,,,Metro,
 helsinki,Helsinki,Finland,Europe,mdb-865,1,,,Metro,
-barcelona,Barcelona,Spain,Europe,mdb-2359,1,,,Metro,"The weekday timetable in this feed lists trains through the night (about 40 to 100 trains between 01:00 and 04:30). This may be how the feed encodes night services; check late-night hours against the operator's own information."
+barcelona,Barcelona,Spain,Europe,mdb-2359,1,,,Metro,"The weekday schedule in this feed lists trains through the night (about 40 to 100 trains between 01:00 and 04:30). This may be how the feed encodes night services; check late-night hours against the operator's own information."
 madrid,Madrid,Spain,Europe,mdb-794,1,,,Metro,
 lisbon,Lisbon,Portugal,Europe,tld-716,1,,,Metro,
 bilbao,Bilbao,Spain,Europe,mdb-3052,1,,,Metro,
@@ -45,9 +45,9 @@ toronto,Toronto,Canada,North America,mdb-732,1,,,Subway,
 santiago,Santiago,Chile,South America,mdb-3357,1,,,Metro,
 #sao-paulo,Sao Paulo,Brazil,South America,mdb-8,"1,2",,,Metro and CPTM,
 guadalajara,Guadalajara,Mexico,North America,mdb-3632,"0,1",,,Mi Tren,
-#singapore,Singapore,Singapore,Asia,mdb-3409,"0,1",,,MRT and LRT,"This is a community-built feed that describes a typical weekday from published service patterns; it is not issued by the operators and has no weekend timetable."
+#singapore,Singapore,Singapore,Asia,mdb-3409,"0,1",,,MRT and LRT,"This is a community-built feed that describes a typical weekday from published service patterns; it is not issued by the operators and has no weekend schedule."
 tokyo-toei,Tokyo (Toei),Japan,Asia,mdb-3176,1,,,Toei Subway,
-hyderabad,Hyderabad,India,Asia,mdb-2457,1,,,Metro,"The weekday calendar in this feed is also switched on for Saturdays and Sundays, so the weekend figures add the weekday and weekend timetables together and are probably overstated."
+hyderabad,Hyderabad,India,Asia,mdb-2457,1,,,Metro,"The weekday calendar in this feed is also switched on for Saturdays and Sundays, so the weekend figures add the weekday and weekend schedules together and are probably overstated."
 bengaluru,Bengaluru,India,Asia,mdb-3634,1,,,Namma Metro,
 #delhi-rrts,Delhi NCR,India,Asia,mdb-3665,"1,2",,,Namo Bharat RRTS,
 jakarta-mrt,Jakarta,Indonesia,Asia,mdb-3723,1,,,MRT,

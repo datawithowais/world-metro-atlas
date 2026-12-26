@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auckland metro (AT Metro trains): service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
-<meta name="description" content="Auckland AT Metro trains from its official GTFS timetable: 3 lines, 44 stations, about 102 km, up to 8 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<title>Auckland metro (AT Metro trains): service analysis from open schedule data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="Auckland AT Metro trains from its official GTFS schedule: 3 lines, 44 stations, about 102 km, up to 8 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
 <meta name="author" content="Muhammad Owais">
 <link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/auckland.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Auckland metro (AT Metro trains): service analysis from open timetable data | Muhammad Owais, transportation data scientist">
-<meta property="og:description" content="Auckland AT Metro trains from its official GTFS timetable: 3 lines, 44 stations, about 102 km, up to 8 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:title" content="Auckland metro (AT Metro trains): service analysis from open schedule data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="Auckland AT Metro trains from its official GTFS schedule: 3 lines, 44 stations, about 102 km, up to 8 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
 <meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/auckland.html">
 <meta property="og:site_name" content="World Metro Atlas">
 <meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/auckland-trains-in-service.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Auckland AT Metro trains: service analysis from open timetable data", "description": "Auckland AT Metro trains from its official GTFS timetable: 3 lines, 44 stations, about 102 km, up to 8 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/auckland.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-962071292/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-962071292/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Auckland, New Zealand"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Auckland AT Metro trains: service analysis from open schedule data", "description": "Auckland AT Metro trains from its official GTFS schedule: 3 lines, 44 stations, about 102 km, up to 8 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/auckland.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-962071292/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-962071292/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Auckland, New Zealand"}}</script>
 <style>
 :root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
 *{box-sizing:border-box}
@@ -56,14 +56,14 @@ footer div{max-width:980px;margin:0 auto;padding:18px 20px}
 <main>
 
 <p class="small"><a href="../index.html">World Metro Atlas</a> / Oceania / Auckland</p>
-<h1>Auckland AT Metro trains: how the timetable runs</h1>
-<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
-<p class="lead">A reading of the official Auckland AT Metro trains timetable (rail routes only), using the
+<h1>Auckland AT Metro trains: how the schedule runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published schedule data.</p>
+<p class="lead">A reading of the official Auckland AT Metro trains schedule (rail routes only), using the
 same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
 what actually ran.</p>
 <div class="kpis"><div class="kpi"><b>3</b><span>lines</span></div><div class="kpi"><b>44</b><span>stations</span></div><div class="kpi"><b>102 km</b><span>route length (estimate)</span></div><div class="kpi"><b>425</b><span>weekday train trips</span></div><div class="kpi"><b>8 / h</b><span>highest peak frequency (line E-W)</span></div><div class="kpi"><b>7.5 min</b><span>shortest peak headway</span></div><div class="kpi"><b>05:02 to 23:24</b><span>first and last departure</span></div><div class="kpi"><b>35.6 km/h</b><span>average scheduled speed</span></div></div>
-<h2>What the timetable shows</h2>
-<ul class="obs"><li>The Auckland AT Metro trains timetable lists 3 lines and 44 stations, with about 102 km of route. On the sample weekday (Tue 12 Jan 2027) it schedules 425 train trips.</li><li>The most frequent line is E-W, with 8 trains in its busiest hour (08:00) at Glen Innes Train Station towards Panmure Train Station, about one train every 7.5 minutes. The median line runs 6 trains per hour at its peak; the median across all cities in this atlas is 12.</li><li>The weekday has a clear rush-hour peak: 44 trains are scheduled to be running around 17:25, against about 28 at midday (64% of the peak).</li><li>Saturday has 87% of the weekday trips and Sunday 76% (atlas medians: 79% and 69%).</li><li>The first weekday departure is at 05:02 and the last at 23:24. Average scheduled speed, end to end including station stops, is 35.6 km/h, above the atlas median of 31.8 km/h; the average trip covers 43.2 km in 73 minutes.</li></ul>
+<h2>What the schedule shows</h2>
+<ul class="obs"><li>The Auckland AT Metro trains schedule lists 3 lines and 44 stations, with about 102 km of route. On the sample weekday (Tue 12 Jan 2027) it schedules 425 train trips.</li><li>The most frequent line is E-W, with 8 trains in its busiest hour (08:00) at Glen Innes Train Station towards Panmure Train Station, about one train every 7.5 minutes. The median line runs 6 trains per hour at its peak; the median across all cities in this atlas is 12.</li><li>The weekday has a clear rush-hour peak: 44 trains are scheduled to be running around 17:25, against about 28 at midday (64% of the peak).</li><li>Saturday has 87% of the weekday trips and Sunday 76% (atlas medians: 79% and 69%).</li><li>The first weekday departure is at 05:02 and the last at 23:24. Average scheduled speed, end to end including station stops, is 35.6 km/h, above the atlas median of 31.8 km/h; the average trip covers 43.2 km in 73 minutes.</li></ul>
 <h2>Key numbers</h2>
 <div class='scroll'><table><tbody><tr><th>Sample days</th><td>weekday Tue 12 Jan 2027; Saturday Sat 23 Jan 2027; Sunday Sun 24 Jan 2027</td></tr><tr><th>Train trips</th><td>weekday 425; Saturday 370; Sunday 324</td></tr><tr><th>Trains in service</th><td>44 at the busiest moment (17:25); about 28 at midday</td></tr><tr><th>Weekday service hours</th><td>05:02 to 23:24 (18.4 h)</td></tr><tr><th>Route length</th><td>101.5 km of network; 133.2 km if each line is measured on its own (shared sections counted once per line)</td></tr><tr><th>Average trip</th><td>43.2 km in 73 minutes, 35.6 km/h</td></tr><tr><th>Peak frequency</th><td>highest 8 trains per hour (line E-W); median line 6; median peak headway 10 min</td></tr></tbody></table></div>
 <h2>Charts</h2>
@@ -80,7 +80,7 @@ what actually ran.</p>
 <p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/auckland">CSV files for Auckland</a> (lines, trains in service, hourly departures).</p>
 <h2>How to read this</h2>
 <ul>
-<li><b>Sample days.</b> Weekday Tue 12 Jan 2027, Saturday Sat 23 Jan 2027, Sunday Sun 24 Jan 2027. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Sample days.</b> Weekday Tue 12 Jan 2027, Saturday Sat 23 Jan 2027, Sunday Sun 24 Jan 2027. Each is the most common schedule of its kind in an eight-week window, so one-off holidays are avoided.</li>
 <li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
 <li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
 <li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
@@ -110,6 +110,6 @@ document.querySelectorAll('table.sortable').forEach(function(t){
 
 </main>
 <footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
-Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+Built from official GTFS schedules listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
 </body>
 </html>

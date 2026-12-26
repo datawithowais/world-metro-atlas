@@ -193,7 +193,7 @@ def calendar_counts(feed, trip_service_counts):
 
 
 def pick_day(cc, weekdays):
-    """Most common timetable (identical set of active services) among the given weekdays."""
+    """Most common schedule (identical set of active services) among the given weekdays."""
     sub = cc[cc["date"].dt.weekday.isin(weekdays) & (cc["trips"] > 0)].copy()
     if sub.empty:
         return None
@@ -207,7 +207,7 @@ def pick_day(cc, weekdays):
     ordinary = best[~best["date"].dt.strftime("%m-%d").isin(["12-24", "12-25", "12-26", "12-31", "01-01"])]
     if len(ordinary):
         best = ordinary
-    return best.iloc[(len(best) - 1) // 2]   # middle date of the most common timetable
+    return best.iloc[(len(best) - 1) // 2]   # middle date of the most common schedule
 
 
 def service_clock(t):
@@ -553,7 +553,7 @@ def analyse(city, feed_path, out_dir):
     notes = []
     if vend < ref:
         notes.append(f"The feed's calendar ended on {vend:%d %b %Y}; the sample days come from the last weeks "
-                     f"it covers, so the timetable may have changed since.")
+                     f"it covers, so the schedule may have changed since.")
     if vstart > ref:
         notes.append(f"The feed's calendar starts on {vstart:%d %b %Y}, after the analysis date.")
     if shape_share < 0.5:

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Method: comparing metro timetables with GTFS | World Metro Atlas by Muhammad Owais, transportation data scientist</title>
-<meta name="description" content="How the World Metro Atlas measures lines, stations, route length, peak trains per hour, service span and scheduled speed from GTFS timetables.">
+<title>Method: comparing metro schedules with GTFS | World Metro Atlas by Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="How the World Metro Atlas measures lines, stations, route length, peak trains per hour, service span and scheduled speed from GTFS schedules.">
 <meta name="author" content="Muhammad Owais">
 <link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/method.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Method: comparing metro timetables with GTFS | World Metro Atlas by Muhammad Owais, transportation data scientist">
-<meta property="og:description" content="How the World Metro Atlas measures lines, stations, route length, peak trains per hour, service span and scheduled speed from GTFS timetables.">
+<meta property="og:title" content="Method: comparing metro schedules with GTFS | World Metro Atlas by Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="How the World Metro Atlas measures lines, stations, route length, peak trains per hour, service span and scheduled speed from GTFS schedules.">
 <meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/method.html">
 <meta property="og:site_name" content="World Metro Atlas">
 <meta name="twitter:card" content="summary_large_image">
@@ -53,11 +53,11 @@ footer div{max-width:980px;margin:0 auto;padding:18px 20px}
 <nav><a href="index.html#cities">Cities</a><a href="method.html">Method</a><a href="https://github.com/datawithowais/world-metro-atlas">Code and data</a></nav></div></header>
 <main>
 
-<h1>Method: how the World Metro Atlas reads a timetable</h1>
-<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
+<h1>Method: how the World Metro Atlas reads a schedule</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published schedule data.</p>
 <p class="lead">Every city is processed by the same script with the same settings. This page explains what each figure means and where it can mislead.</p>
 <h2>Data</h2>
-<p>Timetables come from the <a href="https://mobilitydatabase.org">Mobility Database</a>, an open catalogue of
+<p>Schedules come from the <a href="https://mobilitydatabase.org">Mobility Database</a>, an open catalogue of
 official GTFS feeds. Each feed was downloaded once from the catalogue's stable link and recorded with its date, size and
 SHA-256 checksum. Only metro and urban rail routes are kept; buses and other modes in the same feed are ignored.</p>
 <h2>Definitions</h2>
@@ -66,7 +66,7 @@ SHA-256 checksum. Only metro and urban rail routes are kept; buses and other mod
 </tbody></table></div>
 <h2>Limits</h2>
 <ul>
-<li>A timetable is a plan. Disruptions, extra trains and cancellations do not appear.</li>
+<li>A schedule is a plan. Disruptions, extra trains and cancellations do not appear.</li>
 <li>Feeds differ in detail. Some round times to the minute, some lack track shapes or parent stations. Each city page lists what was found.</li>
 <li>Line definitions follow the feed. If an operator publishes branches as separate routes with their own names, they appear as separate lines.</li>
 <li>Route length is an estimate from station positions and shapes. Published official lengths may differ, especially for lines with depots, branches or parallel express tracks.</li>
@@ -77,6 +77,6 @@ SHA-256 checksum. Only metro and urban rail routes are kept; buses and other mod
 
 </main>
 <footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
-Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+Built from official GTFS schedules listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
 </body>
 </html>

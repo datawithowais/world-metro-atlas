@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Montreal metro: service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
-<meta name="description" content="Montreal Metro from its official GTFS timetable: 4 lines, 68 stations, about 62 km, up to 21 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<title>Montreal metro: service analysis from open schedule data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="Montreal Metro from its official GTFS schedule: 4 lines, 68 stations, about 62 km, up to 21 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
 <meta name="author" content="Muhammad Owais">
 <link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/montreal.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Montreal metro: service analysis from open timetable data | Muhammad Owais, transportation data scientist">
-<meta property="og:description" content="Montreal Metro from its official GTFS timetable: 4 lines, 68 stations, about 62 km, up to 21 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:title" content="Montreal metro: service analysis from open schedule data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="Montreal Metro from its official GTFS schedule: 4 lines, 68 stations, about 62 km, up to 21 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
 <meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/montreal.html">
 <meta property="og:site_name" content="World Metro Atlas">
 <meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/montreal-trains-in-service.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Montreal Metro: service analysis from open timetable data", "description": "Montreal Metro from its official GTFS timetable: 4 lines, 68 stations, about 62 km, up to 21 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/montreal.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-962071292/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-962071292/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Montreal, Canada"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Montreal Metro: service analysis from open schedule data", "description": "Montreal Metro from its official GTFS schedule: 4 lines, 68 stations, about 62 km, up to 21 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/montreal.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-962071292/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-962071292/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Montreal, Canada"}}</script>
 <style>
 :root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
 *{box-sizing:border-box}
@@ -56,14 +56,14 @@ footer div{max-width:980px;margin:0 auto;padding:18px 20px}
 <main>
 
 <p class="small"><a href="../index.html">World Metro Atlas</a> / North America / Montreal</p>
-<h1>Montreal Metro: how the timetable runs</h1>
-<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
-<p class="lead">A reading of the official Montreal Metro timetable (metro routes only), using the
+<h1>Montreal Metro: how the schedule runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published schedule data.</p>
+<p class="lead">A reading of the official Montreal Metro schedule (metro routes only), using the
 same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
 what actually ran.</p>
 <div class="kpis"><div class="kpi"><b>4</b><span>lines</span></div><div class="kpi"><b>68</b><span>stations</span></div><div class="kpi"><b>62 km</b><span>route length (estimate)</span></div><div class="kpi"><b>1,634</b><span>weekday train trips</span></div><div class="kpi"><b>21 / h</b><span>highest peak frequency (line 2)</span></div><div class="kpi"><b>2.9 min</b><span>shortest peak headway</span></div><div class="kpi"><b>05:24 to 01:00</b><span>first and last departure</span></div><div class="kpi"><b>34.4 km/h</b><span>average scheduled speed</span></div></div>
-<h2>What the timetable shows</h2>
-<ul class="obs"><li>The Montreal Metro timetable lists 4 lines and 68 stations, with about 62 km of route. On the sample weekday (Thu 21 Jan 2027) it schedules 1,634 train trips.</li><li>The most frequent line is 2, with 21 trains in its busiest hour (08:00) at STATION LIONEL-GROULX towards STATION PLACE ST-HENRI, about one train every 2.9 minutes. The median line runs 18 trains per hour at its peak; the median across all cities in this atlas is 12.</li><li>The weekday has a clear rush-hour peak: 78 trains are scheduled to be running around 08:35, against about 38 at midday (49% of the peak).</li><li>Saturday has 68% of the weekday trips and Sunday 64% (atlas medians: 79% and 69%).</li><li>The first weekday departure is at 05:24 and the last at 01:00 (next day). Average scheduled speed, end to end including station stops, is 34.4 km/h, above the atlas median of 31.8 km/h; the average trip covers 16.8 km in 29 minutes.</li></ul>
+<h2>What the schedule shows</h2>
+<ul class="obs"><li>The Montreal Metro schedule lists 4 lines and 68 stations, with about 62 km of route. On the sample weekday (Thu 21 Jan 2027) it schedules 1,634 train trips.</li><li>The most frequent line is 2, with 21 trains in its busiest hour (08:00) at STATION LIONEL-GROULX towards STATION PLACE ST-HENRI, about one train every 2.9 minutes. The median line runs 18 trains per hour at its peak; the median across all cities in this atlas is 12.</li><li>The weekday has a clear rush-hour peak: 78 trains are scheduled to be running around 08:35, against about 38 at midday (49% of the peak).</li><li>Saturday has 68% of the weekday trips and Sunday 64% (atlas medians: 79% and 69%).</li><li>The first weekday departure is at 05:24 and the last at 01:00 (next day). Average scheduled speed, end to end including station stops, is 34.4 km/h, above the atlas median of 31.8 km/h; the average trip covers 16.8 km in 29 minutes.</li></ul>
 <h2>Key numbers</h2>
 <div class='scroll'><table><tbody><tr><th>Sample days</th><td>weekday Thu 21 Jan 2027; Saturday Sat 23 Jan 2027; Sunday Sun 24 Jan 2027</td></tr><tr><th>Train trips</th><td>weekday 1,634; Saturday 1,114; Sunday 1,052</td></tr><tr><th>Trains in service</th><td>78 at the busiest moment (08:35); about 38 at midday</td></tr><tr><th>Weekday service hours</th><td>05:24 to 01:00 (next day) (19.6 h)</td></tr><tr><th>Route length</th><td>61.6 km of network</td></tr><tr><th>Average trip</th><td>16.8 km in 29 minutes, 34.4 km/h</td></tr><tr><th>Peak frequency</th><td>highest 21 trains per hour (line 2); median line 18; median peak headway 3.5 min</td></tr></tbody></table></div>
 <h2>Charts</h2>
@@ -80,7 +80,7 @@ what actually ran.</p>
 <p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/montreal">CSV files for Montreal</a> (lines, trains in service, hourly departures).</p>
 <h2>How to read this</h2>
 <ul>
-<li><b>Sample days.</b> Weekday Thu 21 Jan 2027, Saturday Sat 23 Jan 2027, Sunday Sun 24 Jan 2027. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Sample days.</b> Weekday Thu 21 Jan 2027, Saturday Sat 23 Jan 2027, Sunday Sun 24 Jan 2027. Each is the most common schedule of its kind in an eight-week window, so one-off holidays are avoided.</li>
 <li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
 <li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
 <li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
@@ -110,6 +110,6 @@ document.querySelectorAll('table.sortable').forEach(function(t){
 
 </main>
 <footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
-Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+Built from official GTFS schedules listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
 </body>
 </html>

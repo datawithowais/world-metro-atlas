@@ -45,6 +45,6 @@
   "frequencies_expanded": false,
   "duplicate_trip_share": 0.0,
   "quality_notes": [
-    "The weekday timetable in this feed lists trains through the night (about 40 to 100 trains between 01:00 and 04:30). This may be how the feed encodes night services; check late-night hours against the operator's own information."
+    "The weekday schedule in this feed lists trains through the night (about 40 to 100 trains between 01:00 and 04:30). This may be how the feed encodes night services; check late-night hours against the operator's own information."
   ]
 }

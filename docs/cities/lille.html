@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lille metro: service analysis from open timetable data | Muhammad Owais, transportation data scientist</title>
-<meta name="description" content="Lille Metro from its official GTFS timetable: 2 lines, 62 stations, about 45 km, up to 46 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<title>Lille metro: service analysis from open schedule data | Muhammad Owais, transportation data scientist</title>
+<meta name="description" content="Lille Metro from its official GTFS schedule: 2 lines, 62 stations, about 45 km, up to 46 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
 <meta name="author" content="Muhammad Owais">
 <link rel="canonical" href="https://datawithowais.github.io/world-metro-atlas/cities/lille.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Lille metro: service analysis from open timetable data | Muhammad Owais, transportation data scientist">
-<meta property="og:description" content="Lille Metro from its official GTFS timetable: 2 lines, 62 stations, about 45 km, up to 46 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
+<meta property="og:title" content="Lille metro: service analysis from open schedule data | Muhammad Owais, transportation data scientist">
+<meta property="og:description" content="Lille Metro from its official GTFS schedule: 2 lines, 62 stations, about 45 km, up to 46 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.">
 <meta property="og:url" content="https://datawithowais.github.io/world-metro-atlas/cities/lille.html">
 <meta property="og:site_name" content="World Metro Atlas">
 <meta property="og:image" content="https://datawithowais.github.io/world-metro-atlas/img/lille-trains-in-service.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lille Metro: service analysis from open timetable data", "description": "Lille Metro from its official GTFS timetable: 2 lines, 62 stations, about 45 km, up to 46 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/lille.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-962071292/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-962071292/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Lille, France"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lille Metro: service analysis from open schedule data", "description": "Lille Metro from its official GTFS schedule: 2 lines, 62 stations, about 45 km, up to 46 trains per hour, weekday and weekend service, first and last trains, and scheduled speed.", "url": "https://datawithowais.github.io/world-metro-atlas/cities/lille.html", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Muhammad Owais", "jobTitle": "Transportation Data Scientist", "url": "https://www.linkedin.com/in/muhammad-owais-962071292/", "sameAs": ["https://www.linkedin.com/in/muhammad-owais-962071292/", "https://github.com/datawithowais"]}, "about": {"@type": "Place", "name": "Lille, France"}}</script>
 <style>
 :root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--accent:#1c5d99;--bg:#fbfbfc}
 *{box-sizing:border-box}
@@ -56,14 +56,14 @@ footer div{max-width:980px;margin:0 auto;padding:18px 20px}
 <main>
 
 <p class="small"><a href="../index.html">World Metro Atlas</a> / Europe / Lille</p>
-<h1>Lille Metro: how the timetable runs</h1>
-<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published timetable data.</p>
-<p class="lead">A reading of the official Lille Metro timetable (metro routes only), using the
+<h1>Lille Metro: how the schedule runs</h1>
+<p class="byline">Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist (<a href="https://github.com/datawithowais">GitHub</a>). Built from published schedule data.</p>
+<p class="lead">A reading of the official Lille Metro schedule (metro routes only), using the
 same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
 what actually ran.</p>
 <div class="kpis"><div class="kpi"><b>2</b><span>lines</span></div><div class="kpi"><b>62</b><span>stations</span></div><div class="kpi"><b>45 km</b><span>route length (estimate)</span></div><div class="kpi"><b>1,991</b><span>weekday train trips</span></div><div class="kpi"><b>46 / h</b><span>highest peak frequency (line M2)</span></div><div class="kpi"><b>1.3 min</b><span>shortest peak headway</span></div><div class="kpi"><b>05:00 to 00:21</b><span>first and last departure</span></div><div class="kpi"><b>31.8 km/h</b><span>average scheduled speed</span></div></div>
-<h2>What the timetable shows</h2>
-<ul class="obs"><li>The Lille Metro timetable lists 2 lines and 62 stations, with about 45 km of route. On the sample weekday (Wed 20 Jan 2027) it schedules 1,991 train trips.</li><li>The most frequent line is M2, with 46 trains in its busiest hour (08:00) at Roubaix Charles De Gaulle towards Eurotéléport, about one train every 1.3 minutes. The median line runs 45.5 trains per hour at its peak; the median across all cities in this atlas is 12.</li><li>The weekday has a clear rush-hour peak: 123 trains are scheduled to be running around 08:00, against about 69 at midday (56% of the peak).</li><li>Saturday has 74% of the weekday trips and Sunday 49% (atlas medians: 79% and 69%).</li><li>The first weekday departure is at 05:00 and the last at 00:21 (next day). Average scheduled speed, end to end including station stops, is 31.8 km/h, close to the atlas median of 31.8 km/h; the average trip covers 19.4 km in 37 minutes.</li></ul>
+<h2>What the schedule shows</h2>
+<ul class="obs"><li>The Lille Metro schedule lists 2 lines and 62 stations, with about 45 km of route. On the sample weekday (Wed 20 Jan 2027) it schedules 1,991 train trips.</li><li>The most frequent line is M2, with 46 trains in its busiest hour (08:00) at Roubaix Charles De Gaulle towards Eurotéléport, about one train every 1.3 minutes. The median line runs 45.5 trains per hour at its peak; the median across all cities in this atlas is 12.</li><li>The weekday has a clear rush-hour peak: 123 trains are scheduled to be running around 08:00, against about 69 at midday (56% of the peak).</li><li>Saturday has 74% of the weekday trips and Sunday 49% (atlas medians: 79% and 69%).</li><li>The first weekday departure is at 05:00 and the last at 00:21 (next day). Average scheduled speed, end to end including station stops, is 31.8 km/h, close to the atlas median of 31.8 km/h; the average trip covers 19.4 km in 37 minutes.</li></ul>
 <h2>Key numbers</h2>
 <div class='scroll'><table><tbody><tr><th>Sample days</th><td>weekday Wed 20 Jan 2027; Saturday Sat 23 Jan 2027; Sunday Sun 24 Jan 2027</td></tr><tr><th>Train trips</th><td>weekday 1,991; Saturday 1,476; Sunday 977</td></tr><tr><th>Trains in service</th><td>123 at the busiest moment (08:00); about 69 at midday</td></tr><tr><th>Weekday service hours</th><td>05:00 to 00:21 (next day) (19.4 h)</td></tr><tr><th>Route length</th><td>44.6 km of network</td></tr><tr><th>Average trip</th><td>19.4 km in 37 minutes, 31.8 km/h</td></tr><tr><th>Peak frequency</th><td>highest 46 trains per hour (line M2); median line 45.5; median peak headway 1.3 min</td></tr></tbody></table></div>
 <h2>Charts</h2>
@@ -80,7 +80,7 @@ what actually ran.</p>
 <p class="small">Download: <a href="https://github.com/datawithowais/world-metro-atlas/tree/main/output/cities/lille">CSV files for Lille</a> (lines, trains in service, hourly departures).</p>
 <h2>How to read this</h2>
 <ul>
-<li><b>Sample days.</b> Weekday Wed 20 Jan 2027, Saturday Sat 23 Jan 2027, Sunday Sun 24 Jan 2027. Each is the most common timetable of its kind in an eight-week window, so one-off holidays are avoided.</li>
+<li><b>Sample days.</b> Weekday Wed 20 Jan 2027, Saturday Sat 23 Jan 2027, Sunday Sun 24 Jan 2027. Each is the most common schedule of its kind in an eight-week window, so one-off holidays are avoided.</li>
 <li><b>Peak trains per hour</b> are counted at one platform and direction per line, the one with the most departures. Where lines share track, each line is counted on its own.</li>
 <li><b>Route length</b> joins consecutive stations, corrected for curves using the feed's track shapes where available. It is an estimate and can differ from official figures, especially where lines have branches, depot tracks or parallel express tracks.</li>
 <li><b>Average speed</b> is distance over time from first departure to last arrival, including time stopped at stations.</li>
@@ -110,6 +110,6 @@ document.querySelectorAll('table.sortable').forEach(function(t){
 
 </main>
 <footer><div>Analysis by <a href="https://www.linkedin.com/in/muhammad-owais-962071292/">Muhammad Owais</a>, transportation data scientist. Code: <a href="https://github.com/datawithowais">github.com/datawithowais</a>.
-Built from official GTFS timetables listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
+Built from official GTFS schedules listed in the <a href="https://mobilitydatabase.org">Mobility Database</a>. Figures describe scheduled service only, not ridership or actual operations.</div></footer>
 </body>
 </html>

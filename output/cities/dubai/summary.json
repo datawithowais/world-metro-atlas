@@ -46,7 +46,7 @@
   "frequencies_expanded": false,
   "duplicate_trip_share": 0.0,
   "quality_notes": [
-    "The feed's calendar ended on 31 Dec 2025; the sample days come from the last weeks it covers, so the timetable may have changed since.",
+    "The feed's calendar ended on 31 Dec 2025; the sample days come from the last weeks it covers, so the schedule may have changed since.",
     "The feed has no parent stations, so stations were counted by unique stop name."
   ]
 }

@@ -1,6 +1,6 @@
 # World Metro Atlas
 
-How the world's metro and rail transit systems run, read from their open timetables.
+How the world's metro and rail transit systems run, read from their open schedules.
 
 **Live site:** https://datawithowais.github.io/world-metro-atlas/
 
@@ -13,7 +13,7 @@ Analysis by [Muhammad Owais](https://www.linkedin.com/in/muhammad-owais-96207129
 
 ## Why
 
-Timetables are the one transit dataset that most cities publish in the same format. Read with the same rules, they
+Schedules are the one transit dataset that most cities publish in the same format. Read with the same rules, they
 allow a fair, repeatable comparison of how much service each system plans and when. They do not show ridership or
 what actually ran on the day, and this project does not claim to.
 
@@ -107,7 +107,7 @@ catalog lists no licence, the publisher's own terms apply; only derived statisti
 - Tokyo Metro: Only the Toei subway lines have an open GTFS feed in the catalog; Tokyo Metro lines are not covered.
 - Seoul: No GTFS feed found in the Mobility Database catalog.
 - Beijing and Shanghai: No GTFS feed found in the Mobility Database catalog.
-- Hong Kong: The catalog's Hong Kong feed is described as aggregate headway information rather than a full timetable; it was not used.
+- Hong Kong: The catalog's Hong Kong feed is described as aggregate headway information rather than a full schedule; it was not used.
 - Taipei: No GTFS feed found in the Mobility Database catalog.
 - Stockholm: No separate metro GTFS feed in the catalog; the regional Trafiklab feeds need an API key.
 - Oslo and Copenhagen: Only large national aggregate feeds are listed; left for a later version.
@@ -119,11 +119,11 @@ catalog lists no licence, the publisher's own terms apply; only derived statisti
 - Atlanta: The MARTA feed in the catalog is marked inactive.
 - Sydney: The open feed needs an API key; the catalog copy is deprecated.
 - Tel Aviv: The national Israeli feed mixes the Tel Aviv and Jerusalem light rail lines under route numbers and Hebrew-only names that could not be separated reliably in this version.
-- Sao Paulo: The SPTrans feed lists the Metro and CPTM lines as hourly frequencies that are the same on every day of the week (down to one train a minute at peak), which does not match the day-to-day pattern of an operating timetable; left out.
+- Sao Paulo: The SPTrans feed lists the Metro and CPTM lines as hourly frequencies that are the same on every day of the week (down to one train a minute at peak), which does not match the day-to-day pattern of an operating schedule; left out.
 - Delhi NCR (Namo Bharat RRTS): The catalog feed (mdb-3665) contains only two bus routes, not the rail service.
 - Manila: The latest feed in the catalog (mdb-1106) ended in June 2020, during pandemic service changes, so it was not used.
-- Singapore: The only openly licensed feed in the catalog (mdb-3409) is community-built, weekday-only, and its frequency tables give peak values that could not be checked against an official timetable.
-- Algiers: The catalog feed (mdb-1199) is a 2019 national rail timetable (SNTF) and does not include the Algiers Metro.
+- Singapore: The only openly licensed feed in the catalog (mdb-3409) is community-built, weekday-only, and its frequency tables give peak values that could not be checked against an official schedule.
+- Algiers: The catalog feed (mdb-1199) is a 2019 national rail schedule (SNTF) and does not include the Algiers Metro.
 - Nairobi: The Kenya Railways feed (mdb-3712) has malformed files (semicolon-separated trips) and covers intercity trains, not urban rail.
 - Casablanca: The tramway feed in the catalog (mdb-3462, not marked official) has no Saturday trips and running times that imply about 41 km/h end to end, much faster than street tramways usually run, so the times look schematic; left out.
 - Brisbane: The Translink SEQ feed publishes rail routes as origin and destination pairs (57 of them on a weekday), which this method cannot group into lines without hand-made rules; left for a later version.
