@@ -102,6 +102,7 @@ def page(title, desc, canonical, body, rel_root, og_image=None, jsonld=None):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="author" content="{E(AUTHOR)}">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="{E(canonical)}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{E(title)}">
@@ -215,13 +216,37 @@ def medians(summaries):
 
 
 # --------------------------------------------------------------------- city page
+NIGHT_UNCLEAR = {"barcelona"}
+COUNT_UNCLEAR = {"dublin": "Weekday trips on both lines look far too high beside Saturday's, so the feed probably lists them twice. Treat the weekday trip counts and frequencies on this page with caution."}
+MAIN_SITE = "https://datawithowais.github.io/"
+
+
+def quick_answers(s):
+    name = f"{E(s['city'])} {E(s['system'])}"
+    clock = lambda t: gtfs_time(t).split(" ")[0]
+    out = []
+    if s["slug"] in NIGHT_UNCLEAR:
+        out.append(("When do trains run?", "The feed lists trains through the night on a weekday. This could not be confirmed, so check late times with the operator."))
+    elif s["hours_with_service"] >= 24:
+        out.append(("When do trains run?", "At least one line runs in every hour of an ordinary weekday, all night included."))
+    else:
+        out.append(("What time is the first train?", f"The first weekday train anywhere on the system leaves at {clock(s['first_departure'])}."))
+        out.append(("What time is the last train?", f"The last weekday train sets off at {clock(s['last_departure'])}. Your own station may see its last train earlier or later, and some systems run later on Friday and Saturday nights."))
+    if s["slug"] not in COUNT_UNCLEAR:
+        out.append(("How often do trains run?", f"In the busiest hour, a train about every {fmt_num(s['best_peak_headway_min'])} minutes on line {E(str(s['max_peak_line']))}, the most frequent. The middle line of the system has one about every {fmt_num(s['median_peak_headway_min'])} minutes."))
+    out.append(("How fast is it?", f"{fmt_num(s['avg_speed_kmh'])} km/h on average, with stops included."))
+    qa = "".join(f"<p><b>{q}</b> {a}</p>" for q, a in out)
+    links = (f'<p>Compare with other cities: <a href="{MAIN_SITE}articles/metro-first-last-train-times/">first and last trains</a>, '
+             f'<a href="{MAIN_SITE}articles/most-frequent-metro-lines/">most frequent lines</a>, '
+             f'<a href="{MAIN_SITE}articles/fastest-and-slowest-metros/">fastest and slowest</a>.</p>')
+    return f"<h2>Quick answers</h2>{qa}{links}"
+
+
 def city_page(s, lines, cat, dl, med):
     slug = s["slug"]
     canonical = f"{SITE_BASE}cities/{slug}.html"
     city = s["city"]
-    title = f"{city} metro: service analysis from open schedule data | {AUTHOR}, {AUTHOR_ROLE}"
-    if s["system"].lower() not in ("metro",):
-        title = f"{city} metro ({s['system']}): service analysis from open schedule data | {AUTHOR}, {AUTHOR_ROLE}"
+    title = f"{city} {s['system']}: first and last trains, frequency and speed | {AUTHOR}"
     desc = (f"{city} {s['system']} from its official GTFS schedule: {s['lines']} lines, {s['stations']} stations, "
             f"about {fmt_num(s['route_km'], 0)} km, up to {s['max_peak_tph']} trains per hour, weekday and weekend "
             f"service, first and last trains, and scheduled speed.")
@@ -276,18 +301,19 @@ def city_page(s, lines, cat, dl, med):
             f"<td class='n'>{fmt_num(r['peak_headway_min'])}</td><td>{E(gtfs_time(r['first_departure']))} to "
             f"{E(gtfs_time(r['last_departure']))}</td><td class='n'>{fmt_num(r['avg_speed_kmh'])}</td>"
             f"<td>{E(str(r['count_point']))}<br><span class='small'>{E(str(r.get('count_direction', '')))}</span></td></tr>")
-    notes = s["quality_notes"] or ["No specific issues were found with the checks used in this atlas."]
+    notes = (([COUNT_UNCLEAR[s["slug"]]] if s["slug"] in COUNT_UNCLEAR else []) + list(s["quality_notes"] or [])) or ["No specific issues were found with the checks used in this atlas."]
     lic_html = (f'<a href="{E(lic)}">{E(lic)}</a>' if lic else
                 "not stated in the Mobility Database catalog; see the publisher's terms")
     img = "../img/"
     body = f"""
 <p class="small"><a href="../index.html">World Metro Atlas</a> / {E(s['continent'])} / {E(city)}</p>
-<h1>{E(city)} {E(s['system'])}: how the schedule runs</h1>
+<h1>{E(city)} {E(s['system'])}: first and last trains, frequency and speed</h1>
 {byline()}
 <p class="lead">A reading of the official {E(city)} {E(s['system'])} schedule ({E(s['modes'])} routes only), using the
 same method as every other city in this atlas. All figures are scheduled service on sample days, not ridership and not
 what actually ran.</p>
 <div class="kpis">{kpis}</div>
+{quick_answers(s)}
 <h2>What the schedule shows</h2>
 <ul class="obs">{''.join(f'<li>{o}</li>' for o in obs)}</ul>
 <h2>Key numbers</h2>
@@ -510,7 +536,7 @@ def main():
     with open(os.path.join(SITE_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
-            f.write(f"  <url><loc>{u}</loc><lastmod>{BUILD_DATE}</lastmod></url>\n")
+            f.write(f"  <url><loc>{u}</loc><lastmod>2026-12-26</lastmod></url>\n")
         f.write("</urlset>\n")
     with open(os.path.join(SITE_DIR, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_BASE}sitemap.xml\n")
